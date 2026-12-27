@@ -21,6 +21,10 @@
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
     <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <!-- Posters come from TMDB's CDN; the first one on a profile page used to
+         wait for a cold DNS + TLS handshake on a host nothing else touched. -->
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+    <link rel="dns-prefetch" href="https://image.tmdb.org">
     <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
@@ -58,8 +62,8 @@
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
     </style>
-    <link rel="modulepreload" crossorigin href="/assets/app-LihraO9n.js">
-    <script type="module" crossorigin src="/assets/app-LihraO9n.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/app-kbOMxuxm.js">
+    <script type="module" crossorigin src="/assets/app-kbOMxuxm.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app-CtQvkNp7.css">
   <link rel="preload" as="image" href="/assets/welcome-cover.jpg" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Film: Rear Window (1954) Director: Alfred Hitchcock","datePublished":"2026-12-16T22:13:59.507066+00:00","author":{"@type":"Person"},"url":"https://outoftimecinema.github.io/post/e719f8ad-f664-4eb1-afad-17faaaf61997/"}</script>
