@@ -5,4 +5,4 @@ Disallow: /messages
 Disallow: /notifications
 Disallow: /profile
 
-Sitemap: https://notes-film.github.io/sitemap.xml
+Sitemap: https://outoftimecinema.github.io/sitemap.xml
