@@ -5,7 +5,7 @@
     <script>
       (function(){try{
         try{ if('cywaxpjbdmrjedccaqql' && localStorage.getItem('sb-cywaxpjbdmrjedccaqql-auth-token')) return; }catch(_){}
-        var c=["/assets/chunk-PublicCatalogue-BaiV1KA9.js","/assets/chunk-CardTap-V767WXUV.js","/assets/chunk-Discussion-BYnONa26.js","/assets/chunk-FilmSocial-CLDCEE65.js","/assets/chunk-UserText-CvH326hg.js","/assets/chunk-public-tiles-6e7XpHAw.js","/assets/chunk-ShowsCatalogue-COJBcBVX.js","/assets/chunk-use-shows-d9XjoQlV.js","/assets/chunk-title-order-CvuXTKvt.js"];
+        var c=["/assets/chunk-PublicCatalogue-BfJBzEbo.js","/assets/chunk-CardTap-WQMElyQF.js","/assets/chunk-Discussion-S8b0CUFu.js","/assets/chunk-FilmSocial-BkKPsC2Q.js","/assets/chunk-UserText-R0sCWnBk.js","/assets/chunk-public-tiles-Dldthtoj.js","/assets/chunk-ShowsCatalogue-U1weNuK9.js","/assets/chunk-use-shows-kDCwP40p.js","/assets/chunk-title-order-CvuXTKvt.js"];
         for(var i=0;i<c.length;i++){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=c[i];document.head.appendChild(l);}
         var j=function(u){return fetch(u,{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});};
         window.__notesBoot={meta:j('/browse/meta.json'),shard0:j('/browse/title/0.json')};
@@ -30,10 +30,6 @@
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
     <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <!-- Posters come from TMDB's CDN; the first one on a profile page used to
-         wait for a cold DNS + TLS handshake on a host nothing else touched. -->
-    <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
-    <link rel="dns-prefetch" href="https://image.tmdb.org">
     <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
