@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,15 +30,30 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
     
     
-    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/1fzQnmmEaoSHCEF1eHpeEg9CavC.jpg" alt="Poster for Sleeper (2018)" width="180" height="270"><div><h1><bdi>Sleeper</bdi></h1><p>2018 · 90 min</p><p>Directed by <bdi>Philippe Gagnon</bdi></p><h2>Genres</h2><ul><li>Thriller</li><li>tv movie</li></ul><h2>Story</h2><p dir="auto">Up until now, marriage has been smooth sailing for Jennifer Jones. But after suffering a miscarriage, she begins to question her happiness and whether the spark in her marriage has dimmed. She shrugs it off as just being the 7-year itch and gives her husband, Freddy, who is content in their relationship, the benefit of the doubt. Things take an unexpected turn when Jennifer catches Freddy in a few unassuming lies. And when a sudden accident throws Freddy into a coma, Jennifer is left to pick up the pieces and reconcile everything for herself. With Freddy in hospital, a larger story begins to unfold - something that might just be Jennifer&#39;s worst nightmare - prompting her to question if she ever really knew the man she was married to.</p><h2>Cast</h2><ul><li>Kara Killmer</li><li>Brett Donahue</li><li>Mylène Dinh-Robic</li><li>Rayisa Kondracki</li><li>Jason Deline</li><li>Joe Cobden</li><li>Mark Camacho</li><li>Barbara Gordon</li></ul></div></div></div>
+    
+    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/1fzQnmmEaoSHCEF1eHpeEg9CavC.jpg" alt="Poster for Sleeper (2018)" width="180" height="270"><div><h1><bdi>Sleeper</bdi></h1><p>2018 · 90 min</p><p>Directed by <bdi>Philippe Gagnon</bdi></p><h2>Genres</h2><ul><li>Thriller</li><li>TV movie</li></ul><h2>Story</h2><p dir="auto">Up until now, marriage has been smooth sailing for Jennifer Jones. But after suffering a miscarriage, she begins to question her happiness and whether the spark in her marriage has dimmed. She shrugs it off as just being the 7-year itch and gives her husband, Freddy, who is content in their relationship, the benefit of the doubt. Things take an unexpected turn when Jennifer catches Freddy in a few unassuming lies. And when a sudden accident throws Freddy into a coma, Jennifer is left to pick up the pieces and reconcile everything for herself. With Freddy in hospital, a larger story begins to unfold - something that might just be Jennifer&#39;s worst nightmare - prompting her to question if she ever really knew the man she was married to.</p><h2>Cast</h2><ul><li>Kara Killmer</li><li>Brett Donahue</li><li>Mylène Dinh-Robic</li><li>Rayisa Kondracki</li><li>Jason Deline</li><li>Joe Cobden</li><li>Mark Camacho</li><li>Barbara Gordon</li></ul></div></div></div>
     
     
     <script src="/boot-guard.js?v=1" defer></script>

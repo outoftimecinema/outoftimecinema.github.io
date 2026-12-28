@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,15 +30,30 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
     
     
-    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/lq244J5sLVw4R6J1EJqvCeTrWjp.jpg" alt="Poster for Scanner Cop (1994)" width="180" height="270"><div><h1><bdi>Scanner Cop</bdi></h1><p>1994 · 94 min</p><p>Directed by <bdi>Pierre David</bdi></p><h2>Genres</h2><ul><li>science fiction</li><li>Horror</li><li>Action</li></ul><h2>Story</h2><p dir="auto">Rookie cop Sam Staziak has a unique gift: he is a Scanner, which gives him the power to read the thoughts of others, and also to inflict great bodily harm. When a mad scientist begins using mind control to murder police officers, Sam realizes that only he and his unique gift can put an end to the mayhem.</p><h2>Cast</h2><ul><li>Daniel Quinn</li><li>Darlanne Fluegel</li><li>Richard Grove</li><li>Mark Rolston</li><li>Richard Lynch</li><li>Hilary Shepard</li><li>James Horan</li><li>Gary Hudson</li></ul></div></div></div>
+    
+    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/lq244J5sLVw4R6J1EJqvCeTrWjp.jpg" alt="Poster for Scanner Cop (1994)" width="180" height="270"><div><h1><bdi>Scanner Cop</bdi></h1><p>1994 · 94 min</p><p>Directed by <bdi>Pierre David</bdi></p><h2>Genres</h2><ul><li>Science fiction</li><li>Horror</li><li>Action</li></ul><h2>Story</h2><p dir="auto">Rookie cop Sam Staziak has a unique gift: he is a Scanner, which gives him the power to read the thoughts of others, and also to inflict great bodily harm. When a mad scientist begins using mind control to murder police officers, Sam realizes that only he and his unique gift can put an end to the mayhem.</p><h2>Cast</h2><ul><li>Daniel Quinn</li><li>Darlanne Fluegel</li><li>Richard Grove</li><li>Mark Rolston</li><li>Richard Lynch</li><li>Hilary Shepard</li><li>James Horan</li><li>Gary Hudson</li></ul></div></div></div>
     
     
     <script src="/boot-guard.js?v=1" defer></script>

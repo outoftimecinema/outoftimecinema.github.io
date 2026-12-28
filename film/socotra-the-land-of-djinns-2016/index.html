@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,12 +30,27 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/iyziEMRWCJgmgOjTYABjdzI6neY.jpg" alt="Poster for Socotra, the Land of Djinns (2016)" width="180" height="270"><div><h1><bdi>Socotra, the Land of Djinns</bdi></h1><p>2016 · 65 min</p><p>Directed by <bdi>Jordi Esteva</bdi></p><h2>Genres</h2><ul><li>Documentary</li></ul><h2>Story</h2><p dir="auto">The island of Socotra lies in the Indian Ocean between Arabia and Somalia. It was known in antiquity times for its Phoenix and Rukh birds. Frankincense and myrrh trees grow freely, as well as the dragon&#39;s blood tree proved by Egyptians, greeks and romans. The first commercial flights, at the start of this century marked, for almost a couple of decades, the end of Socotra&#39;s century of isolation. The current situation of civil war in Yemen has isolated again the remote island. In the film, a group of camel drivers heads to the secret interior of Socotra before the rainy season and they explain by the fire ancient stories of djinns and giant snakes.</p></div></div></div>

@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,12 +30,27 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/4rcK75KWx5HWrWNd6hASr8LCsXz.jpg" alt="Poster for Taste of Cement (2017)" width="180" height="270"><div><h1><bdi>Taste of Cement</bdi></h1><p dir="rtl" lang="ar"><bdi>طعم الإسمنت</bdi></p><p>2017 · 85 min</p><p>Directed by <bdi>Ziad Kalthoum</bdi></p><h2>Genres</h2><ul><li>Documentary</li></ul><h2>Story</h2><p dir="auto">In Beirut, Syrian construction workers are building a skyscraper while at the same time their own houses at home are being shelled. The Lebanese war is over but the Syrian one still rages on. The workers are locked in the building site. They are not allowed to leave it after 19.00. The Lebanese government has imposed night-time curfews on the refugees. The only contact with the outside world for these Syrian workers is the hole through which they climb out in the morning to begin a new day of work. Cut off from their homeland, they gather at night around a small TV set to get the news from Syria. Tormented by anguish and anxiety, while suffering the deprivation of the most basic human and workers right, they keep hoping for a different life.</p></div></div></div>

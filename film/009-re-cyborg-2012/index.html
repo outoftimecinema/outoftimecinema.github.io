@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,15 +30,30 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
     
     
-    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/eBaUVUNAWSOg70TMl7o9K3qSgYO.jpg" alt="Poster for 009 Re:Cyborg (2012)" width="180" height="270"><div><h1><bdi>009 Re:Cyborg</bdi></h1><p>2012 · 103 min</p><p>Directed by <bdi>Kenji Kamiyama</bdi></p><h2>Genres</h2><ul><li>Action</li><li>Animation</li><li>science fiction</li></ul><h2>Story</h2><p dir="auto">009 Re:Cyborg follows a group of nine cyborgs, each of them created by a shadowy organization for use as weapons against humanity. The group turns on their creators to protect the population instead, using the powers given them to fight their creators.</p><h2>Cast</h2><ul><li>Mamoru Miyano</li><li>Sakiko Tamagawa</li><li>Daisuke Ono</li><li>Chiwa Saito</li><li>Toru Okawa</li><li>Teruyuki Tanzawa</li><li>Taro Masuoka</li><li>Hiroyuki Yoshino</li></ul></div></div></div>
+    
+    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/eBaUVUNAWSOg70TMl7o9K3qSgYO.jpg" alt="Poster for 009 Re:Cyborg (2012)" width="180" height="270"><div><h1><bdi>009 Re:Cyborg</bdi></h1><p>2012 · 103 min</p><p>Directed by <bdi>Kenji Kamiyama</bdi></p><h2>Genres</h2><ul><li>Action</li><li>Animation</li><li>Science fiction</li></ul><h2>Story</h2><p dir="auto">009 Re:Cyborg follows a group of nine cyborgs, each of them created by a shadowy organization for use as weapons against humanity. The group turns on their creators to protect the population instead, using the powers given them to fight their creators.</p><h2>Cast</h2><ul><li>Mamoru Miyano</li><li>Sakiko Tamagawa</li><li>Daisuke Ono</li><li>Chiwa Saito</li><li>Toru Okawa</li><li>Teruyuki Tanzawa</li><li>Taro Masuoka</li><li>Hiroyuki Yoshino</li></ul></div></div></div>
     
     
     <script src="/boot-guard.js?v=1" defer></script>

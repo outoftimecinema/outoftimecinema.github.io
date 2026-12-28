@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,12 +30,27 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/p2ET1hiUv1cbZRsiyf5fpSSIMG1.jpg" alt="Poster for The High Dam at Aswan (1992)" width="180" height="270"><div><h1><bdi>The High Dam at Aswan</bdi></h1><p dir="rtl" lang="ar"><bdi>Assouan, le haut-barrage</bdi></p><p>1992 · 44 min</p><p>Directed by <bdi>Borhane Alaouié</bdi></p><h2>Story</h2><p dir="auto">This is Egypt and one of its symbols, Sad Al-Ali, the massive wonder that is the high dam of Aswan. With a first-person narrative in a soft, husky voice, the film explores the memory of the Nile Valley to tell the story of Lake Nasser and the ecological and human consequences of this construction. Floods caused by the Ethiopian rains spread the silt and evacuated the algae. The order of nature was disrupted, the salt rose and cracked the earth, the crops burned. Sea water reached the water tables. The Nubians fled the valley engulfed by the waters, leaving behind their villages and their culture. Twenty-five years after the construction of the dam, there is no longer any coherence between the lower valley and the Nile. The city of Cairo has expanded, a heterogeneous development where human pollution overflows. The film is a bitter reflection on a lost human philosophy, a dialogue constantly renewed with the land and its river.</p></div></div></div>

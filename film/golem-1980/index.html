@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,15 +30,30 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
     
     
-    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/lZzuRwxNKDXAbvIELuGW5JP7Cvb.jpg" alt="Poster for Golem (1980)" width="180" height="270"><div><h1><bdi>Golem</bdi></h1><p>1980 · 88 min</p><p>Directed by <bdi>Piotr Szulkin</bdi></p><h2>Genres</h2><ul><li>Drama</li><li>science fiction</li><li>Mystery</li></ul><h2>Story</h2><p dir="auto">Pernat finds himself in a police interrogation, accused of a murder, and unable to recall any details of the crime, or even his own life. He&#39;s released back into a world of raving lunatics and deranged dentists, murderous doctors and scientists who believe the secret of human creation is inside the walls of a cast-iron oven.</p><h2>Cast</h2><ul><li>Marek Walczewski</li><li>Krystyna Janda</li><li>Joanna Żółkowska</li><li>Anna Jaraczówna</li><li>Mariusz Dmochowski</li><li>Wiesław Drzewicz</li><li>Henryk Bąk</li><li>Jan Nowicki</li></ul></div></div></div>
+    
+    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/lZzuRwxNKDXAbvIELuGW5JP7Cvb.jpg" alt="Poster for Golem (1980)" width="180" height="270"><div><h1><bdi>Golem</bdi></h1><p>1980 · 88 min</p><p>Directed by <bdi>Piotr Szulkin</bdi></p><h2>Genres</h2><ul><li>Drama</li><li>Science fiction</li><li>Mystery</li></ul><h2>Story</h2><p dir="auto">Pernat finds himself in a police interrogation, accused of a murder, and unable to recall any details of the crime, or even his own life. He&#39;s released back into a world of raving lunatics and deranged dentists, murderous doctors and scientists who believe the secret of human creation is inside the walls of a cast-iron oven.</p><h2>Cast</h2><ul><li>Marek Walczewski</li><li>Krystyna Janda</li><li>Joanna Żółkowska</li><li>Anna Jaraczówna</li><li>Mariusz Dmochowski</li><li>Wiesław Drzewicz</li><li>Henryk Bąk</li><li>Jan Nowicki</li></ul></div></div></div>
     
     
     <script src="/boot-guard.js?v=1" defer></script>

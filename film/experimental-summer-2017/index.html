@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,12 +30,27 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/axO1PvO0Dm0qfOsqNUnCyXtSdIk.jpg" alt="Poster for Experimental Summer (2017)" width="180" height="270"><div><h1><bdi>Experimental Summer</bdi></h1><p dir="rtl" lang="ar"><bdi>صيف تجريبي</bdi></p><p>2017 · 69 min</p><p>Directed by <bdi>Mahmoud Lotfy</bdi></p><h2>Genres</h2><ul><li>Drama</li><li>Documentary</li></ul><h2>Story</h2><p dir="auto">Both Mahmoud and Zeinab join hands to search for the original version of the first Egyptian independent film that was made back in the 1980s, all copies of which were either destroyed or confiscated for unknown reasons by the government film agency, an entity that governed film production and distribution at the time.</p><h2>Cast</h2><ul><li>Zainab Magdy</li><li>Essam Esmail</li><li>Mahmoud Eissa</li><li>Amr Wishahy</li><li>Ahmad Magdy</li><li>Mahmoud Lotfy</li><li>Tarek Waly</li><li>Amina Yasser</li></ul></div></div></div>

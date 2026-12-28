@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,15 +30,30 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
     
     
-    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/eILFc9gTP1Yxj9oI4hXEBRGnt1w.jpg" alt="Poster for The Mysterians (1957)" width="180" height="270"><div><h1><bdi>The Mysterians</bdi></h1><p>1957 · 89 min</p><p>Directed by <bdi>Ishirō Honda</bdi></p><h2>Genres</h2><ul><li>science fiction</li><li>Action</li><li>Drama</li><li>Thriller</li><li>War</li></ul><h2>Story</h2><p dir="auto">In Japan, scientifically advanced invaders from the war-destroyed planet Mysteroid cause an entire village to vanish, then send a giant robot out to storm the city by night, after which they request a small patch of land on Earth and the right to marry earthling women, claiming to be pacifists.  Mankind must decide whether to capitulate or to resist.</p><h2>Cast</h2><ul><li>Kenji Sahara</li><li>Yumi Shirakawa</li><li>Akihiko Hirata</li><li>Momoko Kôchi</li><li>Yoshio Tsuchiya</li><li>Takashi Shimura</li><li>Yoshio Kosugi</li><li>Susumu Fujita</li></ul></div></div></div>
+    
+    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/eILFc9gTP1Yxj9oI4hXEBRGnt1w.jpg" alt="Poster for The Mysterians (1957)" width="180" height="270"><div><h1><bdi>The Mysterians</bdi></h1><p>1957 · 89 min</p><p>Directed by <bdi>Ishirō Honda</bdi></p><h2>Genres</h2><ul><li>Science fiction</li><li>Action</li><li>Drama</li><li>Thriller</li><li>War</li></ul><h2>Story</h2><p dir="auto">In Japan, scientifically advanced invaders from the war-destroyed planet Mysteroid cause an entire village to vanish, then send a giant robot out to storm the city by night, after which they request a small patch of land on Earth and the right to marry earthling women, claiming to be pacifists.  Mankind must decide whether to capitulate or to resist.</p><h2>Cast</h2><ul><li>Kenji Sahara</li><li>Yumi Shirakawa</li><li>Akihiko Hirata</li><li>Momoko Kôchi</li><li>Yoshio Tsuchiya</li><li>Takashi Shimura</li><li>Yoshio Kosugi</li><li>Susumu Fujita</li></ul></div></div></div>
     
     
     <script src="/boot-guard.js?v=1" defer></script>

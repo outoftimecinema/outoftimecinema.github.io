@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,15 +30,30 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
     
     
-    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/wATdyIzAiaLA8VYStLHo1ZYnwRZ.jpg" alt="Poster for Dollman (1991)" width="180" height="270"><div><h1><bdi>Dollman</bdi></h1><p>1991 · 82 min</p><p>Directed by <bdi>Albert Pyun</bdi></p><h2>Genres</h2><ul><li>science fiction</li><li>Action</li></ul><h2>Story</h2><p dir="auto">Brick Bardo is a traveller from outer space who is forced to land on Earth. Though regular sized on his home planet, he is doll-sized here on Earth, as are the enemy forces who have landed as well. While Brick enlists the help of an impoverished girl and her son, the bad guys enlist the help of a local gang. When word leaks out as to his location, and all hell breaks loose, Brick is besieged by an onslaught of curious kids, angry gang members, and his own doll-sized enemies, and he must protect the family who has helped him and get off the planet alive.</p><h2>Cast</h2><ul><li>Tim Thomerson</li><li>Jackie Earle Haley</li><li>Kamala Lopez</li><li>Humberto Ortiz</li><li>Nicholas Guest</li><li>Judd Omen</li><li>Michael Halsey</li><li>Frank Doubleday</li></ul></div></div></div>
+    
+    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/wATdyIzAiaLA8VYStLHo1ZYnwRZ.jpg" alt="Poster for Dollman (1991)" width="180" height="270"><div><h1><bdi>Dollman</bdi></h1><p>1991 · 82 min</p><p>Directed by <bdi>Albert Pyun</bdi></p><h2>Genres</h2><ul><li>Science fiction</li><li>Action</li></ul><h2>Story</h2><p dir="auto">Brick Bardo is a traveller from outer space who is forced to land on Earth. Though regular sized on his home planet, he is doll-sized here on Earth, as are the enemy forces who have landed as well. While Brick enlists the help of an impoverished girl and her son, the bad guys enlist the help of a local gang. When word leaks out as to his location, and all hell breaks loose, Brick is besieged by an onslaught of curious kids, angry gang members, and his own doll-sized enemies, and he must protect the family who has helped him and get off the planet alive.</p><h2>Cast</h2><ul><li>Tim Thomerson</li><li>Jackie Earle Haley</li><li>Kamala Lopez</li><li>Humberto Ortiz</li><li>Nicholas Guest</li><li>Judd Omen</li><li>Michael Halsey</li><li>Frank Doubleday</li></ul></div></div></div>
     
     
     <script src="/boot-guard.js?v=1" defer></script>

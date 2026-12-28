@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -28,15 +30,30 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     
-    <div id="cb-splash" aria-hidden="true">
+    
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
     
     
-    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/A0VRhkL3l7YWHH4FTWMCki55rfx.jpg" alt="Poster for Avalon High (2011)" width="180" height="270"><div><h1><bdi>Avalon High</bdi></h1><p>2011 · 91 min</p><p>Directed by <bdi>Stuart Gillard</bdi></p><h2>Genres</h2><ul><li>Fantasy</li><li>Family</li><li>Drama</li><li>tv movie</li></ul><h2>Story</h2><p dir="auto">Elaine &quot;Ellie&quot; Harrison has just moved from Minnesota to Annapolis, Maryland while her parents take a year-long sabbatical to continue their medieval studies in nearby Washington D.C. Her new high school, Avalon High, seems like a typical high school with the stereotypical students: Lance the jock, Jennifer the cheerleader, Marco, the bad boy/desperado, and Will, the senior class president, quarterback, and all around good guy. But not everyone at Avalon High is who they appear to be, not even Ellie herself. Eventually, it becomes apparent that Avalon High is a situation where the ancient Arthurian legend is repeating itself.</p><h2>Cast</h2><ul><li>Britt Robertson</li><li>Gregg Sulkin</li><li>Joey Pollari</li><li>Devon Graye</li><li>Molly C. Quinn</li><li>Steve Valentine</li><li>Chris Tavarez</li><li>Don Lake</li></ul></div></div></div>
+    
+    <div id="root"><div id="cb-facts"><img src="https://image.tmdb.org/t/p/w342/A0VRhkL3l7YWHH4FTWMCki55rfx.jpg" alt="Poster for Avalon High (2011)" width="180" height="270"><div><h1><bdi>Avalon High</bdi></h1><p>2011 · 91 min</p><p>Directed by <bdi>Stuart Gillard</bdi></p><h2>Genres</h2><ul><li>Fantasy</li><li>Family</li><li>Drama</li><li>TV movie</li></ul><h2>Story</h2><p dir="auto">Elaine &quot;Ellie&quot; Harrison has just moved from Minnesota to Annapolis, Maryland while her parents take a year-long sabbatical to continue their medieval studies in nearby Washington D.C. Her new high school, Avalon High, seems like a typical high school with the stereotypical students: Lance the jock, Jennifer the cheerleader, Marco, the bad boy/desperado, and Will, the senior class president, quarterback, and all around good guy. But not everyone at Avalon High is who they appear to be, not even Ellie herself. Eventually, it becomes apparent that Avalon High is a situation where the ancient Arthurian legend is repeating itself.</p><h2>Cast</h2><ul><li>Britt Robertson</li><li>Gregg Sulkin</li><li>Joey Pollari</li><li>Devon Graye</li><li>Molly C. Quinn</li><li>Steve Valentine</li><li>Chris Tavarez</li><li>Don Lake</li></ul></div></div></div>
     
     
     <script src="/boot-guard.js?v=1" defer></script>
