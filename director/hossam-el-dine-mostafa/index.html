@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Hossam El Dine Mostafa</bdi></h1><p>84 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/hayat-ghania-1957">Hayat Ghania (1957)</a></li><li><a href="/film/kefaya-ya-ein-1956">Kefaya ya Ein (1956)</a></li><li><a href="/film/shall-i-kill-my-husband-1958">Shall I Kill My Husband? (1958)</a></li><li><a href="/film/ismail-yassin-for-sale-1958">Ismail Yassin for sale! (1958)</a></li><li><a href="/film/bufakkar-filli-nassini-1959">Bufakkar filli nassini (1959)</a></li><li><a href="/film/i-am-innocent-1959">I Am Innocent (1959)</a></li><li><a href="/film/wadaan-ya-hub-1960">Wadaan ya hub (1960)</a></li><li><a href="/film/seraa-fil-jebel-1961">Seraa fil jebel (1961)</a></li><li><a href="/film/abu-al-layl-1960">Abu Al-layl (1960)</a></li><li><a href="/film/sett-el-banat-1961">Sett El Banat (1961)</a></li><li><a href="/film/the-three-troublemakers-1962">The Three Troublemakers (1962)</a></li><li><a href="/film/bekaya-azraa-1962">Bekaya azraa (1962)</a></li><li><a href="/film/ayam-bela-hob-1962">Ayam Bela Hob (1962)</a></li><li><a href="/film/a-hero-till-the-end-1963">A Hero Till the End (1963)</a></li><li><a href="/film/shakawet-banat-1963">Shakawet banat (1963)</a></li><li><a href="/film/the-dark-glasses-1963">The Dark Glasses (1963)</a></li><li><a href="/film/serr-el-hareba-1963">Serr el hareba (1963)</a></li><li><a href="/film/harbor-girl-1964">harbor girl (1964)</a></li><li><a href="/film/adham-al-sharqawi-1964">Adham Al-Sharqawi (1964)</a></li><li><a href="/film/the-road-1964">The Road (1964)</a></li><li><a href="/film/harib-min-al-ayyam-1965">Harib min Al-Ayyam (1965)</a></li><li><a href="/film/el-mughammerun-el-talata-1965">El mughammerun el talata (1965)</a></li><li><a href="/film/chakawet-rejala-1966">Chakawet rejala (1966)</a></li><li><a href="/film/naughty-girl-1967">Naughty Girl (1967)</a></li><li><a href="/film/the-quail-and-autumn-1967">The Quail and Autumn (1967)</a></li><li><a href="/film/film-1966-10">نساء وذئاب (1966)</a></li><li><a href="/film/a-crime-in-the-calm-neighbourhood-1967">A Crime in the Calm Neighbourhood (1967)</a></li><li><a href="/film/what-a-prank-1968">What a Prank! (1968)</a></li><li><a href="/film/very-funny-world-1968">Very funny world (1968)</a></li><li><a href="/film/shatte-e-el-marah-1967">Shatte&#39;e El-Marah (1967)</a></li><li><a href="/film/al-masageen-al-talata-1968">Al-Masageen Al-Talata (1968)</a></li><li><a href="/film/shanbu-fi-al-musayda-1968">Shanbu Fi Al-Musayda (1968)</a></li><li><a href="/film/bogazici-soygunu-1969">Boğaziçi Soygunu (1969)</a></li><li><a href="/film/film-1969-3">الشجعان الثلاثة (1969)</a></li><li><a href="/film/ebn-al-shaitan-1969">Ebn Al-Shaitan (1969)</a></li><li><a href="/film/she-and-the-devils-1969">She and the devils (1969)</a></li><li><a href="/film/the-bad-guys-1970">The Bad Guys (1970)</a></li><li><a href="/film/end-of-the-devils-1970">End of the devils (1970)</a></li><li><a href="/film/the-fox-and-the-chameleon-1970">The fox and the chameleon (1970)</a></li><li><a href="/film/a-woman-and-a-man-1971">A Woman and a Man (1971)</a></li><li><a href="/film/esabat-el-shaytaan-1971">Esabat El Shaytaan (1971)</a></li><li><a href="/film/shayatteen-el-bahr-1972">Shayatteen El-bahr (1972)</a></li><li><a href="/film/the-kidnappers-1972">The kidnappers (1972)</a></li><li><a href="/film/al-shaima-1972">Al-Shaima (1972)</a></li><li><a href="/film/molok-al-shar-1972">Molok Al Shar (1972)</a></li><li><a href="/film/two-faced-1973">Two-faced (1973)</a></li><li><a href="/film/alshayatin-fi-ajaza-1973">Alshayatin fi &#39;ajaza (1973)</a></li><li><a href="/film/el-banat-wel-mercedes-1973">El Banat Wel Mercedes (1973)</a></li><li><a href="/film/word-of-honour-1973">Word of Honour (1973)</a></li><li><a href="/film/al-shahat-1973">Al-Shahat (1973)</a></li><li><a href="/film/the-city-s-lost-souls-1974">The City&#39;s Lost Souls (1974)</a></li><li><a href="/film/girls-and-love-1974">Girls and love (1974)</a></li><li><a href="/film/al-abtaal-1974">Al Abtaal (1974)</a></li><li><a href="/film/thickets-of-stems-1974">Thickets of stems (1974)</a></li><li><a href="/film/the-giants-1974">The Giants (1974)</a></li><li><a href="/film/the-bullet-is-still-in-my-pocket-1974">The Bullet is Still in My Pocket (1974)</a></li><li><a href="/film/film-1974">الأخوة الأعداء (1974)</a></li><li><a href="/film/sabreen-1975">Sabreen (1975)</a></li><li><a href="/film/the-victims-1975">The Victims (1975)</a></li><li><a href="/film/nesaa-daeaat-nesaa-bela-ghaad-1975">Nesaa Daeaat/ Nesaa Bela Ghaad (1975)</a></li></ul></div></div>

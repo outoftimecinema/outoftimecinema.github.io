@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Hussein Arar</bdi></h1><p>44 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-escape-1991">The Escape (1991)</a></li><li><a href="/film/shams-el-zanaty-1991">Shams El Zanaty (1991)</a></li><li><a href="/film/the-nobody-1984">The Nobody (1984)</a></li><li><a href="/film/first-year-of-deception-2004">First Year of Deception (2004)</a></li><li><a href="/film/el-zalem-wel-mazloom-1989">El Zalem Wel Mazloom (1989)</a></li><li><a href="/film/a-generous-gesture-2001">A Generous Gesture (2001)</a></li><li><a href="/film/sayidati-anisati-1990">Sayidati Anisati (1990)</a></li><li><a href="/film/the-night-of-bakiza-and-zaghlouls-arrest-1988">The Night of Bakiza and Zaghloul’s Arrest (1988)</a></li><li><a href="/film/the-world-on-a-dove-s-wing-1989">The World on a Dove&#39;s Wing (1989)</a></li><li><a href="/film/why-o-violet-1993">Why, O Violet? (1993)</a></li><li><a href="/film/dantela-1998">Dantela (1998)</a></li><li><a href="/film/look-admire-2001">Look &amp; Admire (2001)</a></li><li><a href="/film/the-bakery-1984">The Bakery (1984)</a></li><li><a href="/film/ai-ai-1992">Ai Ai (1992)</a></li><li><a href="/film/blood-on-the-asphalt-1992">Blood on the Asphalt (1992)</a></li><li><a href="/film/half-a-rabbit-1983">Half a Rabbit (1983)</a></li><li><a href="/film/khaleel-after-modification-1987">Khaleel after Modification (1987)</a></li><li><a href="/film/qanun-ika-1991">Qanun Ika (1991)</a></li><li><a href="/film/the-addict-1983">The Addict (1983)</a></li><li><a href="/film/abu-kartona-1991">Abu-Kartona (1991)</a></li><li><a href="/film/al-nasabin-1984">Al-Nasabin (1984)</a></li><li><a href="/film/assassination-1996">Assassination (1996)</a></li><li><a href="/film/the-curse-1984">The Curse (1984)</a></li><li><a href="/film/the-extension-1996">The Extension (1996)</a></li><li><a href="/film/the-joy-thief-1995">The Joy thief (1995)</a></li><li><a href="/film/727-1994">727 (1994)</a></li><li><a href="/film/a-man-killed-by-love-1986">A man killed by love (1986)</a></li><li><a href="/film/a-woman-s-destiny-2000">A Woman&#39;s Destiny (2000)</a></li><li><a href="/film/da-et-zar-1986">Da&#39;et Zar (1986)</a></li><li><a href="/film/el-meaalema-samah-1989">El Meaalema Samah (1989)</a></li><li><a href="/film/el-shaytan-yuqaddem-hallan-1991">El-Shaytan Yuqaddem Hallan (1991)</a></li><li><a href="/film/fattah-tabhas-aaan-el-hob-1977">Fattah Tabhas Aaan El Hob (1977)</a></li><li><a href="/film/kelab-el-madina-1995">Kelab El Madina (1995)</a></li><li><a href="/film/leila-asal-1990">Leila Asal (1990)</a></li><li><a href="/film/love-alone-is-not-enough-1981">Love Alone is Not Enough (1981)</a></li><li><a href="/film/obedience-warning-1993">Obedience Warning (1993)</a></li><li><a href="/film/oh-my-country-ah-1986">Oh My Country...Ah (1986)</a></li><li><a href="/film/revenge-game-1992">Revenge Game (1992)</a></li><li><a href="/film/sorry-i-refuse-the-divorce-1980">Sorry i refuse the divorce (1980)</a></li><li><a href="/film/the-lock-1982">The Lock (1982)</a></li><li><a href="/film/the-mud-1987">The Mud (1987)</a></li><li><a href="/film/the-orphan-and-the-wolves-1993">The Orphan and the Wolves (1993)</a></li><li><a href="/film/those-are-the-farmers-1992">Those are the Farmers (1992)</a></li><li><a href="/film/we-share-your-joy-1988">We Share Your Joy (1988)</a></li></ul></div></div>

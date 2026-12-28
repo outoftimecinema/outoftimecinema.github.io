@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Romany Malco</bdi></h1><p>15 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-40-year-old-virgin-2005">The 40 Year-Old Virgin (2005)</a></li><li><a href="/film/the-duff-2015">The DUFF (2015)</a></li><li><a href="/film/last-vegas-2013">Last Vegas (2013)</a></li><li><a href="/film/the-tuxedo-2002">The Tuxedo (2002)</a></li><li><a href="/film/blades-of-glory-2007">Blades of Glory (2007)</a></li><li><a href="/film/night-school-2018">Night School (2018)</a></li><li><a href="/film/think-like-a-man-2012">Think Like a Man (2012)</a></li><li><a href="/film/the-love-guru-2008">The Love Guru (2008)</a></li><li><a href="/film/baby-mama-2008">Baby Mama (2008)</a></li><li><a href="/film/a-little-bit-of-heaven-2011">A Little Bit of Heaven (2011)</a></li><li><a href="/film/top-five-2014">Top Five (2014)</a></li><li><a href="/film/when-the-bough-breaks-2016">When the Bough Breaks (2016)</a></li><li><a href="/film/almost-christmas-2016">Almost Christmas (2016)</a></li><li><a href="/film/holiday-rush-2019">Holiday Rush (2019)</a></li><li><a href="/film/saint-john-of-las-vegas-2010">Saint John of Las Vegas (2010)</a></li></ul></div></div>

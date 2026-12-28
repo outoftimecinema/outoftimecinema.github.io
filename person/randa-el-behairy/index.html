@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Randa El Behairy</bdi></h1><p>32 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/hassan-and-marcus-2008">Hassan and Marcus (2008)</a></li><li><a href="/film/leisure-time-2006">Leisure Time (2006)</a></li><li><a href="/film/mind-your-own-business-2007">Mind Your Own Business (2007)</a></li><li><a href="/film/neama-bay-2007">Neama Bay (2007)</a></li><li><a href="/film/double-faces-2006">Double Faces (2006)</a></li><li><a href="/film/feelings-2010">Feelings (2010)</a></li><li><a href="/film/run-away-kids-2006">Run Away Kids (2006)</a></li><li><a href="/film/high-fences-2020">High Fences (2020)</a></li><li><a href="/film/men-who-don-t-know-the-impossible-2002">Men Who Don&#39;t Know the Impossible (2002)</a></li><li><a href="/film/room-707-2007">Room 707 (2007)</a></li><li><a href="/film/a-girl-from-dar-el-salam-2014">A Girl from Dar El Salam (2014)</a></li><li><a href="/film/hard-days-2009">Hard Days (2009)</a></li><li><a href="/film/have-we-met-before-2008">Have We Met Before (2008)</a></li><li><a href="/film/let-s-dance-2006">Let&#39;s Dance (2006)</a></li><li><a href="/film/saber-google-2016">Saber Google (2016)</a></li><li><a href="/film/stolen-kisses-2008">Stolen Kisses (2008)</a></li><li><a href="/film/the-day-we-met-2009">The Day We Met (2009)</a></li><li><a href="/film/cold-winter-2015">Cold Winter (2015)</a></li><li><a href="/film/kazanova-2019">Kazanova (2019)</a></li><li><a href="/film/life-upside-down-2015">Life upside down (2015)</a></li><li><a href="/film/the-princess-2013">The Princess (2013)</a></li><li><a href="/film/the-runaways-2013">The Runaways (2013)</a></li><li><a href="/film/uncensored-2009">Uncensored (2009)</a></li><li><a href="/film/account-statement-2007">Account Statement (2007)</a></li><li><a href="/film/dollars-dollars-2023">Dollars dollars (2023)</a></li><li><a href="/film/elshrabia-2024">Elshrabia (2024)</a></li><li><a href="/film/living-the-moment-2010">Living the Moment (2010)</a></li><li><a href="/film/saboba-2012">Saboba (2012)</a></li><li><a href="/film/the-blue-whale-2020">The Blue Whale (2020)</a></li><li><a href="/film/the-end-of-the-world-2006">The End of the World (2006)</a></li><li><a href="/film/film-2023-2">ساحر النساء (2023)</a></li><li><a href="/film/film-2008">ليلة في القمر (2008)</a></li></ul></div></div>

@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Billy Bletcher</bdi></h1><p>33 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/dumbo-1941">Dumbo (1941)</a></li><li><a href="/film/three-little-pigs-1933">Three Little Pigs (1933)</a></li><li><a href="/film/the-legend-of-sleepy-hollow-1949">The Legend of Sleepy Hollow (1949)</a></li><li><a href="/film/get-a-horse-2013">Get a Horse! (2013)</a></li><li><a href="/film/thru-the-mirror-1936">Thru the Mirror (1936)</a></li><li><a href="/film/der-fuehrer-s-face-1943">Der Fuehrer&#39;s Face (1943)</a></li><li><a href="/film/lonesome-ghosts-1937">Lonesome Ghosts (1937)</a></li><li><a href="/film/the-big-bad-wolf-1934">The Big Bad Wolf (1934)</a></li><li><a href="/film/the-golden-touch-1935">The Golden Touch (1935)</a></li><li><a href="/film/three-little-wolves-1936">Three Little Wolves (1936)</a></li><li><a href="/film/ye-olden-days-1933">Ye Olden Days (1933)</a></li><li><a href="/film/i-love-to-singa-1936">I Love to Singa (1936)</a></li><li><a href="/film/porky-in-wackyland-1938">Porky in Wackyland (1938)</a></li><li><a href="/film/building-a-building-1933">Building a Building (1933)</a></li><li><a href="/film/mr-mouse-takes-a-trip-1940">Mr. Mouse Takes a Trip (1940)</a></li><li><a href="/film/three-blind-mouseketeers-1936">Three Blind Mouseketeers (1936)</a></li><li><a href="/film/quiet-please-1945">Quiet Please! (1945)</a></li><li><a href="/film/little-red-riding-rabbit-1944">Little Red Riding Rabbit (1944)</a></li><li><a href="/film/a-knight-for-a-day-1946">A Knight for a Day (1946)</a></li><li><a href="/film/heavenly-puss-1949">Heavenly Puss (1949)</a></li><li><a href="/film/modern-inventions-1937">Modern Inventions (1937)</a></li><li><a href="/film/dog-trouble-1942">Dog Trouble (1942)</a></li><li><a href="/film/pluto-s-judgement-day-1935">Pluto&#39;s Judgement Day (1935)</a></li><li><a href="/film/the-new-neighbor-1953">The New Neighbor (1953)</a></li><li><a href="/film/the-bodyguard-1944">The Bodyguard (1944)</a></li><li><a href="/film/moving-day-1936">Moving Day (1936)</a></li><li><a href="/film/solid-serenade-1946">Solid Serenade (1946)</a></li><li><a href="/film/who-killed-who-1943">Who Killed Who? (1943)</a></li><li><a href="/film/symphony-hour-1942">Symphony Hour (1942)</a></li><li><a href="/film/who-killed-cock-robin-1935">Who Killed Cock Robin? (1935)</a></li><li><a href="/film/donald-s-ostrich-1937">Donald&#39;s Ostrich (1937)</a></li><li><a href="/film/officer-duck-1939">Officer Duck (1939)</a></li><li><a href="/film/me-and-my-pal-1933">Me and My Pal (1933)</a></li></ul></div></div>

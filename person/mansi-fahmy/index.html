@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Mansi Fahmy</bdi></h1><p>25 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/lachine-the-people-s-hope-1938">Lachine, the People&#39;s Hope (1938)</a></li><li><a href="/film/i-love-wrongdoing-1942">I Love Wrongdoing (1942)</a></li><li><a href="/film/passion-and-revenge-1944">Passion and Revenge (1944)</a></li><li><a href="/film/wedad-1936">Wedad (1936)</a></li><li><a href="/film/dananeir-1940">Dananeir (1940)</a></li><li><a href="/film/daughter-of-the-nile-1929">Daughter of the Nile (1929)</a></li><li><a href="/film/sons-of-aristocrats-1932">Sons of Aristocrats (1932)</a></li><li><a href="/film/antar-effendi-1935">Antar Effendi (1935)</a></li><li><a href="/film/bint-al-sheikh-1943">Bint Al-Sheikh (1943)</a></li><li><a href="/film/eayida-1942">Eayida (1942)</a></li><li><a href="/film/faeil-khayr-1953">Faeil Khayr (1953)</a></li><li><a href="/film/gharam-el-sheyukh-1946">Gharam El Sheyukh (1946)</a></li><li><a href="/film/in-a-rainy-night-1939">In a rainy night (1939)</a></li><li><a href="/film/layla-in-the-dark-1944">Layla in the dark (1944)</a></li><li><a href="/film/leila-ghadet-el-camelia-1942">Leila, ghadet el camelia (1942)</a></li><li><a href="/film/my-heart-is-my-guide-1947">My Heart is My Guide (1947)</a></li><li><a href="/film/the-life-of-darkness-1940">The Life of Darkness (1940)</a></li><li><a href="/film/the-straight-road-1943">The Straight Road (1943)</a></li><li><a href="/film/the-time-of-miracles-1952">The Time of Miracles (1952)</a></li><li><a href="/film/under-the-sky-of-egypt-1928">Under The Sky of Egypt (1928)</a></li><li><a href="/film/almar-a-kl-shay-1953">Almar&#39;a kl shay&#39; (1953)</a></li><li><a href="/film/children-of-the-poor-1942">Children of the poor (1942)</a></li><li><a href="/film/majda-1943">Majda (1943)</a></li><li><a href="/film/sheikh-hassan-1954">Sheikh Hassan (1954)</a></li><li><a href="/film/the-killer-1948">The Killer (1948)</a></li></ul></div></div>

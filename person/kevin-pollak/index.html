@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Kevin Pollak</bdi></h1><p>39 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-usual-suspects-1995">The Usual Suspects (1995)</a></li><li><a href="/film/casino-1995">Casino (1995)</a></li><li><a href="/film/war-dogs-2016">War Dogs (2016)</a></li><li><a href="/film/a-few-good-men-1992">A Few Good Men (1992)</a></li><li><a href="/film/she-s-all-that-1999">She&#39;s All That (1999)</a></li><li><a href="/film/end-of-days-1999">End of Days (1999)</a></li><li><a href="/film/the-whole-nine-yards-2000">The Whole Nine Yards (2000)</a></li><li><a href="/film/hostage-2005">Hostage (2005)</a></li><li><a href="/film/cop-out-2010">Cop Out (2010)</a></li><li><a href="/film/the-whole-ten-yards-2004">The Whole Ten Yards (2004)</a></li><li><a href="/film/grumpy-old-men-1993">Grumpy Old Men (1993)</a></li><li><a href="/film/3000-miles-to-graceland-2001">3000 Miles to Graceland (2001)</a></li><li><a href="/film/grumpier-old-men-1995">Grumpier Old Men (1995)</a></li><li><a href="/film/l-a-story-1991">L.A. Story (1991)</a></li><li><a href="/film/ricochet-1991">Ricochet (1991)</a></li><li><a href="/film/middle-men-2009">Middle Men (2009)</a></li><li><a href="/film/the-late-bloomer-2016">The Late Bloomer (2016)</a></li><li><a href="/film/picture-this-2008">Picture This (2008)</a></li><li><a href="/film/canadian-bacon-1995">Canadian Bacon (1995)</a></li><li><a href="/film/columbus-circle-2012">Columbus Circle (2012)</a></li><li><a href="/film/three-christs-2017">Three Christs (2017)</a></li><li><a href="/film/house-arrest-1996">House Arrest (1996)</a></li><li><a href="/film/goodrich-2024">Goodrich (2024)</a></li><li><a href="/film/numb-2007">Numb (2007)</a></li><li><a href="/film/juwanna-mann-2002">Juwanna Mann (2002)</a></li><li><a href="/film/choose-2011">Choose (2011)</a></li><li><a href="/film/another-you-1991">Another You (1991)</a></li><li><a href="/film/avalon-1990">Avalon (1990)</a></li><li><a href="/film/otis-2008">Otis (2008)</a></li><li><a href="/film/truth-or-consequences-n-m-1997">Truth or Consequences, N.M. (1997)</a></li><li><a href="/film/comedy-central-roast-of-bruce-willis-2018">Comedy Central Roast of Bruce Willis (2018)</a></li><li><a href="/film/blizzard-2003">Blizzard (2003)</a></li><li><a href="/film/indian-summer-1993">Indian Summer (1993)</a></li><li><a href="/film/perfect-bid-the-contestant-who-knew-too-much-2017">Perfect Bid: The Contestant Who Knew Too Much (2017)</a></li><li><a href="/film/clean-slate-1994">Clean Slate (1994)</a></li><li><a href="/film/tortured-2008">Tortured (2008)</a></li><li><a href="/film/grace-unplugged-2013">Grace Unplugged (2013)</a></li><li><a href="/film/the-sex-monster-1999">The Sex Monster (1999)</a></li><li><a href="/film/miami-rhapsody-1995">Miami Rhapsody (1995)</a></li></ul></div></div>

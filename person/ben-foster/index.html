@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ben Foster</bdi></h1><p>40 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/warcraft-2016">Warcraft (2016)</a></li><li><a href="/film/inferno-2016">Inferno (2016)</a></li><li><a href="/film/hell-or-high-water-2016">Hell or High Water (2016)</a></li><li><a href="/film/lone-survivor-2013">Lone Survivor (2013)</a></li><li><a href="/film/3-10-to-yuma-2007">3:10 to Yuma (2007)</a></li><li><a href="/film/the-mechanic-2011">The Mechanic (2011)</a></li><li><a href="/film/the-punisher-2004">The Punisher (2004)</a></li><li><a href="/film/30-days-of-night-2007">30 Days of Night (2007)</a></li><li><a href="/film/hustle-2022">Hustle (2022)</a></li><li><a href="/film/pandorum-2009">Pandorum (2009)</a></li><li><a href="/film/contraband-2012">Contraband (2012)</a></li><li><a href="/film/hostage-2005">Hostage (2005)</a></li><li><a href="/film/the-finest-hours-2016">The Finest Hours (2016)</a></li><li><a href="/film/alpha-dog-2006">Alpha Dog (2006)</a></li><li><a href="/film/leave-no-trace-2018">Leave No Trace (2018)</a></li><li><a href="/film/kill-your-darlings-2013">Kill Your Darlings (2013)</a></li><li><a href="/film/emancipation-2022">Emancipation (2022)</a></li><li><a href="/film/the-contractor-2022">The Contractor (2022)</a></li><li><a href="/film/11-14-2004">11:14 (2004)</a></li><li><a href="/film/rock-n-roll-2017">Rock&#39;n Roll (2017)</a></li><li><a href="/film/galveston-2018">Galveston (2018)</a></li><li><a href="/film/medieval-2022">Medieval (2022)</a></li><li><a href="/film/the-program-2015">The Program (2015)</a></li><li><a href="/film/the-messenger-2009">The Messenger (2009)</a></li><li><a href="/film/ain-t-them-bodies-saints-2013">Ain&#39;t Them Bodies Saints (2013)</a></li><li><a href="/film/rampart-2011">Rampart (2011)</a></li><li><a href="/film/finestkind-2023">Finestkind (2023)</a></li><li><a href="/film/big-trouble-2002">Big Trouble (2002)</a></li><li><a href="/film/get-over-it-2001">Get Over It (2001)</a></li><li><a href="/film/360-2012">360 (2012)</a></li><li><a href="/film/christy-2025">Christy (2025)</a></li><li><a href="/film/the-survivor-2022">The Survivor (2022)</a></li><li><a href="/film/motor-city-2026">Motor City (2026)</a></li><li><a href="/film/bang-bang-you-re-dead-2003">Bang Bang You&#39;re Dead (2003)</a></li><li><a href="/film/sharp-corner-2025">Sharp Corner (2025)</a></li><li><a href="/film/northfork-2003">Northfork (2003)</a></li><li><a href="/film/liberty-heights-1999">Liberty Heights (1999)</a></li><li><a href="/film/love-marilyn-2013">Love, Marilyn (2013)</a></li><li><a href="/film/birds-of-america-2008">Birds of America (2008)</a></li><li><a href="/film/king-ivory-2025">King Ivory (2025)</a></li></ul></div></div>

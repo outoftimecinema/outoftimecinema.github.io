@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Mario Adorf</bdi></h1><p>21 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-bird-with-the-crystal-plumage-1970">The Bird with the Crystal Plumage (1970)</a></li><li><a href="/film/the-tin-drum-1979">The Tin Drum (1979)</a></li><li><a href="/film/caliber-9-1972">Caliber 9 (1972)</a></li><li><a href="/film/the-treasure-of-san-gennaro-1966">The Treasure of San Gennaro (1966)</a></li><li><a href="/film/i-knew-her-well-1965">I Knew Her Well (1965)</a></li><li><a href="/film/major-dundee-1965">Major Dundee (1965)</a></li><li><a href="/film/apache-gold-1963">Apache Gold (1963)</a></li><li><a href="/film/fedora-1978">Fedora (1978)</a></li><li><a href="/film/felidae-1994">Felidae (1994)</a></li><li><a href="/film/lola-1981">Lola (1981)</a></li><li><a href="/film/the-italian-connection-1972">The Italian Connection (1972)</a></li><li><a href="/film/the-lost-honor-of-katharina-blum-1975">The Lost Honor of Katharina Blum (1975)</a></li><li><a href="/film/short-night-of-glass-dolls-1971">Short Night of Glass Dolls (1971)</a></li><li><a href="/film/the-holcroft-covenant-1985">The Holcroft Covenant (1985)</a></li><li><a href="/film/what-have-they-done-to-your-daughters-1974">What Have They Done to Your Daughters? (1974)</a></li><li><a href="/film/momo-1986">Momo (1986)</a></li><li><a href="/film/francesco-1989">Francesco (1989)</a></li><li><a href="/film/the-specialists-1969">The Specialists (1969)</a></li><li><a href="/film/deadlock-1970">Deadlock (1970)</a></li><li><a href="/film/the-dirty-game-1965">The Dirty Game (1965)</a></li><li><a href="/film/sand-love-and-salt-1957">Sand, Love and Salt (1957)</a></li></ul></div></div>

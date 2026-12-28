@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Abd Allah Meshref</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/hassan-and-marcus-2008">Hassan and Marcus (2008)</a></li><li><a href="/film/abu-ali-2005">Abu Ali (2005)</a></li><li><a href="/film/a-groom-from-a-security-agency-2004">A Groom from a Security Agency (2004)</a></li><li><a href="/film/made-in-egypt-2014">Made in Egypt (2014)</a></li><li><a href="/film/a-break-we-ll-be-right-back-2011">A Break We&#39;ll Be Right Back (2011)</a></li><li><a href="/film/a-natural-born-fool-2004">A Natural Born Fool (2004)</a></li><li><a href="/film/one-of-the-people-2006">One of the People (2006)</a></li><li><a href="/film/no-retreat-no-surrender-2010">No Retreat, No Surrender (2010)</a></li><li><a href="/film/born-to-be-a-criminal-2006">Born to Be a Criminal (2006)</a></li><li><a href="/film/lembi-8-giga-2010">Lembi 8 Giga (2010)</a></li><li><a href="/film/at-cairo-s-railway-station-2006">At Cairo&#39;s Railway Station (2006)</a></li><li><a href="/film/bobbos-2009">Bobbos (2009)</a></li><li><a href="/film/mido-the-troublemaker-2003">Mido the Troublemaker (2003)</a></li><li><a href="/film/captain-hima-2008">Captain Hima (2008)</a></li><li><a href="/film/the-seventh-sense-2005">The Seventh Sense (2005)</a></li><li><a href="/film/tattah-2013">Tattah (2013)</a></li><li><a href="/film/mr-abu-al-araby-arrived-2005">Mr. Abu Al-Araby Arrived (2005)</a></li><li><a href="/film/nanny-doody-2008">Nanny Doody (2008)</a></li><li><a href="/film/omar-salma-3-2012">Omar &amp; Salma 3 (2012)</a></li><li><a href="/film/chief-omar-harb-2008">Chief Omar Harb (2008)</a></li><li><a href="/film/the-escape-1991">The Escape (1991)</a></li><li><a href="/film/the-three-are-tricking-her-2010">The Three Are Tricking Her (2010)</a></li><li><a href="/film/the-egg-and-the-stone-1990">The Egg and the Stone (1990)</a></li><li><a href="/film/captain-of-egypt-2015">Captain of Egypt (2015)</a></li><li><a href="/film/handing-them-over-2022">Handing Them Over (2022)</a></li><li><a href="/film/morning-lies-2006">Morning Lies (2006)</a></li><li><a href="/film/samir-abu-el-nil-2013">Samir Abu el Nil (2013)</a></li><li><a href="/film/almost-corrupted-2008">Almost Corrupted (2008)</a></li><li><a href="/film/i-am-not-with-them-2007">I Am Not With Them (2007)</a></li><li><a href="/film/monsters-run-1987">Monsters Run (1987)</a></li><li><a href="/film/hero-of-paper-1988">Hero of Paper (1988)</a></li><li><a href="/film/execution-of-a-dead-man-1985">Execution Of A Dead Man (1985)</a></li><li><a href="/film/love-trip-2001">Love Trip (2001)</a></li><li><a href="/film/mind-your-own-business-2007">Mind Your Own Business (2007)</a></li><li><a href="/film/my-guide-dog-2013">My Guide Dog (2013)</a></li><li><a href="/film/agamista-2007">Agamista (2007)</a></li><li><a href="/film/four-on-an-official-mission-1987">Four On An Official Mission (1987)</a></li><li><a href="/film/our-love-kangaroo-2016">Our Love kangaroo (2016)</a></li><li><a href="/film/shantet-hamza-2017">Shantet Hamza (2017)</a></li><li><a href="/film/agent-number-13-1989">Agent number 13 (1989)</a></li><li><a href="/film/coming-so-fast-2005">Coming So Fast (2005)</a></li><li><a href="/film/divorcing-a-man-2005">Divorcing a Man (2005)</a></li><li><a href="/film/on-the-go-2024">On the Go (2024)</a></li><li><a href="/film/a-bold-heart-2002">A Bold Heart (2002)</a></li><li><a href="/film/best-friends-2009">Best Friends (2009)</a></li><li><a href="/film/mrs-tamtam-2018">Mrs. Tamtam (2018)</a></li><li><a href="/film/talking-about-love-2004">Talking About Love (2004)</a></li><li><a href="/film/a-point-of-view-1989">A Point Of View (1989)</a></li><li><a href="/film/cinderella-in-arabic-2006">Cinderella in Arabic (2006)</a></li><li><a href="/film/hallucinations-1988">Hallucinations (1988)</a></li><li><a href="/film/humiliation-1990">Humiliation (1990)</a></li><li><a href="/film/rape-1989">Rape (1989)</a></li><li><a href="/film/the-execution-squad-1989">The Execution Squad (1989)</a></li><li><a href="/film/why-does-the-sea-laugh-1995">Why Does the Sea Laugh (1995)</a></li><li><a href="/film/cariokee-2008">Cariokee (2008)</a></li><li><a href="/film/ladies-threshold-1995">Ladies&#39; Threshold (1995)</a></li><li><a href="/film/spinal-column-2016">Spinal Column (2016)</a></li><li><a href="/film/the-day-we-met-2009">The Day We Met (2009)</a></li><li><a href="/film/the-dove-hunter-2009">The Dove Hunter (2009)</a></li><li><a href="/film/the-good-the-bad-and-the-playful-2019">The Good, The Bad, and The Playful (2019)</a></li></ul></div></div>

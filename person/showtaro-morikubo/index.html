@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Showtaro Morikubo</bdi></h1><p>10 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-last-naruto-the-movie-2014">The Last: Naruto the Movie (2014)</a></li><li><a href="/film/final-fantasy-vii-advent-children-2005">Final Fantasy VII: Advent Children (2005)</a></li><li><a href="/film/naruto-shippuden-the-movie-bonds-2008">Naruto Shippuden the Movie: Bonds (2008)</a></li><li><a href="/film/naruto-shippuden-the-movie-the-will-of-fire-2009">Naruto Shippuden the Movie: The Will of Fire (2009)</a></li><li><a href="/film/naruto-the-movie-legend-of-the-stone-of-gelel-2005">Naruto the Movie: Legend of the Stone of Gelel (2005)</a></li><li><a href="/film/mazinger-z-infinity-2017">Mazinger Z: Infinity (2017)</a></li><li><a href="/film/spriggan-1998">Spriggan (1998)</a></li><li><a href="/film/naruto-ova-9-chunin-exam-on-fire-and-naruto-vs-konohamaru-2011">Naruto OVA 9: Chunin Exam on Fire! and Naruto vs. Konohamaru! (2011)</a></li><li><a href="/film/naruto-ova-7-naruto-the-genie-and-the-three-wishes-believe-it-2010">Naruto OVA 7: Naruto, the Genie, and the Three Wishes, Believe It! (2010)</a></li><li><a href="/film/aura-koga-maryuin-s-last-war-2013">Aura: Koga Maryuin&#39;s Last War (2013)</a></li></ul></div></div>

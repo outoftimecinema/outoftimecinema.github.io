@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Casper Van Dien</bdi></h1><p>29 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/sleepy-hollow-1999">Sleepy Hollow (1999)</a></li><li><a href="/film/starship-troopers-1997">Starship Troopers (1997)</a></li><li><a href="/film/starship-troopers-3-marauder-2008">Starship Troopers 3: Marauder (2008)</a></li><li><a href="/film/the-pact-2012">The Pact (2012)</a></li><li><a href="/film/starship-troopers-traitor-of-mars-2017">Starship Troopers: Traitor of Mars (2017)</a></li><li><a href="/film/the-flood-2023">The Flood (2023)</a></li><li><a href="/film/mad-heidi-2022">Mad Heidi (2022)</a></li><li><a href="/film/dracula-3000-2004">Dracula 3000 (2004)</a></li><li><a href="/film/python-2000">Python (2000)</a></li><li><a href="/film/the-2nd-2020">The 2nd (2020)</a></li><li><a href="/film/avengers-grimm-2015">Avengers Grimm (2015)</a></li><li><a href="/film/500-mph-storm-2013">500 MPH Storm (2013)</a></li><li><a href="/film/fugitive-at-17-2012">Fugitive at 17 (2012)</a></li><li><a href="/film/shark-attack-1999">Shark Attack (1999)</a></li><li><a href="/film/lady-driver-2020">Lady Driver (2020)</a></li><li><a href="/film/g-loc-2020">G-Loc (2020)</a></li><li><a href="/film/sleeping-beauty-2014">Sleeping Beauty (2014)</a></li><li><a href="/film/battle-for-saipan-2022">Battle for Saipan (2022)</a></li><li><a href="/film/sharktopus-vs-whalewolf-2015">Sharktopus vs. Whalewolf (2015)</a></li><li><a href="/film/christmas-twister-2012">Christmas Twister (2012)</a></li><li><a href="/film/june-2015">June (2015)</a></li><li><a href="/film/the-omega-code-1999">The Omega Code (1999)</a></li><li><a href="/film/hunt-club-2023">Hunt Club (2023)</a></li><li><a href="/film/the-time-shifters-1999">The Time Shifters (1999)</a></li><li><a href="/film/the-curse-of-king-tut-s-tomb-2006">The Curse of King Tut&#39;s Tomb (2006)</a></li><li><a href="/film/modern-vampires-1998">Modern Vampires (1998)</a></li><li><a href="/film/noobz-2013">Noobz (2013)</a></li><li><a href="/film/beastmaster-iii-the-eye-of-braxus-1996">Beastmaster III: The Eye of Braxus (1996)</a></li><li><a href="/film/tarzan-and-the-lost-city-1998">Tarzan and the Lost City (1998)</a></li></ul></div></div>

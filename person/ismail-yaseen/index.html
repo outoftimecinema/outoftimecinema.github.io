@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ismail Yaseen</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-magical-lantern-1960">The Magical Lantern (1960)</a></li><li><a href="/film/gold-1953">Gold (1953)</a></li><li><a href="/film/have-mercy-1953">Have Mercy (1953)</a></li><li><a href="/film/ismail-yassine-in-the-army-1955">Ismail Yassine in the Army (1955)</a></li><li><a href="/film/miss-hanafi-1954">Miss Hanafi (1954)</a></li><li><a href="/film/the-secret-police-1959">The Secret Police (1959)</a></li><li><a href="/film/ismail-yassine-in-the-house-of-ghosts-1952">Ismail Yassine in the House of Ghosts (1952)</a></li><li><a href="/film/ismail-yassine-in-the-navy-1957">Ismail Yassine In the Navy (1957)</a></li><li><a href="/film/women-cant-lie-1954">Women Can’t Lie (1954)</a></li><li><a href="/film/ismail-yassine-as-tarzan-1958">Ismail Yassine as Tarzan (1958)</a></li><li><a href="/film/ismail-yassine-in-the-air-force-1959">Ismail Yassine in the Air Force (1959)</a></li><li><a href="/film/ismail-yassine-in-the-mental-hospital-1958">Ismail Yassine in the Mental Hospital (1958)</a></li><li><a href="/film/ismail-yassine-is-a-military-policeman-1958">Ismail Yassine Is A Military Policeman (1958)</a></li><li><a href="/film/journey-to-the-moon-1959">Journey to the Moon (1959)</a></li><li><a href="/film/fascinating-mothers-in-law-1953">Fascinating Mothers-In-Law (1953)</a></li><li><a href="/film/ladies-barber-1960">Ladies Barber (1960)</a></li><li><a href="/film/the-last-lie-1950">The Last Lie (1950)</a></li><li><a href="/film/the-millionaire-1950">The Millionaire (1950)</a></li><li><a href="/film/el-maganeen-fi-naeem-1963">El Maganeen Fi Naeem (1963)</a></li><li><a href="/film/gang-of-women-1969">Gang of Women (1969)</a></li><li><a href="/film/hamati-malak-1959">Hamati malak (1959)</a></li><li><a href="/film/i-love-wrongdoing-1942">I Love Wrongdoing (1942)</a></li><li><a href="/film/ismail-yassine-in-the-police-1956">Ismail Yassine in the Police (1956)</a></li><li><a href="/film/love-has-no-cure-1952">Love Has No Cure (1952)</a></li><li><a href="/film/nour-al-din-and-the-three-sailors-1944">Nour al-Din and the Three Sailors (1944)</a></li><li><a href="/film/the-general-inspector-1956">The General Inspector (1956)</a></li><li><a href="/film/the-green-doorstep-1959">The Green Doorstep (1959)</a></li><li><a href="/film/the-wedding-night-1950">The Wedding Night (1950)</a></li><li><a href="/film/they-re-driving-me-crazy-1960">They&#39;re Driving Me Crazy (1960)</a></li><li><a href="/film/afretet-ismaiel-yassin-1954">Afretet Ismaiel Yassin (1954)</a></li><li><a href="/film/al-torgoman-1961">Al-Torgoman (1961)</a></li><li><a href="/film/ali-baba-and-the-forty-thieves-1942">Ali Baba and the Forty Thieves (1942)</a></li><li><a href="/film/banat-hawaa-1954">Banat Hawaa (1954)</a></li><li><a href="/film/beit-el-nattash-1952">Beit el nattash (1952)</a></li><li><a href="/film/bent-al-akaber-1953">Bent Al-Akaber (1953)</a></li><li><a href="/film/bolbol-afandy-1948">Bolbol Afandy (1948)</a></li><li><a href="/film/elsetat-afaret-1948">Elsetat Afaret (1948)</a></li><li><a href="/film/fatma-marika-rachel-1949">Fatma, Marika &amp; Rachel (1949)</a></li><li><a href="/film/i-love-you-only-1949">I Love You Only (1949)</a></li><li><a href="/film/ismail-yassine-fi-mat-haff-elshame-1956">Ismail Yassine fi Mat&#39;haff Elshame&#39; (1956)</a></li><li><a href="/film/ismail-yassine-in-prison-1960">Ismail Yassine in Prison (1960)</a></li><li><a href="/film/miss-mama-1950">Miss Mama (1950)</a></li><li><a href="/film/my-wife-s-suitor-1959">My Wife&#39;s Suitor (1959)</a></li><li><a href="/film/qadam-al-kheir-1952">Qadam Al Kheir (1952)</a></li><li><a href="/film/qattr-el-nada-1951">Qattr El-Nada (1951)</a></li><li><a href="/film/shahr-asal-basal-1960">Shahr Asal Basal (1960)</a></li><li><a href="/film/the-adventures-of-ismail-yassine-1954">The Adventures of Ismail Yassine (1954)</a></li><li><a href="/film/the-king-of-petrol-1962">The King of Petrol (1962)</a></li><li><a href="/film/the-love-of-my-life-1947">The Love of My Life (1947)</a></li><li><a href="/film/the-surprises-motel-1959">The Surprises Motel (1959)</a></li><li><a href="/film/who-s-done-it-1944">Who&#39;s Done it ? (1944)</a></li><li><a href="/film/women-s-gang-1970">Women&#39;s Gang (1970)</a></li><li><a href="/film/abul-eyoun-garia-1958">Abul Eyoun Garia (1958)</a></li><li><a href="/film/according-to-your-taste-1952">According to Your Taste (1952)</a></li><li><a href="/film/adam-and-eve-1951">Adam and Eve (1951)</a></li><li><a href="/film/al-montaser-1952">Al Montaser (1952)</a></li><li><a href="/film/alforsan-althalatha-1962">Alforsan Althalatha (1962)</a></li><li><a href="/film/april-fool-1954">April Fool (1954)</a></li><li><a href="/film/awaeaa-tafakar-1954">Awaeaa tafakar (1954)</a></li><li><a href="/film/believing-in-god-1952">Believing in God (1952)</a></li></ul></div></div>

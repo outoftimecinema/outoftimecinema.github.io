@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Vittorio Gassman</bdi></h1><p>31 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/il-sorpasso-1962">Il Sorpasso (1962)</a></li><li><a href="/film/big-deal-on-madonna-street-1958">Big Deal on Madonna Street (1958)</a></li><li><a href="/film/we-all-loved-each-other-so-much-1974">We All Loved Each Other So Much (1974)</a></li><li><a href="/film/for-love-and-gold-1966">For Love and Gold (1966)</a></li><li><a href="/film/the-great-war-1959">The Great War (1959)</a></li><li><a href="/film/war-and-peace-1956">War and Peace (1956)</a></li><li><a href="/film/scent-of-a-woman-1974">Scent of a Woman (1974)</a></li><li><a href="/film/the-new-monsters-1977">The New Monsters (1977)</a></li><li><a href="/film/bitter-rice-1949">Bitter Rice (1949)</a></li><li><a href="/film/the-monsters-1963">The Monsters (1963)</a></li><li><a href="/film/barabbas-1961">Barabbas (1961)</a></li><li><a href="/film/brancaleone-at-the-crusades-1970">Brancaleone at the Crusades (1970)</a></li><li><a href="/film/the-terrace-1980">The Terrace (1980)</a></li><li><a href="/film/the-family-1987">The Family (1987)</a></li><li><a href="/film/in-the-name-of-the-italian-people-1971">In the Name of the Italian People (1971)</a></li><li><a href="/film/sharky-s-machine-1981">Sharky&#39;s Machine (1981)</a></li><li><a href="/film/fiasco-in-milan-1959">Fiasco in Milan (1959)</a></li><li><a href="/film/the-desert-of-the-tartars-1976">The Desert of the Tartars (1976)</a></li><li><a href="/film/goodnight-ladies-and-gentlemen-1976">Goodnight, Ladies and Gentlemen (1976)</a></li><li><a href="/film/quintet-1979">Quintet (1979)</a></li><li><a href="/film/lost-soul-1977">Lost Soul (1977)</a></li><li><a href="/film/1001-nights-1990">1001 Nights (1990)</a></li><li><a href="/film/a-wedding-1978">A Wedding (1978)</a></li><li><a href="/film/love-and-larceny-1960">Love and Larceny (1960)</a></li><li><a href="/film/march-on-rome-1962">March on Rome (1962)</a></li><li><a href="/film/abraham-1993">Abraham (1993)</a></li><li><a href="/film/the-dinner-1998">The Dinner (1998)</a></li><li><a href="/film/tempest-1982">Tempest (1982)</a></li><li><a href="/film/la-bomba-1999">La bomba (1999)</a></li><li><a href="/film/the-dirty-game-1965">The Dirty Game (1965)</a></li><li><a href="/film/kean-genius-or-scoundrel-1956">Kean: Genius or Scoundrel (1956)</a></li></ul></div></div>

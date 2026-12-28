@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Abdel Moneim Elmarsfy</bdi></h1><p>19 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/helaly-grip-1991">Helaly Grip (1991)</a></li><li><a href="/film/the-bakery-1984">The Bakery (1984)</a></li><li><a href="/film/abu-kartona-1991">Abu-Kartona (1991)</a></li><li><a href="/film/almoshaghib-sitta-1988">Almoshaghib Sitta (1988)</a></li><li><a href="/film/bitterness-of-days-1986">Bitterness of Days (1986)</a></li><li><a href="/film/el-agooz-wil-baltagi-1989">El Agooz Wil Baltagi (1989)</a></li><li><a href="/film/el-ersh-1981">El&#39;Ersh (1981)</a></li><li><a href="/film/elgyara-emperor-1994">Elgyara emperor (1994)</a></li><li><a href="/film/elkhatim-1987">Elkhatim (1987)</a></li><li><a href="/film/how-to-live-with-your-salary-2000">How to Live with Your Salary (2000)</a></li><li><a href="/film/kebab-but-1990">Kebab..But (1990)</a></li><li><a href="/film/kwm-alshaqafa-1986">Kwm Alshaqafa (1986)</a></li><li><a href="/film/one-woman-is-not-enough-1990">One Woman Is Not Enough (1990)</a></li><li><a href="/film/sobian-elmalem-1990">Sobian elmalem (1990)</a></li><li><a href="/film/the-death-line-2019">The Death Line (2019)</a></li><li><a href="/film/the-manor-of-tin-1987">The Manor Of Tin (1987)</a></li><li><a href="/film/which-one-am-i-1992">Which One Am I? (1992)</a></li><li><a href="/film/film-1992-4">الخطوة الدامية (1992)</a></li><li><a href="/film/film-1990-10">شوادر (1990)</a></li></ul></div></div>

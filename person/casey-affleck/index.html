@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Casey Affleck</bdi></h1><p>35 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/interstellar-2014">Interstellar (2014)</a></li><li><a href="/film/good-will-hunting-1997">Good Will Hunting (1997)</a></li><li><a href="/film/ocean-s-eleven-2001">Ocean&#39;s Eleven (2001)</a></li><li><a href="/film/oppenheimer-2023">Oppenheimer (2023)</a></li><li><a href="/film/ocean-s-twelve-2004">Ocean&#39;s Twelve (2004)</a></li><li><a href="/film/ocean-s-thirteen-2007">Ocean&#39;s Thirteen (2007)</a></li><li><a href="/film/manchester-by-the-sea-2016">Manchester by the Sea (2016)</a></li><li><a href="/film/gone-baby-gone-2007">Gone Baby Gone (2007)</a></li><li><a href="/film/tower-heist-2011">Tower Heist (2011)</a></li><li><a href="/film/paranorman-2012">ParaNorman (2012)</a></li><li><a href="/film/the-assassination-of-jesse-james-by-the-coward-robert-ford-2007">The Assassination of Jesse James by the Coward Robert Ford (2007)</a></li><li><a href="/film/a-ghost-story-2017">A Ghost Story (2017)</a></li><li><a href="/film/triple-9-2016">Triple 9 (2016)</a></li><li><a href="/film/out-of-the-furnace-2013">Out of the Furnace (2013)</a></li><li><a href="/film/the-finest-hours-2016">The Finest Hours (2016)</a></li><li><a href="/film/the-old-man-the-gun-2018">The Old Man &amp; the Gun (2018)</a></li><li><a href="/film/to-die-for-1995">To Die For (1995)</a></li><li><a href="/film/the-instigators-2024">The Instigators (2024)</a></li><li><a href="/film/the-killer-inside-me-2010">The Killer Inside Me (2010)</a></li><li><a href="/film/light-of-my-life-2019">Light of My Life (2019)</a></li><li><a href="/film/ain-t-them-bodies-saints-2013">Ain&#39;t Them Bodies Saints (2013)</a></li><li><a href="/film/the-world-to-come-2021">The World to Come (2021)</a></li><li><a href="/film/i-m-still-here-2010">I&#39;m Still Here (2010)</a></li><li><a href="/film/the-last-kiss-2006">The Last Kiss (2006)</a></li><li><a href="/film/our-friend-2019">Our Friend (2019)</a></li><li><a href="/film/gerry-2002">Gerry (2002)</a></li><li><a href="/film/every-breath-you-take-2021">Every Breath You Take (2021)</a></li><li><a href="/film/slingshot-2024">Slingshot (2024)</a></li><li><a href="/film/soul-survivors-2001">Soul Survivors (2001)</a></li><li><a href="/film/drowning-mona-2000">Drowning Mona (2000)</a></li><li><a href="/film/200-cigarettes-1999">200 Cigarettes (1999)</a></li><li><a href="/film/lonesome-jim-2005">Lonesome Jim (2005)</a></li><li><a href="/film/race-the-sun-1996">Race the Sun (1996)</a></li><li><a href="/film/committed-2000">Committed (2000)</a></li><li><a href="/film/company-2026">Company (2026)</a></li></ul></div></div>

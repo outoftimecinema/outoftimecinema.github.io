@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Hugh Jackman</bdi></h1><p>42 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/logan-2017">Logan (2017)</a></li><li><a href="/film/the-prestige-2006">The Prestige (2006)</a></li><li><a href="/film/x-men-days-of-future-past-2014">X-Men: Days of Future Past (2014)</a></li><li><a href="/film/prisoners-2013">Prisoners (2013)</a></li><li><a href="/film/x-men-2000">X-Men (2000)</a></li><li><a href="/film/x-men-origins-wolverine-2009">X-Men Origins: Wolverine (2009)</a></li><li><a href="/film/x2-2003">X2 (2003)</a></li><li><a href="/film/x-men-the-last-stand-2006">X-Men: The Last Stand (2006)</a></li><li><a href="/film/the-wolverine-2013">The Wolverine (2013)</a></li><li><a href="/film/the-greatest-showman-2017">The Greatest Showman (2017)</a></li><li><a href="/film/deadpool-wolverine-2024">Deadpool &amp; Wolverine (2024)</a></li><li><a href="/film/real-steel-2011">Real Steel (2011)</a></li><li><a href="/film/chappie-2015">Chappie (2015)</a></li><li><a href="/film/rise-of-the-guardians-2012">Rise of the Guardians (2012)</a></li><li><a href="/film/van-helsing-2004">Van Helsing (2004)</a></li><li><a href="/film/les-miserables-2012">Les Misérables (2012)</a></li><li><a href="/film/happy-feet-2006">Happy Feet (2006)</a></li><li><a href="/film/flushed-away-2006">Flushed Away (2006)</a></li><li><a href="/film/the-fountain-2006">The Fountain (2006)</a></li><li><a href="/film/swordfish-2001">Swordfish (2001)</a></li><li><a href="/film/pan-2015">Pan (2015)</a></li><li><a href="/film/movie-43-2013">Movie 43 (2013)</a></li><li><a href="/film/australia-2008">Australia (2008)</a></li><li><a href="/film/eddie-the-eagle-2016">Eddie the Eagle (2016)</a></li><li><a href="/film/reminiscence-2021">Reminiscence (2021)</a></li><li><a href="/film/the-sheep-detectives-2026">The Sheep Detectives (2026)</a></li><li><a href="/film/scoop-2006">Scoop (2006)</a></li><li><a href="/film/kate-leopold-2001">Kate &amp; Leopold (2001)</a></li><li><a href="/film/missing-link-2019">Missing Link (2019)</a></li><li><a href="/film/bad-education-2019">Bad Education (2019)</a></li><li><a href="/film/deception-2008">Deception (2008)</a></li><li><a href="/film/the-death-of-robin-hood-2026">The Death of Robin Hood (2026)</a></li><li><a href="/film/the-son-2022">The Son (2022)</a></li><li><a href="/film/butter-2012">Butter (2012)</a></li><li><a href="/film/someone-like-you-2001">Someone Like You... (2001)</a></li><li><a href="/film/the-front-runner-2018">The Front Runner (2018)</a></li><li><a href="/film/song-sung-blue-2025">Song Sung Blue (2025)</a></li><li><a href="/film/x-men-the-mutant-watch-2000">X-Men: The Mutant Watch (2000)</a></li><li><a href="/film/interstellar-nolan-s-odyssey-2014">Interstellar: Nolan&#39;s Odyssey (2014)</a></li><li><a href="/film/van-helsing-the-london-assignment-2004">Van Helsing: The London Assignment (2004)</a></li><li><a href="/film/being-elmo-a-puppeteer-s-journey-2011">Being Elmo: A Puppeteer&#39;s Journey (2011)</a></li><li><a href="/film/snow-flower-and-the-secret-fan-2011">Snow Flower and the Secret Fan (2011)</a></li></ul></div></div>

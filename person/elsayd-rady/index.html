@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>ElSayd Rady</bdi></h1><p>37 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/48-hours-in-israel-1998">48 hours in Israel (1998)</a></li><li><a href="/film/clash-of-the-grandchildren-1989">Clash of the Grandchildren (1989)</a></li><li><a href="/film/humiliation-1990">Humiliation (1990)</a></li><li><a href="/film/the-escape-from-el-khanka-1987">The Escape from El-Khanka (1987)</a></li><li><a href="/film/al-koubla-al-akhira-1967">Al koubla al akhira (1967)</a></li><li><a href="/film/chakawet-rejala-1966">Chakawet rejala (1966)</a></li><li><a href="/film/naughty-girl-1967">Naughty Girl (1967)</a></li><li><a href="/film/assassination-1996">Assassination (1996)</a></li><li><a href="/film/lesson-is-over-idiot-1975">Lesson Is Over, Idiot (1975)</a></li><li><a href="/film/the-clever-1985">The Clever (1985)</a></li><li><a href="/film/the-showgirl-1969">The Showgirl (1969)</a></li><li><a href="/film/virgo-1970">Virgo (1970)</a></li><li><a href="/film/waraa-al-shams-1978">Waraa Al-Shams (1978)</a></li><li><a href="/film/al-qadeya-al-mashhora-1978">Al-Qadeya Al-Mashhora (1978)</a></li><li><a href="/film/appointment-with-the-president-1990">Appointment With The President (1990)</a></li><li><a href="/film/el-sa3ayda-wasalo-1989">El Sa3ayda Wasalo (1989)</a></li><li><a href="/film/entering-is-by-formal-clothing-1979">Entering is by formal clothing (1979)</a></li><li><a href="/film/eve-and-the-monkey-1968">Eve and the monkey (1968)</a></li><li><a href="/film/fatat-al-mafia-1990">Fatat Al-Mafia (1990)</a></li><li><a href="/film/forbidden-photos-the-second-story-the-past-1971">Forbidden Photos: the Second Story (the Past) (1971)</a></li><li><a href="/film/hell-underground-2001">Hell Underground (2001)</a></li><li><a href="/film/honorable-mention-criminal-1998">Honorable mention criminal (1998)</a></li><li><a href="/film/nemra-etneen-yeksab-1966">Nemra Etneen Yeksab (1966)</a></li><li><a href="/film/pizza-pizza-1998">Pizza Pizza (1998)</a></li><li><a href="/film/sons-of-silence-1974">Sons of Silence (1974)</a></li><li><a href="/film/star-maker-1977">Star Maker (1977)</a></li><li><a href="/film/the-barrier-1972">The Barrier (1972)</a></li><li><a href="/film/the-idiot-1966">The Idiot (1966)</a></li><li><a href="/film/to-whom-it-may-concern-1985">To Whom it May Concern (1985)</a></li><li><a href="/film/two-families-in-an-apartment-1984">Two families in an apartment (1984)</a></li><li><a href="/film/we-men-are-good-1971">We Men Are Good (1971)</a></li><li><a href="/film/film-1983">الإنفجار الجميل (1983)</a></li><li><a href="/film/film-1981">الناس إتجننت (1981)</a></li><li><a href="/film/film-1990">النسانيس (1990)</a></li><li><a href="/film/film-12">جلفدان هانم</a></li><li><a href="/film/film-1970-3">سفاح رغم أنفه (1970)</a></li><li><a href="/film/film-9">مسرحية نساء عالمات</a></li></ul></div></div>

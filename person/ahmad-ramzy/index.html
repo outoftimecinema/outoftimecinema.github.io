@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ahmad Ramzy</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/searching-for-a-scandal-1973">Searching for a Scandal (1973)</a></li><li><a href="/film/aaela-zeze-1963">Aaela Zeze (1963)</a></li><li><a href="/film/our-best-days-1955">Our Best Days (1955)</a></li><li><a href="/film/days-and-nights-1955">Days and Nights (1955)</a></li><li><a href="/film/ismail-yassine-in-the-navy-1957">Ismail Yassine In the Navy (1957)</a></li><li><a href="/film/ismail-yassine-in-the-air-force-1959">Ismail Yassine in the Air Force (1959)</a></li><li><a href="/film/tamarind-1957">Tamarind (1957)</a></li><li><a href="/film/the-empty-pillow-1957">The Empty Pillow (1957)</a></li><li><a href="/film/farewell-love-1956">Farewell, Love (1956)</a></li><li><a href="/film/the-dark-glasses-1963">The Dark Glasses (1963)</a></li><li><a href="/film/a-husbands-confession-1964">A Husband’s Confession (1964)</a></li><li><a href="/film/al-abtaal-1974">Al Abtaal (1974)</a></li><li><a href="/film/girls-of-today-1956">Girls of Today (1956)</a></li><li><a href="/film/love-and-tears-1955">Love and Tears (1955)</a></li><li><a href="/film/shabab-magnoun-geddan-1967">Shabab Magnoun Geddan (1967)</a></li><li><a href="/film/the-seven-daughters-1961">The Seven Daughters (1961)</a></li><li><a href="/film/the-sun-will-never-set-1961">The Sun Will Never Set (1961)</a></li><li><a href="/film/a-tale-behind-every-door-1979">A Tale Behind Every Door (1979)</a></li><li><a href="/film/a-voice-from-the-past-1956">A Voice from the Past (1956)</a></li><li><a href="/film/chakawet-rejala-1966">Chakawet rejala (1966)</a></li><li><a href="/film/desert-cat-1995">Desert Cat (1995)</a></li><li><a href="/film/devil-girl-1964">Devil Girl (1964)</a></li><li><a href="/film/el-khouroug-min-el-guana-1967">El Khouroug Min El Guana (1967)</a></li><li><a href="/film/gharamiat-emaraa-1960">Gharamiat emaraa (1960)</a></li><li><a href="/film/love-of-my-life-1958">Love of my life (1958)</a></li><li><a href="/film/shakket-al-talaba-1967">Shakket Al-Talaba (1967)</a></li><li><a href="/film/the-queen-2024">The Queen (2024)</a></li><li><a href="/film/a-marriage-in-danger-1963">A Marriage in Danger (1963)</a></li><li><a href="/film/a-woman-in-a-spiral-1962">A Woman in a Spiral (1962)</a></li><li><a href="/film/abu-al-layl-1960">Abu Al-layl (1960)</a></li><li><a href="/film/akher-shakawa-1964">Akher Shakawa (1964)</a></li><li><a href="/film/al-shaqiqan-1965">Al Shaqiqan (1965)</a></li><li><a href="/film/al-hob-sanat-70-1969">Al-Hob Sanat 70 (1969)</a></li><li><a href="/film/boys-and-girls-1965">Boys and Girls (1965)</a></li><li><a href="/film/city-lights-1972">City Lights (1972)</a></li><li><a href="/film/forever-yours-1959">Forever Yours (1959)</a></li><li><a href="/film/group-of-teeneagers-1973">Group of Teeneagers (1973)</a></li><li><a href="/film/heya-wil-regal-1965">Heya Wil Regal (1965)</a></li><li><a href="/film/i-won-t-confess-1961">I Won&#39;t Confess (1961)</a></li><li><a href="/film/ismail-yassine-in-damascus-1958">Ismail Yassine in Damascus (1958)</a></li><li><a href="/film/language-of-love-1974">Language of Love (1974)</a></li><li><a href="/film/little-devil-1958">Little devil (1958)</a></li><li><a href="/film/nemar-el-talamzah-1964">Nemar el-Talamzah (1964)</a></li><li><a href="/film/salam-e-alhabayib-1958">Salam e alhabayib (1958)</a></li><li><a href="/film/schoolgirl-s-notes-1962">Schoolgirl&#39;s notes (1962)</a></li><li><a href="/film/shakawet-banat-1963">Shakawet banat (1963)</a></li><li><a href="/film/story-of-a-lifetime-1965">Story of a Lifetime (1965)</a></li><li><a href="/film/struggle-with-life-1957">Struggle with life (1957)</a></li><li><a href="/film/the-big-brother-1958">The Big Brother (1958)</a></li><li><a href="/film/the-giants-1974">The Giants (1974)</a></li><li><a href="/film/the-next-door-girl-1964">The Next-Door Girl (1964)</a></li><li><a href="/film/the-other-half-1967">The Other Half (1967)</a></li><li><a href="/film/the-sky-devils-1956">The Sky Devils (1956)</a></li><li><a href="/film/the-three-wise-men-1965">The Three Wise Men (1965)</a></li><li><a href="/film/the-wedding-night-1966">The Wedding Night (1966)</a></li><li><a href="/film/they-taught-me-love-1957">They Taught Me Love (1957)</a></li><li><a href="/film/ways-of-the-heart-1956">Ways of the Heart (1956)</a></li><li><a href="/film/film-1959-2">عودة الحياة (1959)</a></li><li><a href="/film/a-schoolgirl-s-romance-1969">A Schoolgirl&#39;s Romance (1969)</a></li><li><a href="/film/a-stranger-1958">A Stranger (1958)</a></li></ul></div></div>

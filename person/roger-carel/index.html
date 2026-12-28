@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Roger Carel</bdi></h1><p>16 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/asterix-the-mansions-of-the-gods-2014">Asterix: The Mansions of the Gods (2014)</a></li><li><a href="/film/the-twelve-tasks-of-asterix-1976">The Twelve Tasks of Asterix (1976)</a></li><li><a href="/film/asterix-and-cleopatra-1968">Asterix and Cleopatra (1968)</a></li><li><a href="/film/asterix-the-gaul-1967">Asterix the Gaul (1967)</a></li><li><a href="/film/asterix-and-the-vikings-2006">Asterix and the Vikings (2006)</a></li><li><a href="/film/asterix-in-britain-1986">Asterix in Britain (1986)</a></li><li><a href="/film/asterix-and-the-big-fight-1989">Asterix and the Big Fight (1989)</a></li><li><a href="/film/asterix-vs-caesar-1985">Asterix vs. Caesar (1985)</a></li><li><a href="/film/umbrella-coup-1980">Umbrella Coup (1980)</a></li><li><a href="/film/daisy-town-1971">Daisy Town (1971)</a></li><li><a href="/film/lucky-luke-the-ballad-of-the-daltons-1978">Lucky Luke: The Ballad of the Daltons (1978)</a></li><li><a href="/film/tarzoon-shame-of-the-jungle-1975">Tarzoon: Shame of the Jungle! (1975)</a></li><li><a href="/film/the-two-of-us-1967">The Two of Us (1967)</a></li><li><a href="/film/jupiter-s-thigh-1980">Jupiter&#39;s Thigh (1980)</a></li><li><a href="/film/1001-nights-1990">1001 Nights (1990)</a></li><li><a href="/film/lucky-luke-daltons-on-the-loose-1983">Lucky Luke: Daltons on the Loose (1983)</a></li></ul></div></div>

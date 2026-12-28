@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Tawfiq Al-Deqen</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/an-egyptian-story-1982">An Egyptian Story (1982)</a></li><li><a href="/film/adieu-bonaparte-1985">Adieu Bonaparte (1985)</a></li><li><a href="/film/missing-person-1984">Missing Person (1984)</a></li><li><a href="/film/at-the-minister-s-door-1982">At the Minister&#39;s Door (1982)</a></li><li><a href="/film/searching-for-a-scandal-1973">Searching for a Scandal (1973)</a></li><li><a href="/film/the-fools-alley-1955">The Fools Alley (1955)</a></li><li><a href="/film/the-secret-of-the-magic-hat-1959">The Secret of the Magic Hat (1959)</a></li><li><a href="/film/forbidden-at-the-wedding-night-1975">Forbidden at the Wedding Night (1975)</a></li><li><a href="/film/i-he-and-she-1964">I, He and She (1964)</a></li><li><a href="/film/women-cant-lie-1954">Women Can’t Lie (1954)</a></li><li><a href="/film/the-piper-1985">The Piper (1985)</a></li><li><a href="/film/the-sinners-1976">The Sinners (1976)</a></li><li><a href="/film/the-thug-1957">The Thug (1957)</a></li><li><a href="/film/a-file-in-vice-1986">A File in Vice (1986)</a></li><li><a href="/film/alley-of-the-pestle-1963">Alley of The Pestle (1963)</a></li><li><a href="/film/diary-of-a-country-prosecutor-1969">Diary of a Country Prosecutor (1969)</a></li><li><a href="/film/farewell-love-1956">Farewell, Love (1956)</a></li><li><a href="/film/i-have-the-wallet-1978">I Have the Wallet (1978)</a></li><li><a href="/film/sunstroke-1978">Sunstroke (1978)</a></li><li><a href="/film/the-devil-of-the-desert-1954">The Devil of the Desert (1954)</a></li><li><a href="/film/viva-zalata-1976">Viva Zalata (1976)</a></li><li><a href="/film/a-hero-till-the-end-1963">A Hero Till the End (1963)</a></li><li><a href="/film/a-woman-and-a-man-1971">A Woman and a Man (1971)</a></li><li><a href="/film/almaz-and-abdo-el-hamouly-1962">Almaz And Abdo El Hamouly (1962)</a></li><li><a href="/film/devilish-daughters-1984">Devilish Daughters (1984)</a></li><li><a href="/film/driven-from-paradise-1965">Driven from Paradise (1965)</a></li><li><a href="/film/el-maganeen-fi-naeem-1963">El Maganeen Fi Naeem (1963)</a></li><li><a href="/film/looking-for-troubles-1975">Looking for Troubles (1975)</a></li><li><a href="/film/prince-of-cunningness-1964">Prince of Cunningness (1964)</a></li><li><a href="/film/the-bravest-man-in-the-world-1968">The Bravest Man in the World (1968)</a></li><li><a href="/film/the-dawn-of-islam-1951">The Dawn of Islam (1951)</a></li><li><a href="/film/the-demons-husbands-1977">The Demons Husbands (1977)</a></li><li><a href="/film/the-investigation-is-still-ongoing-1979">The Investigation Is Still Ongoing (1979)</a></li><li><a href="/film/they-re-driving-me-crazy-1960">They&#39;re Driving Me Crazy (1960)</a></li><li><a href="/film/7-days-in-heaven-1969">7 Days in Heaven (1969)</a></li><li><a href="/film/a-world-of-children-1976">A World of Children (1976)</a></li><li><a href="/film/al-khobz-al-mor-1982">Al-khobz Al-mor (1982)</a></li><li><a href="/film/devil-girl-1964">Devil Girl (1964)</a></li><li><a href="/film/half-a-rabbit-1983">Half a Rabbit (1983)</a></li><li><a href="/film/hassan-beh-el-ghalban-1982">Hassan Beh El Ghalban (1982)</a></li><li><a href="/film/his-majesty-1963">His Majesty (1963)</a></li><li><a href="/film/i-m-the-doctor-1968">I&#39;m The Doctor (1968)</a></li><li><a href="/film/ismail-yassine-in-prison-1960">Ismail Yassine in Prison (1960)</a></li><li><a href="/film/jail-cell-1984">Jail Cell (1984)</a></li><li><a href="/film/khalid-ibn-el-walid-1958">Khalid ibn el Walid (1958)</a></li><li><a href="/film/land-of-dreams-1956">Land of Dreams (1956)</a></li><li><a href="/film/lovers-call-1960">Lovers&#39; Call (1960)</a></li><li><a href="/film/my-wife-s-suitor-1959">My Wife&#39;s Suitor (1959)</a></li><li><a href="/film/shanbu-fi-al-musayda-1968">Shanbu Fi Al-Musayda (1968)</a></li><li><a href="/film/soultan-1958">Soultan (1958)</a></li><li><a href="/film/the-barred-road-1958">The Barred Road (1958)</a></li><li><a href="/film/the-charmer-1958">The Charmer (1958)</a></li><li><a href="/film/the-devil-preaches-1981">The Devil Preaches (1981)</a></li><li><a href="/film/a-man-in-my-life-1961">A Man in My Life (1961)</a></li><li><a href="/film/abeed-al-gasad-1962">Abeed Al Gasad (1962)</a></li><li><a href="/film/adham-al-sharqawi-1964">Adham Al-Sharqawi (1964)</a></li><li><a href="/film/al-aqwiyaa-1982">Al-Aqwiyaa (1982)</a></li><li><a href="/film/al-shaima-1972">Al-Shaima (1972)</a></li><li><a href="/film/albarnas-1984">Albarnas (1984)</a></li><li><a href="/film/albint-alhulwat-alkadaba-1977">Albint Alhulwat Alkadaba (1977)</a></li></ul></div></div>

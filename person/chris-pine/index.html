@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Chris Pine</bdi></h1><p>33 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/wonder-woman-2017">Wonder Woman (2017)</a></li><li><a href="/film/star-trek-2009">Star Trek (2009)</a></li><li><a href="/film/star-trek-into-darkness-2013">Star Trek Into Darkness (2013)</a></li><li><a href="/film/wonder-woman-1984-2020">Wonder Woman 1984 (2020)</a></li><li><a href="/film/star-trek-beyond-2016">Star Trek Beyond (2016)</a></li><li><a href="/film/rise-of-the-guardians-2012">Rise of the Guardians (2012)</a></li><li><a href="/film/dungeons-dragons-honor-among-thieves-2023">Dungeons &amp; Dragons: Honor Among Thieves (2023)</a></li><li><a href="/film/hell-or-high-water-2016">Hell or High Water (2016)</a></li><li><a href="/film/horrible-bosses-2-2014">Horrible Bosses 2 (2014)</a></li><li><a href="/film/into-the-woods-2014">Into the Woods (2014)</a></li><li><a href="/film/unstoppable-2010">Unstoppable (2010)</a></li><li><a href="/film/this-means-war-2012">This Means War (2012)</a></li><li><a href="/film/the-princess-diaries-2-royal-engagement-2004">The Princess Diaries 2: Royal Engagement (2004)</a></li><li><a href="/film/jack-ryan-shadow-recruit-2014">Jack Ryan: Shadow Recruit (2014)</a></li><li><a href="/film/don-t-worry-darling-2022">Don&#39;t Worry Darling (2022)</a></li><li><a href="/film/just-my-luck-2006">Just My Luck (2006)</a></li><li><a href="/film/smokin-aces-2006">Smokin&#39; Aces (2006)</a></li><li><a href="/film/a-wrinkle-in-time-2018">A Wrinkle in Time (2018)</a></li><li><a href="/film/wish-2023">Wish (2023)</a></li><li><a href="/film/the-finest-hours-2016">The Finest Hours (2016)</a></li><li><a href="/film/outlaw-king-2018">Outlaw King (2018)</a></li><li><a href="/film/carriers-2009">Carriers (2009)</a></li><li><a href="/film/the-contractor-2022">The Contractor (2022)</a></li><li><a href="/film/z-for-zachariah-2015">Z for Zachariah (2015)</a></li><li><a href="/film/stretch-2014">Stretch (2014)</a></li><li><a href="/film/people-like-us-2012">People Like Us (2012)</a></li><li><a href="/film/all-the-old-knives-2022">All the Old Knives (2022)</a></li><li><a href="/film/bottle-shock-2008">Bottle Shock (2008)</a></li><li><a href="/film/blind-dating-2007">Blind Dating (2007)</a></li><li><a href="/film/for-the-love-of-spock-2016">For the Love of Spock (2016)</a></li><li><a href="/film/the-captains-2011">The Captains (2011)</a></li><li><a href="/film/poolman-2024">Poolman (2024)</a></li><li><a href="/film/love-antosha-2019">Love, Antosha (2019)</a></li></ul></div></div>

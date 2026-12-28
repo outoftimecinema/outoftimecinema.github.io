@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Tim Allen</bdi></h1><p>28 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/toy-story-1995">Toy Story (1995)</a></li><li><a href="/film/toy-story-3-2010">Toy Story 3 (2010)</a></li><li><a href="/film/toy-story-2-1999">Toy Story 2 (1999)</a></li><li><a href="/film/toy-story-4-2019">Toy Story 4 (2019)</a></li><li><a href="/film/toy-story-5-2026">Toy Story 5 (2026)</a></li><li><a href="/film/galaxy-quest-1999">Galaxy Quest (1999)</a></li><li><a href="/film/wild-hogs-2007">Wild Hogs (2007)</a></li><li><a href="/film/the-santa-clause-1994">The Santa Clause (1994)</a></li><li><a href="/film/the-santa-clause-2-2002">The Santa Clause 2 (2002)</a></li><li><a href="/film/christmas-with-the-kranks-2004">Christmas with the Kranks (2004)</a></li><li><a href="/film/the-santa-clause-3-the-escape-clause-2006">The Santa Clause 3: The Escape Clause (2006)</a></li><li><a href="/film/toy-story-that-time-forgot-2014">Toy Story That Time Forgot (2014)</a></li><li><a href="/film/toy-story-of-terror-2013">Toy Story of Terror! (2013)</a></li><li><a href="/film/hawaiian-vacation-2011">Hawaiian Vacation (2011)</a></li><li><a href="/film/zoom-2006">Zoom (2006)</a></li><li><a href="/film/small-fry-2011">Small Fry (2011)</a></li><li><a href="/film/the-shaggy-dog-2006">The Shaggy Dog (2006)</a></li><li><a href="/film/partysaurus-rex-2012">Partysaurus Rex (2012)</a></li><li><a href="/film/jungle-2-jungle-1997">Jungle 2 Jungle (1997)</a></li><li><a href="/film/big-trouble-2002">Big Trouble (2002)</a></li><li><a href="/film/el-camino-christmas-2017">El Camino Christmas (2017)</a></li><li><a href="/film/buzz-lightyear-of-star-command-the-adventure-begins-2000">Buzz Lightyear of Star Command: The Adventure Begins (2000)</a></li><li><a href="/film/redbelt-2008">Redbelt (2008)</a></li><li><a href="/film/for-richer-or-poorer-1997">For Richer or Poorer (1997)</a></li><li><a href="/film/joe-somebody-2001">Joe Somebody (2001)</a></li><li><a href="/film/crazy-on-the-outside-2010">Crazy on the Outside (2010)</a></li><li><a href="/film/the-six-wives-of-henry-lefay-2009">The Six Wives of Henry Lefay (2009)</a></li><li><a href="/film/who-is-cletis-tout-2001">Who Is Cletis Tout? (2001)</a></li></ul></div></div>

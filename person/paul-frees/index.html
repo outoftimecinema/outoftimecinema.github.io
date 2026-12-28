@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Paul Frees</bdi></h1><p>22 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/frosty-the-snowman-1969">Frosty the Snowman (1969)</a></li><li><a href="/film/the-hobbit-1977">The Hobbit (1977)</a></li><li><a href="/film/mickey-and-the-beanstalk-1947">Mickey and the Beanstalk (1947)</a></li><li><a href="/film/santa-claus-is-comin-to-town-1970">Santa Claus Is Comin&#39; to Town (1970)</a></li><li><a href="/film/earth-vs-the-flying-saucers-1956">Earth vs. the Flying Saucers (1956)</a></li><li><a href="/film/the-little-drummer-boy-1968">The Little Drummer Boy (1968)</a></li><li><a href="/film/donald-in-mathmagic-land-1959">Donald in Mathmagic Land (1959)</a></li><li><a href="/film/suddenly-1954">Suddenly (1954)</a></li><li><a href="/film/the-flight-of-dragons-1982">The Flight of Dragons (1982)</a></li><li><a href="/film/rudolph-s-shiny-new-year-1976">Rudolph&#39;s Shiny New Year (1976)</a></li><li><a href="/film/jack-frost-1979">Jack Frost (1979)</a></li><li><a href="/film/frosty-s-winter-wonderland-1976">Frosty&#39;s Winter Wonderland (1976)</a></li><li><a href="/film/rudolph-and-frosty-s-christmas-in-july-1979">Rudolph and Frosty&#39;s Christmas in July (1979)</a></li><li><a href="/film/riot-in-cell-block-11-1954">Riot in Cell Block 11 (1954)</a></li><li><a href="/film/mister-magoo-s-christmas-carol-1962">Mister Magoo&#39;s Christmas Carol (1962)</a></li><li><a href="/film/gay-purr-ee-1962">Gay Purr-ee (1962)</a></li><li><a href="/film/the-man-called-flintstone-1966">The Man Called Flintstone (1966)</a></li><li><a href="/film/the-point-1971">The Point (1971)</a></li><li><a href="/film/sleepy-time-tom-1951">Sleepy-Time Tom (1951)</a></li><li><a href="/film/jerry-s-cousin-1951">Jerry&#39;s Cousin (1951)</a></li><li><a href="/film/magical-maestro-1952">Magical Maestro (1952)</a></li><li><a href="/film/the-star-1952">The Star (1952)</a></li></ul></div></div>

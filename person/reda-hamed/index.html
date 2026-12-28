@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Reda Hamed</bdi></h1><p>36 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/omar-salma-2-2009">Omar &amp; Salma 2 (2009)</a></li><li><a href="/film/light-of-my-eyes-2010">Light of My Eyes (2010)</a></li><li><a href="/film/haha-w-tofaha-2005">Haha W Tofaha (2005)</a></li><li><a href="/film/the-beach-loafer-2004">The Beach Loafer (2004)</a></li><li><a href="/film/dreams-of-the-reckless-boy-2007">Dreams of the Reckless Boy (2007)</a></li><li><a href="/film/romantic-sayed-2005">Romantic Sayed (2005)</a></li><li><a href="/film/my-sleeping-lover-2009">My Sleeping Lover (2009)</a></li><li><a href="/film/young-lovers-2005">Young Lovers (2005)</a></li><li><a href="/film/almost-corrupted-2008">Almost Corrupted (2008)</a></li><li><a href="/film/game-over-2012">Game Over (2012)</a></li><li><a href="/film/this-is-love-2007">This Is Love (2007)</a></li><li><a href="/film/helm-al-omr-2008">Helm Al Omr (2008)</a></li><li><a href="/film/reklam-2012">Reklam (2012)</a></li><li><a href="/film/run-away-kids-2006">Run Away Kids (2006)</a></li><li><a href="/film/ashraf-the-thief-2008">Ashraf, The Thief (2008)</a></li><li><a href="/film/get-singing-2008">Get Singing (2008)</a></li><li><a href="/film/inner-city-story-2006">Inner City Story (2006)</a></li><li><a href="/film/mr-romantic-2009">Mr. Romantic (2009)</a></li><li><a href="/film/qanun-ika-1991">Qanun Ika (1991)</a></li><li><a href="/film/spies-trap-1992">Spies Trap (1992)</a></li><li><a href="/film/when-the-dice-rolls-2020">When The Dice Rolls (2020)</a></li><li><a href="/film/wizzo-school-2023">Wizzo School (2023)</a></li><li><a href="/film/atiya-the-terrorist-1992">Atiya The Terrorist (1992)</a></li><li><a href="/film/chick-in-the-trap-1999">Chick in the Trap (1999)</a></li><li><a href="/film/doctor-despite-his-nose-1982">Doctor Despite his Nose (1982)</a></li><li><a href="/film/down-and-out-2009">Down and Out (2009)</a></li><li><a href="/film/junun-alfirakh-1998">Junun alfirakh (1998)</a></li><li><a href="/film/rial-faddah-1985">Rial faddah (1985)</a></li><li><a href="/film/the-law-doesn-t-know-aisha-1987">The Law Doesn&#39;t Know Aisha (1987)</a></li><li><a href="/film/to-whom-it-may-concern-1985">To Whom it May Concern (1985)</a></li><li><a href="/film/which-one-am-i-1992">Which One Am I? (1992)</a></li><li><a href="/film/film-1985">الحب في غرفة الإنعاش (1985)</a></li><li><a href="/film/film-1986-2">دخان بلا نار (1986)</a></li><li><a href="/film/film-1987-6">ساعات الفزع (1987)</a></li><li><a href="/film/film-1987-8">فندق العجائب (1987)</a></li><li><a href="/film/film-32">قنبلة الموسم</a></li></ul></div></div>

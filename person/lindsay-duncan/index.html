@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Lindsay Duncan</bdi></h1><p>18 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/birdman-2014">Birdman (2014)</a></li><li><a href="/film/about-time-2013">About Time (2013)</a></li><li><a href="/film/gifted-2017">Gifted (2017)</a></li><li><a href="/film/under-the-tuscan-sun-2003">Under the Tuscan Sun (2003)</a></li><li><a href="/film/mansfield-park-1999">Mansfield Park (1999)</a></li><li><a href="/film/city-hall-1996">City Hall (1996)</a></li><li><a href="/film/little-joe-2019">Little Joe (2019)</a></li><li><a href="/film/made-in-italy-2020">Made in Italy (2020)</a></li><li><a href="/film/doctor-who-the-waters-of-mars-2009">Doctor Who: The Waters of Mars (2009)</a></li><li><a href="/film/the-reflecting-skin-1990">The Reflecting Skin (1990)</a></li><li><a href="/film/blackbird-2019">Blackbird (2019)</a></li><li><a href="/film/last-passenger-2013">Last Passenger (2013)</a></li><li><a href="/film/le-week-end-2013">Le Week-End (2013)</a></li><li><a href="/film/body-parts-1991">Body Parts (1991)</a></li><li><a href="/film/prick-up-your-ears-1987">Prick Up Your Ears (1987)</a></li><li><a href="/film/christopher-and-his-kind-2011">Christopher and His Kind (2011)</a></li><li><a href="/film/my-zoe-2019">My Zoe (2019)</a></li><li><a href="/film/longford-2006">Longford (2006)</a></li></ul></div></div>

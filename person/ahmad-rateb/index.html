@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ahmad Rateb</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-yacoubian-building-2006">The Yacoubian Building (2006)</a></li><li><a href="/film/the-danish-experience-2003">The Danish Experience (2003)</a></li><li><a href="/film/the-embassy-in-the-building-2005">The Embassy in the Building (2005)</a></li><li><a href="/film/terrorism-and-kebab-1992">Terrorism and Kebab (1992)</a></li><li><a href="/film/alzheimer-s-2010">Alzheimer&#39;s (2010)</a></li><li><a href="/film/a-break-we-ll-be-right-back-2011">A Break We&#39;ll Be Right Back (2011)</a></li><li><a href="/film/one-of-the-people-2006">One of the People (2006)</a></li><li><a href="/film/boshkash-2008">Boshkash (2008)</a></li><li><a href="/film/captain-hima-2008">Captain Hima (2008)</a></li><li><a href="/film/the-seventh-sense-2005">The Seventh Sense (2005)</a></li><li><a href="/film/in-the-heliopolis-flat-2007">In the Heliopolis Flat (2007)</a></li><li><a href="/film/the-beach-loafer-2004">The Beach Loafer (2004)</a></li><li><a href="/film/detention-letter-2017">Detention Letter (2017)</a></li><li><a href="/film/nawara-2016">Nawara (2016)</a></li><li><a href="/film/nems-bond-2008">Nems Bond (2008)</a></li><li><a href="/film/playing-with-giants-1991">Playing with Giants (1991)</a></li><li><a href="/film/bakhit-and-adeela-1995">Bakhit and Adeela (1995)</a></li><li><a href="/film/the-preacher-2017">The Preacher (2017)</a></li><li><a href="/film/downtown-girls-2005">Downtown Girls (2005)</a></li><li><a href="/film/the-devil-s-island-1990">The Devil&#39;s Island (1990)</a></li><li><a href="/film/ramy-the-protester-2008">Ramy the Protester (2008)</a></li><li><a href="/film/at-the-minister-s-door-1982">At the Minister&#39;s Door (1982)</a></li><li><a href="/film/i-am-not-with-them-2007">I Am Not With Them (2007)</a></li><li><a href="/film/the-forgotten-1993">The Forgotten (1993)</a></li><li><a href="/film/sorry-we-re-being-humiliated-2005">Sorry, we&#39;re being humiliated (2005)</a></li><li><a href="/film/the-villainous-returns-2006">The Villainous Returns (2006)</a></li><li><a href="/film/bakhit-and-adeela-2-1997">Bakhit and Adeela 2 (1997)</a></li><li><a href="/film/love-above-pyramid-s-plateau-1986">Love Above Pyramid&#39;s Plateau (1986)</a></li><li><a href="/film/need-a-man-2013">Need a Man (2013)</a></li><li><a href="/film/shaaban-below-zero-1980">Shaaban Below Zero (1980)</a></li><li><a href="/film/three-quarters-decent-2010">Three-Quarters Decent (2010)</a></li><li><a href="/film/lock-up-your-daughters-1980">Lock Up Your Daughters (1980)</a></li><li><a href="/film/mr-and-mrs-oweis-2012">Mr And Mrs Oweis (2012)</a></li><li><a href="/film/neither-seen-nor-known-1983">Neither Seen, Nor Known (1983)</a></li><li><a href="/film/not-engineer-hasan-2008">Not Engineer Hasan (2008)</a></li><li><a href="/film/neama-bay-2007">Neama Bay (2007)</a></li><li><a href="/film/the-last-respectful-man-1984">The Last Respectful Man (1984)</a></li><li><a href="/film/eighth-dirty-dozen-2006">Eighth Dirty Dozen (2006)</a></li><li><a href="/film/first-time-in-love-2007">First Time in Love (2007)</a></li><li><a href="/film/tit-for-tat-1984">Tit for Tat (1984)</a></li><li><a href="/film/a-boy-child-amen-1984">A Boy Child, Amen (1984)</a></li><li><a href="/film/chivalrous-boys-2010">Chivalrous Boys (2010)</a></li><li><a href="/film/a-killer-who-killed-no-one-1979">A Killer Who killed No one (1979)</a></li><li><a href="/film/the-night-of-bakiza-and-zaghlouls-arrest-1988">The Night of Bakiza and Zaghloul’s Arrest (1988)</a></li><li><a href="/film/the-world-on-a-dove-s-wing-1989">The World on a Dove&#39;s Wing (1989)</a></li><li><a href="/film/vote-for-dr-sulaiman-abdulbaset-1981">Vote for Dr. Sulaiman Abdulbaset (1981)</a></li><li><a href="/film/i-killed-al-hanash-1985">I Killed Al Hanash (1985)</a></li><li><a href="/film/nahr-al-khoof-1988">Nahr Al Khoof (1988)</a></li><li><a href="/film/adam-s-village-2009">Adam&#39;s Village (2009)</a></li><li><a href="/film/beware-gentlemen-1978">Beware, Gentlemen (1978)</a></li><li><a href="/film/half-a-rabbit-1983">Half a Rabbit (1983)</a></li><li><a href="/film/human-care-association-1984">Human Care Association (1984)</a></li><li><a href="/film/jail-cell-1984">Jail Cell (1984)</a></li><li><a href="/film/the-clown-2007">The Clown (2007)</a></li><li><a href="/film/the-dove-hunter-2009">The Dove Hunter (2009)</a></li><li><a href="/film/the-president-s-visit-1994">The President&#39;s Visit (1994)</a></li><li><a href="/film/the-third-class-1988">The Third Class (1988)</a></li><li><a href="/film/al-alwda-wa-al-asfour-1991">Al Alwda Wa Al Asfour (1991)</a></li><li><a href="/film/convict-2014">Convict (2014)</a></li><li><a href="/film/el-soghayara-1982">El Soghayara (1982)</a></li></ul></div></div>

@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ezzat ElMashad</bdi></h1><p>27 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-postman-1968">The Postman (1968)</a></li><li><a href="/film/agent-number-13-1989">Agent number 13 (1989)</a></li><li><a href="/film/the-dancer-the-politician-1990">The Dancer &amp; the Politician (1990)</a></li><li><a href="/film/dantela-1998">Dantela (1998)</a></li><li><a href="/film/qanun-ika-1991">Qanun Ika (1991)</a></li><li><a href="/film/abu-kartona-1991">Abu-Kartona (1991)</a></li><li><a href="/film/el-gentel-1996">El Gentel (1996)</a></li><li><a href="/film/escape-to-the-top-1996">Escape To The Top (1996)</a></li><li><a href="/film/fingerprints-on-water-1985">Fingerprints On Water (1985)</a></li><li><a href="/film/the-devil-who-loved-me-1990">The devil who loved me (1990)</a></li><li><a href="/film/the-mushroom-1997">The Mushroom (1997)</a></li><li><a href="/film/women-1992">Women (1992)</a></li><li><a href="/film/a-citizen-under-investigation-1993">A Citizen Under Investigation (1993)</a></li><li><a href="/film/a-woman-over-the-top-1997">A Woman Over the Top (1997)</a></li><li><a href="/film/age-of-power-1991">Age of Power (1991)</a></li><li><a href="/film/al-muntaqimun-1985">Al muntaqimun (1985)</a></li><li><a href="/film/almshaghebon-fe-noabae-1992">Almshaghebon Fe Noabae (1992)</a></li><li><a href="/film/law-kunt-makani-1991">Law Kunt Makani (1991)</a></li><li><a href="/film/memories-and-regret-1992">Memories and Regret (1992)</a></li><li><a href="/film/men-without-price-1993">Men without price (1993)</a></li><li><a href="/film/qenaa-al-saadah">Qenaa Al Saadah</a></li><li><a href="/film/rescue-this-family-1979">Rescue This Family (1979)</a></li><li><a href="/film/the-law-doesn-t-know-aisha-1987">The Law Doesn&#39;t Know Aisha (1987)</a></li><li><a href="/film/the-third-family-war-1998">The Third Family War (1998)</a></li><li><a href="/film/we-men-are-good-1971">We Men Are Good (1971)</a></li><li><a href="/film/film-1989-9">إلى أين تأخذني هذه الطفلة (1989)</a></li><li><a href="/film/film-1988-3">راجل بسبع أرواح (1988)</a></li></ul></div></div>

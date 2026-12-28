@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ken Watanabe</bdi></h1><p>22 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/inception-2010">Inception (2010)</a></li><li><a href="/film/batman-begins-2005">Batman Begins (2005)</a></li><li><a href="/film/godzilla-2014">Godzilla (2014)</a></li><li><a href="/film/the-last-samurai-2003">The Last Samurai (2003)</a></li><li><a href="/film/pokemon-detective-pikachu-2019">Pokémon Detective Pikachu (2019)</a></li><li><a href="/film/godzilla-king-of-the-monsters-2019">Godzilla: King of the Monsters (2019)</a></li><li><a href="/film/isle-of-dogs-2018">Isle of Dogs (2018)</a></li><li><a href="/film/the-creator-2023">The Creator (2023)</a></li><li><a href="/film/memoirs-of-a-geisha-2005">Memoirs of a Geisha (2005)</a></li><li><a href="/film/letters-from-iwo-jima-2006">Letters from Iwo Jima (2006)</a></li><li><a href="/film/the-sea-of-trees-2016">The Sea of Trees (2016)</a></li><li><a href="/film/tampopo-1985">Tampopo (1985)</a></li><li><a href="/film/earth-2007">Earth (2007)</a></li><li><a href="/film/shanghai-2010">Shanghai (2010)</a></li><li><a href="/film/fukushima-50-2020">Fukushima 50 (2020)</a></li><li><a href="/film/bel-canto-2018">Bel Canto (2018)</a></li><li><a href="/film/kokuho-2025">Kokuho (2025)</a></li><li><a href="/film/karate-warrior-1987">Karate Warrior (1987)</a></li><li><a href="/film/rage-2016">Rage (2016)</a></li><li><a href="/film/unforgiven-2013">Unforgiven (2013)</a></li><li><a href="/film/ashes-and-snow-2005">Ashes and Snow (2005)</a></li><li><a href="/film/kensuke-s-kingdom-2024">Kensuke&#39;s Kingdom (2024)</a></li></ul></div></div>

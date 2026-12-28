@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Khaled Zaki</bdi></h1><p>17 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-embassy-in-the-building-2005">The Embassy in the Building (2005)</a></li><li><a href="/film/alexandria-private-2005">Alexandria, Private (2005)</a></li><li><a href="/film/born-to-be-a-criminal-2006">Born to Be a Criminal (2006)</a></li><li><a href="/film/the-president-s-chef-2008">The President&#39;s Chef (2008)</a></li><li><a href="/film/open-your-eyes-2005">Open your eyes (2005)</a></li><li><a href="/film/time-conqueror-1987">Time Conqueror (1987)</a></li><li><a href="/film/nesr-el-scene-2022">Nesr El Scene (2022)</a></li><li><a href="/film/remember-me-1978">Remember Me (1978)</a></li><li><a href="/film/satrak-ya-rab-1986">Satrak Ya Rab (1986)</a></li><li><a href="/film/the-devils-the-return-2007">The Devils (The Return) (2007)</a></li><li><a href="/film/alqadiat-raqm-1-1983">alqadiat raqm 1 (1983)</a></li><li><a href="/film/madrasat-al-moraheqeen-1973">Madrasat Al-Moraheqeen (1973)</a></li><li><a href="/film/smokey-eyes-2023">Smokey Eyes (2023)</a></li><li><a href="/film/star-maker-1977">Star Maker (1977)</a></li><li><a href="/film/the-aberrants-1976">The Aberrants (1976)</a></li><li><a href="/film/we-are-the-ones-who-robbed-the-thieves-1989">We are the ones who robbed the thieves (1989)</a></li><li><a href="/film/film-1976-7">حبيبة غيري (1976)</a></li></ul></div></div>

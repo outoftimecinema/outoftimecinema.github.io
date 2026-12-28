@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Parker Posey</bdi></h1><p>36 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/superman-returns-2006">Superman Returns (2006)</a></li><li><a href="/film/blade-trinity-2004">Blade: Trinity (2004)</a></li><li><a href="/film/scream-3-2000">Scream 3 (2000)</a></li><li><a href="/film/you-ve-got-mail-1998">You&#39;ve Got Mail (1998)</a></li><li><a href="/film/cafe-society-2016">Café Society (2016)</a></li><li><a href="/film/irrational-man-2015">Irrational Man (2015)</a></li><li><a href="/film/beau-is-afraid-2023">Beau Is Afraid (2023)</a></li><li><a href="/film/the-sweetest-thing-2002">The Sweetest Thing (2002)</a></li><li><a href="/film/the-eye-2008">The Eye (2008)</a></li><li><a href="/film/grace-of-monaco-2014">Grace of Monaco (2014)</a></li><li><a href="/film/josie-and-the-pussycats-2001">Josie and the Pussycats (2001)</a></li><li><a href="/film/columbus-2017">Columbus (2017)</a></li><li><a href="/film/thelma-2024">Thelma (2024)</a></li><li><a href="/film/laws-of-attraction-2004">Laws of Attraction (2004)</a></li><li><a href="/film/wild-horse-nine-2026">Wild Horse Nine (2026)</a></li><li><a href="/film/waiting-for-guffman-1997">Waiting for Guffman (1997)</a></li><li><a href="/film/a-mighty-wind-2003">A Mighty Wind (2003)</a></li><li><a href="/film/kicking-and-screaming-1995">Kicking and Screaming (1995)</a></li><li><a href="/film/mascots-2016">Mascots (2016)</a></li><li><a href="/film/hemingway-gellhorn-2012">Hemingway &amp; Gellhorn (2012)</a></li><li><a href="/film/the-con-is-on-2018">The Con Is On (2018)</a></li><li><a href="/film/for-your-consideration-2006">For Your Consideration (2006)</a></li><li><a href="/film/the-parenting-2025">The Parenting (2025)</a></li><li><a href="/film/suburbia-1997">SubUrbia (1997)</a></li><li><a href="/film/the-house-of-yes-1997">The House of Yes (1997)</a></li><li><a href="/film/the-daytrippers-1997">The Daytrippers (1997)</a></li><li><a href="/film/the-oh-in-ohio-2006">The Oh in Ohio (2006)</a></li><li><a href="/film/henry-fool-1998">Henry Fool (1998)</a></li><li><a href="/film/party-girl-1995">Party Girl (1995)</a></li><li><a href="/film/spring-breakdown-2009">Spring Breakdown (2009)</a></li><li><a href="/film/fay-grim-2007">Fay Grim (2007)</a></li><li><a href="/film/the-anniversary-party-2001">The Anniversary Party (2001)</a></li><li><a href="/film/clockwatchers-1997">Clockwatchers (1997)</a></li><li><a href="/film/broken-english-2007">Broken English (2007)</a></li><li><a href="/film/ned-rifle-2015">Ned Rifle (2015)</a></li><li><a href="/film/frankenstein-2004">Frankenstein (2004)</a></li></ul></div></div>

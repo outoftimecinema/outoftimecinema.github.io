@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Jodie Foster</bdi></h1><p>40 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-silence-of-the-lambs-1991">The Silence of the Lambs (1991)</a></li><li><a href="/film/taxi-driver-1976">Taxi Driver (1976)</a></li><li><a href="/film/elysium-2013">Elysium (2013)</a></li><li><a href="/film/inside-man-2006">Inside Man (2006)</a></li><li><a href="/film/panic-room-2002">Panic Room (2002)</a></li><li><a href="/film/contact-1997">Contact (1997)</a></li><li><a href="/film/carnage-2011">Carnage (2011)</a></li><li><a href="/film/money-monster-2016">Money Monster (2016)</a></li><li><a href="/film/flightplan-2005">Flightplan (2005)</a></li><li><a href="/film/maverick-1994">Maverick (1994)</a></li><li><a href="/film/hotel-artemis-2018">Hotel Artemis (2018)</a></li><li><a href="/film/the-mauritanian-2021">The Mauritanian (2021)</a></li><li><a href="/film/nim-s-island-2008">Nim&#39;s Island (2008)</a></li><li><a href="/film/the-brave-one-2007">The Brave One (2007)</a></li><li><a href="/film/the-beaver-2011">The Beaver (2011)</a></li><li><a href="/film/anna-and-the-king-1999">Anna and the King (1999)</a></li><li><a href="/film/the-accused-1988">The Accused (1988)</a></li><li><a href="/film/nyad-2023">NYAD (2023)</a></li><li><a href="/film/nell-1994">Nell (1994)</a></li><li><a href="/film/alice-doesn-t-live-here-anymore-1974">Alice Doesn&#39;t Live Here Anymore (1974)</a></li><li><a href="/film/sommersby-1993">Sommersby (1993)</a></li><li><a href="/film/shadows-and-fog-1991">Shadows and Fog (1991)</a></li><li><a href="/film/the-little-girl-who-lives-down-the-lane-1976">The Little Girl Who Lives Down the Lane (1976)</a></li><li><a href="/film/little-man-tate-1991">Little Man Tate (1991)</a></li><li><a href="/film/bugsy-malone-1976">Bugsy Malone (1976)</a></li><li><a href="/film/freaky-friday-1976">Freaky Friday (1976)</a></li><li><a href="/film/a-private-life-2025">A Private Life (2025)</a></li><li><a href="/film/home-for-the-holidays-1995">Home for the Holidays (1995)</a></li><li><a href="/film/the-dangerous-lives-of-altar-boys-2002">The Dangerous Lives of Altar Boys (2002)</a></li><li><a href="/film/the-hotel-new-hampshire-1984">The Hotel New Hampshire (1984)</a></li><li><a href="/film/candleshoe-1977">Candleshoe (1977)</a></li><li><a href="/film/hexed-2026">Hexed (2026)</a></li><li><a href="/film/catchfire-1990">Catchfire (1990)</a></li><li><a href="/film/the-cutting-edge-the-magic-of-movie-editing-2004">The Cutting Edge: The Magic of Movie Editing (2004)</a></li><li><a href="/film/foxes-1980">Foxes (1980)</a></li><li><a href="/film/beach-house-1977">Beach House (1977)</a></li><li><a href="/film/five-corners-1987">Five Corners (1987)</a></li><li><a href="/film/tom-sawyer-1973">Tom Sawyer (1973)</a></li><li><a href="/film/stealing-home-1988">Stealing Home (1988)</a></li><li><a href="/film/the-blood-of-others-1984">The Blood of Others (1984)</a></li></ul></div></div>

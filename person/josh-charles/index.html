@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Josh Charles</bdi></h1><p>20 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/dead-poets-society-1989">Dead Poets Society (1989)</a></li><li><a href="/film/s-w-a-t-2003">S.W.A.T. (2003)</a></li><li><a href="/film/four-brothers-2005">Four Brothers (2005)</a></li><li><a href="/film/after-life-2009">After.Life (2009)</a></li><li><a href="/film/whiskey-tango-foxtrot-2016">Whiskey Tango Foxtrot (2016)</a></li><li><a href="/film/mothers-instinct-2024">Mothers&#39; Instinct (2024)</a></li><li><a href="/film/freeheld-2015">Freeheld (2015)</a></li><li><a href="/film/don-t-tell-mom-the-babysitter-s-dead-1991">Don&#39;t Tell Mom the Babysitter&#39;s Dead (1991)</a></li><li><a href="/film/amateur-2018">Amateur (2018)</a></li><li><a href="/film/threesome-1994">Threesome (1994)</a></li><li><a href="/film/memory-2023">Memory (2023)</a></li><li><a href="/film/adult-beginners-2014">Adult Beginners (2014)</a></li><li><a href="/film/the-darwin-awards-2007">The Darwin Awards (2007)</a></li><li><a href="/film/the-drowning-2016">The Drowning (2016)</a></li><li><a href="/film/i-smile-back-2015">I Smile Back (2015)</a></li><li><a href="/film/bird-people-2014">Bird People (2014)</a></li><li><a href="/film/brief-interviews-with-hideous-men-2009">Brief Interviews with Hideous Men (2009)</a></li><li><a href="/film/coldblooded-1995">Coldblooded (1995)</a></li><li><a href="/film/crossworlds-1996">Crossworlds (1996)</a></li><li><a href="/film/framing-john-delorean-2019">Framing John DeLorean (2019)</a></li></ul></div></div>

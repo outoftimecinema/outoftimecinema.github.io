@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Amina Rizk</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/kit-kat-1991">Kit Kat (1991)</a></li><li><a href="/film/the-fair-1989">The Fair (1989)</a></li><li><a href="/film/nasser-56-1996">Nasser 56 (1996)</a></li><li><a href="/film/the-beginning-and-the-end-1960">The Beginning and the End (1960)</a></li><li><a href="/film/the-water-carrier-is-dead-1977">The Water-Carrier Is Dead (1977)</a></li><li><a href="/film/land-of-dreams-1993">Land of Dreams (1993)</a></li><li><a href="/film/lobster-1996">Lobster (1996)</a></li><li><a href="/film/the-river-of-love-1960">The River of Love (1960)</a></li><li><a href="/film/clash-of-the-grandchildren-1989">Clash of the Grandchildren (1989)</a></li><li><a href="/film/hekayet-gawaz-1964">Hekayet Gawaz (1964)</a></li><li><a href="/film/kandil-om-hashem-1968">Kandil om Hashem (1968)</a></li><li><a href="/film/the-black-candles-1962">The Black Candles (1962)</a></li><li><a href="/film/a-voice-from-the-past-1956">A Voice from the Past (1956)</a></li><li><a href="/film/al-alamein-1965">Al-Alamein (1965)</a></li><li><a href="/film/blood-on-the-nile-1961">Blood on the Nile (1961)</a></li><li><a href="/film/face-to-face-1976">Face to Face (1976)</a></li><li><a href="/film/i-want-a-solution-1975">I Want a Solution (1975)</a></li><li><a href="/film/ladies-threshold-1995">Ladies&#39; Threshold (1995)</a></li><li><a href="/film/love-and-the-death-penalty-1956">Love and the Death Penalty (1956)</a></li><li><a href="/film/soad-the-gypsy-1928">Soad The Gypsy (1928)</a></li><li><a href="/film/sons-of-aristocrats-1932">Sons of Aristocrats (1932)</a></li><li><a href="/film/the-knight-the-princess-2020">The Knight &amp; The Princess (2020)</a></li><li><a href="/film/who-s-done-it-1944">Who&#39;s Done it ? (1944)</a></li><li><a href="/film/a-storm-of-love-1961">A Storm of Love (1961)</a></li><li><a href="/film/a-woman-s-heart-1940">A woman&#39;s heart (1940)</a></li><li><a href="/film/al-makhtufa-1991">Al Makhtufa (1991)</a></li><li><a href="/film/al-shaima-1972">Al-Shaima (1972)</a></li><li><a href="/film/bamba-kasher-1974">Bamba Kasher (1974)</a></li><li><a href="/film/berlanty-1944">Berlanty (1944)</a></li><li><a href="/film/cleopatra-1943">Cleopatra (1943)</a></li><li><a href="/film/dahaya-el-madania-1946">Dahaya el madania (1946)</a></li><li><a href="/film/dearest-beloved-1961">Dearest Beloved (1961)</a></li><li><a href="/film/el-doctor-1939">El Doctor (1939)</a></li><li><a href="/film/every-house-has-a-man-1949">Every house has a man (1949)</a></li><li><a href="/film/fi-sharaa-meen-1953">Fi Sharaa Meen (1953)</a></li><li><a href="/film/first-year-of-love-1976">First Year of Love (1976)</a></li><li><a href="/film/forbidden-women-1959">Forbidden Women (1959)</a></li><li><a href="/film/four-girls-and-an-officer-1954">Four Girls and an Officer (1954)</a></li><li><a href="/film/ghadab-el-waledain-1952">Ghadab El Waledain (1952)</a></li><li><a href="/film/his-sisters-1976">His Sisters (1976)</a></li><li><a href="/film/layla-in-the-dark-1944">Layla in the dark (1944)</a></li><li><a href="/film/les-miserables-1943">Les Misérables (1943)</a></li><li><a href="/film/letter-from-an-unknown-woman-1962">Letter from an Unknown Woman (1962)</a></li><li><a href="/film/like-a-matchstick-2016">Like A Matchstick (2016)</a></li><li><a href="/film/little-devil-1958">Little devil (1958)</a></li><li><a href="/film/love-in-the-darkness-1953">Love In The Darkness (1953)</a></li><li><a href="/film/mawa-ed-ma-almady-1961">Mawa&#39;ed Ma&#39; Almady (1961)</a></li><li><a href="/film/message-to-god-1961">Message To God (1961)</a></li><li><a href="/film/money-and-women-1960">Money and Women (1960)</a></li><li><a href="/film/mustafa-kamel-1952">Mustafa Kamel (1952)</a></li><li><a href="/film/orphans-money-1952">Orphans&#39; money (1952)</a></li><li><a href="/film/port-said-1957">Port Said (1957)</a></li><li><a href="/film/qais-and-laila-1939">Qais and Laila (1939)</a></li><li><a href="/film/shafiqa-al-qibtiya-1963">Shafiqa Al-Qibtiya (1963)</a></li><li><a href="/film/the-berry-and-the-cane-1986">The Berry and the Cane (1986)</a></li><li><a href="/film/the-big-house-1949">The Big House (1949)</a></li><li><a href="/film/the-bread-seller-1953">The Bread Seller (1953)</a></li><li><a href="/film/the-criminal-1978">The Criminal (1978)</a></li><li><a href="/film/the-flood-1985">The Flood (1985)</a></li><li><a href="/film/the-mamluks-1965">The Mamluks (1965)</a></li></ul></div></div>

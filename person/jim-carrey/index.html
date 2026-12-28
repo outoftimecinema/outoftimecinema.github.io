@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Jim Carrey</bdi></h1><p>39 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-truman-show-1998">The Truman Show (1998)</a></li><li><a href="/film/eternal-sunshine-of-the-spotless-mind-2004">Eternal Sunshine of the Spotless Mind (2004)</a></li><li><a href="/film/bruce-almighty-2003">Bruce Almighty (2003)</a></li><li><a href="/film/the-mask-1994">The Mask (1994)</a></li><li><a href="/film/sonic-the-hedgehog-2020">Sonic the Hedgehog (2020)</a></li><li><a href="/film/how-the-grinch-stole-christmas-2000">How the Grinch Stole Christmas (2000)</a></li><li><a href="/film/yes-man-2008">Yes Man (2008)</a></li><li><a href="/film/dumb-and-dumber-1994">Dumb and Dumber (1994)</a></li><li><a href="/film/kick-ass-2-2013">Kick-Ass 2 (2013)</a></li><li><a href="/film/ace-ventura-pet-detective-1994">Ace Ventura: Pet Detective (1994)</a></li><li><a href="/film/liar-liar-1997">Liar Liar (1997)</a></li><li><a href="/film/sonic-the-hedgehog-2-2022">Sonic the Hedgehog 2 (2022)</a></li><li><a href="/film/batman-forever-1995">Batman Forever (1995)</a></li><li><a href="/film/lemony-snicket-s-a-series-of-unfortunate-events-2004">Lemony Snicket&#39;s A Series of Unfortunate Events (2004)</a></li><li><a href="/film/a-christmas-carol-2009">A Christmas Carol (2009)</a></li><li><a href="/film/ace-ventura-when-nature-calls-1995">Ace Ventura: When Nature Calls (1995)</a></li><li><a href="/film/me-myself-irene-2000">Me, Myself &amp; Irene (2000)</a></li><li><a href="/film/the-number-23-2007">The Number 23 (2007)</a></li><li><a href="/film/horton-hears-a-who-2008">Horton Hears a Who! (2008)</a></li><li><a href="/film/sonic-the-hedgehog-3-2024">Sonic the Hedgehog 3 (2024)</a></li><li><a href="/film/dumb-and-dumber-to-2014">Dumb and Dumber To (2014)</a></li><li><a href="/film/mr-popper-s-penguins-2011">Mr. Popper&#39;s Penguins (2011)</a></li><li><a href="/film/the-cable-guy-1996">The Cable Guy (1996)</a></li><li><a href="/film/fun-with-dick-and-jane-2005">Fun with Dick and Jane (2005)</a></li><li><a href="/film/man-on-the-moon-1999">Man on the Moon (1999)</a></li><li><a href="/film/i-love-you-phillip-morris-2010">I Love You Phillip Morris (2010)</a></li><li><a href="/film/the-incredible-burt-wonderstone-2013">The Incredible Burt Wonderstone (2013)</a></li><li><a href="/film/the-bad-batch-2017">The Bad Batch (2017)</a></li><li><a href="/film/the-dead-pool-1988">The Dead Pool (1988)</a></li><li><a href="/film/the-majestic-2001">The Majestic (2001)</a></li><li><a href="/film/jim-andy-the-great-beyond-featuring-a-very-special-contractually-obligated-mention-of-tony-clifton-2017">Jim &amp; Andy: The Great Beyond - Featuring a Very Special, Contractually Obligated Mention of Tony Clifton (2017)</a></li><li><a href="/film/peggy-sue-got-married-1986">Peggy Sue Got Married (1986)</a></li><li><a href="/film/dark-crimes-2016">Dark Crimes (2016)</a></li><li><a href="/film/earth-girls-are-easy-1988">Earth Girls Are Easy (1988)</a></li><li><a href="/film/once-bitten-1985">Once Bitten (1985)</a></li><li><a href="/film/pink-cadillac-1989">Pink Cadillac (1989)</a></li><li><a href="/film/conan-o-brien-can-t-stop-2011">Conan O&#39;Brien Can&#39;t Stop (2011)</a></li><li><a href="/film/under-the-sea-3d-2009">Under the Sea 3D (2009)</a></li><li><a href="/film/jim-carrey-unnatural-act-1991">Jim Carrey: Unnatural Act (1991)</a></li></ul></div></div>

@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Natasha Lyonne</bdi></h1><p>39 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/blade-trinity-2004">Blade: Trinity (2004)</a></li><li><a href="/film/the-fantastic-4-first-steps-2025">The Fantastic 4: First Steps (2025)</a></li><li><a href="/film/dc-league-of-super-pets-2022">DC League of Super-Pets (2022)</a></li><li><a href="/film/kate-leopold-2001">Kate &amp; Leopold (2001)</a></li><li><a href="/film/sleeping-with-other-people-2015">Sleeping with Other People (2015)</a></li><li><a href="/film/the-bad-guys-2-2025">The Bad Guys 2 (2025)</a></li><li><a href="/film/but-i-m-a-cheerleader-2000">But I&#39;m a Cheerleader (2000)</a></li><li><a href="/film/honey-boy-2019">Honey Boy (2019)</a></li><li><a href="/film/everyone-says-i-love-you-1996">Everyone Says I Love You (1996)</a></li><li><a href="/film/hello-my-name-is-doris-2015">Hello, My Name Is Doris (2015)</a></li><li><a href="/film/irresistible-2020">Irresistible (2020)</a></li><li><a href="/film/yoga-hosers-2016">Yoga Hosers (2016)</a></li><li><a href="/film/detroit-rock-city-1999">Detroit Rock City (1999)</a></li><li><a href="/film/his-three-daughters-2024">His Three Daughters (2024)</a></li><li><a href="/film/the-united-states-vs-billie-holiday-2021">The United States vs. Billie Holiday (2021)</a></li><li><a href="/film/smurfs-2025">Smurfs (2025)</a></li><li><a href="/film/girl-most-likely-2013">Girl Most Likely (2013)</a></li><li><a href="/film/slums-of-beverly-hills-1998">Slums of Beverly Hills (1998)</a></li><li><a href="/film/show-dogs-2018">Show Dogs (2018)</a></li><li><a href="/film/party-monster-2003">Party Monster (2003)</a></li><li><a href="/film/horror-2015">#Horror (2015)</a></li><li><a href="/film/roommates-2026">Roommates (2026)</a></li><li><a href="/film/the-grey-zone-2001">The Grey Zone (2001)</a></li><li><a href="/film/the-intervention-2016">The Intervention (2016)</a></li><li><a href="/film/girlfriend-s-day-2017">Girlfriend&#39;s Day (2017)</a></li><li><a href="/film/madhouse-2004">Madhouse (2004)</a></li><li><a href="/film/handsome-a-netflix-mystery-movie-2017">Handsome: A Netflix Mystery Movie (2017)</a></li><li><a href="/film/antibirth-2016">Antibirth (2016)</a></li><li><a href="/film/addicted-to-fresno-2015">Addicted to Fresno (2015)</a></li><li><a href="/film/john-mulaney-the-sack-lunch-bunch-2019">John Mulaney &amp; The Sack Lunch Bunch (2019)</a></li><li><a href="/film/klara-and-the-sun-2026">Klara and the Sun (2026)</a></li><li><a href="/film/an-almost-christmas-story-2024">An Almost Christmas Story (2024)</a></li><li><a href="/film/krippendorf-s-tribe-1998">Krippendorf&#39;s Tribe (1998)</a></li><li><a href="/film/jack-goes-home-2016">Jack Goes Home (2016)</a></li><li><a href="/film/freeway-ii-confessions-of-a-trickbaby-2000">Freeway II: Confessions of a Trickbaby (2000)</a></li><li><a href="/film/all-about-evil-2010">All About Evil (2010)</a></li><li><a href="/film/loving-leah-2009">Loving Leah (2009)</a></li><li><a href="/film/modern-vampires-1998">Modern Vampires (1998)</a></li><li><a href="/film/comic-book-villains-2002">Comic Book Villains (2002)</a></li></ul></div></div>

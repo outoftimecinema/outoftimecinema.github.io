@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>John DiMaggio</bdi></h1><p>44 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/batman-the-killing-joke-2016">Batman: The Killing Joke (2016)</a></li><li><a href="/film/the-animatrix-2003">The Animatrix (2003)</a></li><li><a href="/film/batman-under-the-red-hood-2010">Batman: Under the Red Hood (2010)</a></li><li><a href="/film/batman-assault-on-arkham-2014">Batman: Assault on Arkham (2014)</a></li><li><a href="/film/batman-bad-blood-2016">Batman: Bad Blood (2016)</a></li><li><a href="/film/vampire-hunter-d-bloodlust-2001">Vampire Hunter D: Bloodlust (2001)</a></li><li><a href="/film/futurama-bender-s-big-score-2007">Futurama: Bender&#39;s Big Score (2007)</a></li><li><a href="/film/batman-gotham-by-gaslight-2018">Batman: Gotham by Gaslight (2018)</a></li><li><a href="/film/superman-doomsday-2007">Superman: Doomsday (2007)</a></li><li><a href="/film/batman-and-harley-quinn-2017">Batman and Harley Quinn (2017)</a></li><li><a href="/film/pirates-of-silicon-valley-1999">Pirates of Silicon Valley (1999)</a></li><li><a href="/film/futurama-the-beast-with-a-billion-backs-2008">Futurama: The Beast with a Billion Backs (2008)</a></li><li><a href="/film/futurama-bender-s-game-2008">Futurama: Bender&#39;s Game (2008)</a></li><li><a href="/film/futurama-into-the-wild-green-yonder-2009">Futurama: Into the Wild Green Yonder (2009)</a></li><li><a href="/film/dc-showcase-batman-death-in-the-family-2020">DC Showcase - Batman: Death in the Family (2020)</a></li><li><a href="/film/scooby-doo-and-the-loch-ness-monster-2004">Scooby-Doo! and the Loch Ness Monster (2004)</a></li><li><a href="/film/the-madagascar-penguins-in-a-christmas-caper-2005">The Madagascar Penguins in a Christmas Caper (2005)</a></li><li><a href="/film/tom-and-jerry-the-fast-and-the-furry-2005">Tom and Jerry: The Fast and the Furry (2005)</a></li><li><a href="/film/batman-the-doom-that-came-to-gotham-2023">Batman: The Doom That Came to Gotham (2023)</a></li><li><a href="/film/scooby-doo-batman-the-brave-and-the-bold-2018">Scooby-Doo! &amp; Batman: The Brave and the Bold (2018)</a></li><li><a href="/film/teen-titans-go-see-space-jam-2021">Teen Titans Go! See Space Jam (2021)</a></li><li><a href="/film/scooby-doo-legend-of-the-phantosaur-2011">Scooby-Doo! Legend of the Phantosaur (2011)</a></li><li><a href="/film/dc-showcase-catwoman-2011">DC Showcase: Catwoman (2011)</a></li><li><a href="/film/kim-possible-movie-so-the-drama-2005">Kim Possible Movie: So the Drama (2005)</a></li><li><a href="/film/kim-possible-a-sitch-in-time-2003">Kim Possible: A Sitch in Time (2003)</a></li><li><a href="/film/dc-showcase-green-arrow-2010">DC Showcase: Green Arrow (2010)</a></li><li><a href="/film/final-flight-of-the-osiris-2003">Final Flight of the Osiris (2003)</a></li><li><a href="/film/van-helsing-the-london-assignment-2004">Van Helsing: The London Assignment (2004)</a></li><li><a href="/film/batman-unlimited-animal-instincts-2015">Batman Unlimited: Animal Instincts (2015)</a></li><li><a href="/film/lego-dc-comics-super-heroes-justice-league-vs-bizarro-league-2015">LEGO DC Comics Super Heroes: Justice League vs. Bizarro League (2015)</a></li><li><a href="/film/lego-dc-comics-super-heroes-batman-be-leaguered-2014">LEGO DC Comics Super Heroes: Batman Be-Leaguered (2014)</a></li><li><a href="/film/lego-dc-comics-super-heroes-justice-league-gotham-city-breakout-2016">LEGO DC Comics Super Heroes: Justice League - Gotham City Breakout (2016)</a></li><li><a href="/film/lego-dc-comics-super-heroes-justice-league-attack-of-the-legion-of-doom-2015">LEGO DC Comics Super Heroes: Justice League - Attack of the Legion of Doom! (2015)</a></li><li><a href="/film/program-2003">Program (2003)</a></li><li><a href="/film/ben-10-vs-the-universe-the-movie-2020">Ben 10 vs. the Universe: The Movie (2020)</a></li><li><a href="/film/space-chimps-2-zartog-strikes-back-2010">Space Chimps 2: Zartog Strikes Back (2010)</a></li><li><a href="/film/ben-gen-10-2021">Ben Gen 10 (2021)</a></li><li><a href="/film/ben-10-010-2021">Ben 10,010 (2021)</a></li><li><a href="/film/tom-and-jerry-robin-hood-and-his-merry-mouse-2012">Tom and Jerry: Robin Hood and His Merry Mouse (2012)</a></li><li><a href="/film/tom-and-jerry-s-giant-adventure-2013">Tom and Jerry&#39;s Giant Adventure (2013)</a></li><li><a href="/film/ben-10-generator-rex-heroes-united-2011">Ben 10 / Generator Rex: Heroes United (2011)</a></li><li><a href="/film/casper-s-scare-school-2006">Casper&#39;s Scare School (2006)</a></li><li><a href="/film/dc-super-hero-girls-hero-of-the-year-2016">DC Super Hero Girls: Hero of the Year (2016)</a></li><li><a href="/film/a-trash-truck-christmas-2020">A Trash Truck Christmas (2020)</a></li></ul></div></div>

@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Billy Bob Thornton</bdi></h1><p>43 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/armageddon-1998">Armageddon (1998)</a></li><li><a href="/film/puss-in-boots-2011">Puss in Boots (2011)</a></li><li><a href="/film/the-judge-2014">The Judge (2014)</a></li><li><a href="/film/the-gray-man-2022">The Gray Man (2022)</a></li><li><a href="/film/eagle-eye-2008">Eagle Eye (2008)</a></li><li><a href="/film/bad-santa-2003">Bad Santa (2003)</a></li><li><a href="/film/faster-2010">Faster (2010)</a></li><li><a href="/film/the-man-who-wasn-t-there-2001">The Man Who Wasn&#39;t There (2001)</a></li><li><a href="/film/intolerable-cruelty-2003">Intolerable Cruelty (2003)</a></li><li><a href="/film/indecent-proposal-1993">Indecent Proposal (1993)</a></li><li><a href="/film/bandits-2001">Bandits (2001)</a></li><li><a href="/film/a-simple-plan-1998">A Simple Plan (1998)</a></li><li><a href="/film/monster-s-ball-2001">Monster&#39;s Ball (2001)</a></li><li><a href="/film/whiskey-tango-foxtrot-2016">Whiskey Tango Foxtrot (2016)</a></li><li><a href="/film/sling-blade-1996">Sling Blade (1996)</a></li><li><a href="/film/bad-santa-2-2016">Bad Santa 2 (2016)</a></li><li><a href="/film/u-turn-1997">U Turn (1997)</a></li><li><a href="/film/friday-night-lights-2004">Friday Night Lights (2004)</a></li><li><a href="/film/on-deadly-ground-1994">On Deadly Ground (1994)</a></li><li><a href="/film/our-brand-is-crisis-2015">Our Brand Is Crisis (2015)</a></li><li><a href="/film/mr-woodcock-2007">Mr. Woodcock (2007)</a></li><li><a href="/film/pushing-tin-1999">Pushing Tin (1999)</a></li><li><a href="/film/parkland-2013">Parkland (2013)</a></li><li><a href="/film/school-for-scoundrels-2006">School for Scoundrels (2006)</a></li><li><a href="/film/the-alamo-2004">The Alamo (2004)</a></li><li><a href="/film/the-astronaut-farmer-2007">The Astronaut Farmer (2007)</a></li><li><a href="/film/cut-bank-2014">Cut Bank (2014)</a></li><li><a href="/film/primary-colors-1998">Primary Colors (1998)</a></li><li><a href="/film/the-baytown-outlaws-2012">The Baytown Outlaws (2012)</a></li><li><a href="/film/the-ice-harvest-2005">The Ice Harvest (2005)</a></li><li><a href="/film/into-the-grizzly-maze-2015">Into the Grizzly Maze (2015)</a></li><li><a href="/film/london-fields-2018">London Fields (2018)</a></li><li><a href="/film/bad-news-bears-2005">Bad News Bears (2005)</a></li><li><a href="/film/the-informers-2008">The Informers (2008)</a></li><li><a href="/film/all-the-pretty-horses-2000">All the Pretty Horses (2000)</a></li><li><a href="/film/one-false-move-1992">One False Move (1992)</a></li><li><a href="/film/the-apostle-1997">The Apostle (1997)</a></li><li><a href="/film/levity-2003">Levity (2003)</a></li><li><a href="/film/a-million-little-pieces-2019">A Million Little Pieces (2019)</a></li><li><a href="/film/waking-up-in-reno-2002">Waking Up in Reno (2002)</a></li><li><a href="/film/jayne-mansfield-s-car-2013">Jayne Mansfield&#39;s Car (2013)</a></li><li><a href="/film/homegrown-1998">Homegrown (1998)</a></li><li><a href="/film/the-badge-2002">The Badge (2002)</a></li></ul></div></div>

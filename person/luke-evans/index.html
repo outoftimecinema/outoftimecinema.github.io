@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Luke Evans</bdi></h1><p>29 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/beauty-and-the-beast-2017">Beauty and the Beast (2017)</a></li><li><a href="/film/the-hobbit-the-battle-of-the-five-armies-2014">The Hobbit: The Battle of the Five Armies (2014)</a></li><li><a href="/film/the-hobbit-the-desolation-of-smaug-2013">The Hobbit: The Desolation of Smaug (2013)</a></li><li><a href="/film/dracula-untold-2014">Dracula Untold (2014)</a></li><li><a href="/film/the-girl-on-the-train-2016">The Girl on the Train (2016)</a></li><li><a href="/film/murder-mystery-2019">Murder Mystery (2019)</a></li><li><a href="/film/anna-2019">Anna (2019)</a></li><li><a href="/film/immortals-2011">Immortals (2011)</a></li><li><a href="/film/the-three-musketeers-2011">The Three Musketeers (2011)</a></li><li><a href="/film/midway-2019">Midway (2019)</a></li><li><a href="/film/ma-2019">Ma (2019)</a></li><li><a href="/film/blitz-2011">Blitz (2011)</a></li><li><a href="/film/the-raven-2012">The Raven (2012)</a></li><li><a href="/film/high-rise-2015">High-Rise (2015)</a></li><li><a href="/film/professor-marston-and-the-wonder-women-2017">Professor Marston and the Wonder Women (2017)</a></li><li><a href="/film/no-one-lives-2013">No One Lives (2013)</a></li><li><a href="/film/10x10-2018">10x10 (2018)</a></li><li><a href="/film/message-from-the-king-2017">Message from the King (2017)</a></li><li><a href="/film/scrooge-a-christmas-carol-2022">Scrooge: A Christmas Carol (2022)</a></li><li><a href="/film/tamara-drewe-2010">Tamara Drewe (2010)</a></li><li><a href="/film/crisis-2021">Crisis (2021)</a></li><li><a href="/film/weekend-in-taipei-2024">Weekend in Taipei (2024)</a></li><li><a href="/film/angel-of-mine-2019">Angel of Mine (2019)</a></li><li><a href="/film/worldbreaker-2025">Worldbreaker (2025)</a></li><li><a href="/film/the-get-out-2026">The Get Out (2026)</a></li><li><a href="/film/good-grief-2023">Good Grief (2023)</a></li><li><a href="/film/stardog-and-turbocat-2019">StarDog and TurboCat (2019)</a></li><li><a href="/film/5lbs-of-pressure-2024">5lbs of Pressure (2024)</a></li><li><a href="/film/sex-drugs-rock-roll-2010">Sex &amp; Drugs &amp; Rock &amp; Roll (2010)</a></li></ul></div></div>

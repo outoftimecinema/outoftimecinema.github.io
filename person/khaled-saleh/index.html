@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Khaled Saleh</bdi></h1><p>29 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-yacoubian-building-2006">The Yacoubian Building (2006)</a></li><li><a href="/film/the-deal-2012">The Deal (2012)</a></li><li><a href="/film/alexandria-private-2005">Alexandria, Private (2005)</a></li><li><a href="/film/the-consul-s-son-2010">The Consul&#39;s Son (2010)</a></li><li><a href="/film/chaos-this-is-2007">Chaos, This Is? (2007)</a></li><li><a href="/film/tito-2004">Tito (2004)</a></li><li><a href="/film/the-island-2-2014">The Island 2 (2014)</a></li><li><a href="/film/mido-the-troublemaker-2003">Mido the Troublemaker (2003)</a></li><li><a href="/film/best-times-2004">Best Times (2004)</a></li><li><a href="/film/italia-s-war-2005">Italia&#39;s War (2005)</a></li><li><a href="/film/her-divorce-lawyer-2002">Her Divorce Lawyer (2002)</a></li><li><a href="/film/chief-omar-harb-2008">Chief Omar Harb (2008)</a></li><li><a href="/film/about-love-and-passion-2006">About Love and Passion (2006)</a></li><li><a href="/film/black-february-2013">Black February (2013)</a></li><li><a href="/film/until-things-get-better-2007">Until Things Get Better (2007)</a></li><li><a href="/film/amars-hand-2011">Amar’s Hand (2011)</a></li><li><a href="/film/the-thief-and-the-fool-2013">The Thief and the Fool (2013)</a></li><li><a href="/film/fallen-angels-paradise-2000">Fallen Angels Paradise (2000)</a></li><li><a href="/film/real-dreams-2007">Real Dreams (2007)</a></li><li><a href="/film/open-your-eyes-2005">Open your eyes (2005)</a></li><li><a href="/film/zero-fat-2005">Zero Fat (2005)</a></li><li><a href="/film/eighth-dirty-dozen-2006">Eighth Dirty Dozen (2006)</a></li><li><a href="/film/stay-awake-2002">Stay Awake (2002)</a></li><li><a href="/film/the-ostrich-and-the-peacock-2002">The Ostrich and the Peacock (2002)</a></li><li><a href="/film/el-nems-2000">El Nems (2000)</a></li><li><a href="/film/nasser-1998">Nasser (1998)</a></li><li><a href="/film/shorom-borom-2001">Shorom Borom (2001)</a></li><li><a href="/film/si-el-sayed-el-deek-1998">Si El-Sayed  El-Deek (1998)</a></li><li><a href="/film/the-colors-of-love-2004">The Colors of Love (2004)</a></li></ul></div></div>

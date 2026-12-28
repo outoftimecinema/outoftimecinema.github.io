@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Stephen Fry</bdi></h1><p>26 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/v-for-vendetta-2006">V for Vendetta (2006)</a></li><li><a href="/film/alice-in-wonderland-2010">Alice in Wonderland (2010)</a></li><li><a href="/film/sherlock-holmes-a-game-of-shadows-2011">Sherlock Holmes: A Game of Shadows (2011)</a></li><li><a href="/film/alice-through-the-looking-glass-2016">Alice Through the Looking Glass (2016)</a></li><li><a href="/film/the-man-who-knew-infinity-2016">The Man Who Knew Infinity (2016)</a></li><li><a href="/film/missing-link-2019">Missing Link (2019)</a></li><li><a href="/film/stormbreaker-2006">Stormbreaker (2006)</a></li><li><a href="/film/i-q-1994">I.Q. (1994)</a></li><li><a href="/film/mirrormask-2005">MirrorMask (2005)</a></li><li><a href="/film/wilde-1997">Wilde (1997)</a></li><li><a href="/film/that-sugar-film-2014">That Sugar Film (2014)</a></li><li><a href="/film/peter-s-friends-1992">Peter&#39;s Friends (1992)</a></li><li><a href="/film/the-life-and-death-of-peter-sellers-2004">The Life and Death of Peter Sellers (2004)</a></li><li><a href="/film/the-con-is-on-2018">The Con Is On (2018)</a></li><li><a href="/film/duck-duck-goose-2018">Duck Duck Goose (2018)</a></li><li><a href="/film/blackadder-back-forth-1999">Blackadder: Back &amp; Forth (1999)</a></li><li><a href="/film/eichmann-2007">Eichmann (2007)</a></li><li><a href="/film/bright-young-things-2003">Bright Young Things (2003)</a></li><li><a href="/film/thunderpants-2002">Thunderpants (2002)</a></li><li><a href="/film/blackadder-the-cavalier-years-1988">Blackadder: The Cavalier Years (1988)</a></li><li><a href="/film/cold-comfort-farm-1995">Cold Comfort Farm (1995)</a></li><li><a href="/film/dancing-with-the-birds-2019">Dancing with the Birds (2019)</a></li><li><a href="/film/the-canterville-ghost-2023">The Canterville Ghost (2023)</a></li><li><a href="/film/the-wind-in-the-willows-1996">The Wind in the Willows (1996)</a></li><li><a href="/film/the-borrowers-2011">The Borrowers (2011)</a></li><li><a href="/film/a-liar-s-autobiography-the-untrue-story-of-monty-python-s-graham-chapman-2012">A Liar&#39;s Autobiography: The Untrue Story of Monty Python&#39;s Graham Chapman (2012)</a></li></ul></div></div>

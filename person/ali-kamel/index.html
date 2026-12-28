@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ali Kamel</bdi></h1><p>50 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/a-woman-s-youth-1956">A Woman&#39;s Youth (1956)</a></li><li><a href="/film/hassan-and-nayima-1959">Hassan and Nayima (1959)</a></li><li><a href="/film/prince-of-revenge-1950">Prince of Revenge (1950)</a></li><li><a href="/film/ismail-yassine-in-the-house-of-ghosts-1952">Ismail Yassine in the House of Ghosts (1952)</a></li><li><a href="/film/ismail-yassine-as-tarzan-1958">Ismail Yassine as Tarzan (1958)</a></li><li><a href="/film/the-seven-daughters-1961">The Seven Daughters (1961)</a></li><li><a href="/film/waheiba-maleket-al-ghagar-1951">Waheiba Maleket Al-Ghagar (1951)</a></li><li><a href="/film/a-glass-and-a-cigarette-1955">A Glass and a Cigarette (1955)</a></li><li><a href="/film/love-of-my-life-1958">Love of my life (1958)</a></li><li><a href="/film/no-understanding-1961">No Understanding (1961)</a></li><li><a href="/film/the-three-musketeers-1940">The three musketeers (1940)</a></li><li><a href="/film/a-dancer-s-infatuation-1950">A Dancer&#39;s Infatuation (1950)</a></li><li><a href="/film/a-kiss-in-lebanon-1945">A kiss in Lebanon (1945)</a></li><li><a href="/film/a-lie-within-a-lie-1944">A lie within a lie (1944)</a></li><li><a href="/film/a-thousand-and-one-nights-1941">A Thousand and One Nights (1941)</a></li><li><a href="/film/doctor-farahat-1935">Doctor Farahat (1935)</a></li><li><a href="/film/faeil-khayr-1953">Faeil Khayr (1953)</a></li><li><a href="/film/harbor-girl-1964">harbor girl (1964)</a></li><li><a href="/film/leila-ghadet-el-camelia-1942">Leila, ghadet el camelia (1942)</a></li><li><a href="/film/life-when-it-smiles-1953">Life when it smiles (1953)</a></li><li><a href="/film/love-letter-1954">Love letter (1954)</a></li><li><a href="/film/maalesh-ya-zahar-1950">Maalesh Ya Zahar (1950)</a></li><li><a href="/film/nehayet-qessa-1951">Nehayet Qessa (1951)</a></li><li><a href="/film/no-return-1961">No return (1961)</a></li><li><a href="/film/people-downstairs-1960">People Downstairs (1960)</a></li><li><a href="/film/punishment-1948">Punishment (1948)</a></li><li><a href="/film/sahifat-el-sawabek-1956">Sahifat el sawabek (1956)</a></li><li><a href="/film/salamah-1945">Salamah (1945)</a></li><li><a href="/film/scandal-in-zamalek-1959">Scandal in Zamalek (1959)</a></li><li><a href="/film/struggle-with-life-1957">Struggle with life (1957)</a></li><li><a href="/film/the-night-is-ours-1949">The night is ours (1949)</a></li><li><a href="/film/the-unknown-past-1946">The Unknown Past (1946)</a></li><li><a href="/film/al-liqaa-al-akhir-1953">Al-Liqaa&#39; Al Akhir (1953)</a></li><li><a href="/film/bridge-of-immortals-1960">Bridge of Immortals (1960)</a></li><li><a href="/film/el-masri-effendi-1949">El Masri Effendi (1949)</a></li><li><a href="/film/husband-for-rent-1961">Husband for Rent (1961)</a></li><li><a href="/film/ismail-yassin-for-sale-1958">Ismail Yassin for sale! (1958)</a></li><li><a href="/film/it-happened-one-night-1954">It happened one night (1954)</a></li><li><a href="/film/me-and-my-daughters-1961">Me and My Daughters (1961)</a></li><li><a href="/film/mind-and-money-1965">Mind and money (1965)</a></li><li><a href="/film/the-great-lady-1956">The Great Lady (1956)</a></li><li><a href="/film/the-pickpocket-1970">The Pickpocket (1970)</a></li><li><a href="/film/the-unknown-man-1965">The Unknown Man (1965)</a></li><li><a href="/film/utmost-joy-1963">Utmost Joy (1963)</a></li><li><a href="/film/wife-of-five-men-1970">Wife of five men (1970)</a></li><li><a href="/film/film-1953-2">السر في بير (1953)</a></li><li><a href="/film/film-1956-6">جرب حظك (1956)</a></li><li><a href="/film/film-1954-5">دلوني يا ناس (1954)</a></li><li><a href="/film/film-1955">مملكة النساء (1955)</a></li><li><a href="/film/film-1966-10">نساء وذئاب (1966)</a></li></ul></div></div>

@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ahmed Sami Abdallah</bdi></h1><p>35 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/hassan-and-marcus-2008">Hassan and Marcus (2008)</a></li><li><a href="/film/kit-kat-1991">Kit Kat (1991)</a></li><li><a href="/film/born-to-be-a-criminal-2006">Born to Be a Criminal (2006)</a></li><li><a href="/film/chaos-this-is-2007">Chaos, This Is? (2007)</a></li><li><a href="/film/shams-el-zanaty-1991">Shams El Zanaty (1991)</a></li><li><a href="/film/the-fair-1989">The Fair (1989)</a></li><li><a href="/film/mercedes-1993">Mercedes (1993)</a></li><li><a href="/film/the-average-white-man-2001">The Average White Man (2001)</a></li><li><a href="/film/the-magician-2002">The Magician (2002)</a></li><li><a href="/film/zero-fat-2005">Zero Fat (2005)</a></li><li><a href="/film/the-lady-s-driver-1993">The Lady&#39;s Driver (1993)</a></li><li><a href="/film/a-generous-gesture-2001">A Generous Gesture (2001)</a></li><li><a href="/film/dr-silicon-2009">Dr. Silicon (2009)</a></li><li><a href="/film/the-ostrich-and-the-peacock-2002">The Ostrich and the Peacock (2002)</a></li><li><a href="/film/inner-city-story-2006">Inner City Story (2006)</a></li><li><a href="/film/the-day-we-met-2009">The Day We Met (2009)</a></li><li><a href="/film/the-mix-up-1994">The Mix-up (1994)</a></li><li><a href="/film/time-conqueror-1987">Time Conqueror (1987)</a></li><li><a href="/film/woman-and-cleaver-1997">Woman and Cleaver (1997)</a></li><li><a href="/film/donia-abdul-gabbar-1992">Donia Abdul Gabbar (1992)</a></li><li><a href="/film/the-garage-1995">The Garage (1995)</a></li><li><a href="/film/what-the-heart-wants-1996">What the Heart Wants (1996)</a></li><li><a href="/film/zakya-zakaria-in-the-parliament-2001">Zakya Zakaria in The Parliament (2001)</a></li><li><a href="/film/131-hard-works-1993">131 Hard Works (1993)</a></li><li><a href="/film/below-zero-1990">Below Zero (1990)</a></li><li><a href="/film/da-et-zar-1986">Da&#39;et Zar (1986)</a></li><li><a href="/film/disco-disco-1994">Disco Disco (1994)</a></li><li><a href="/film/he-is-a-human-being-1984">He is a human being (1984)</a></li><li><a href="/film/obedience-warning-1993">Obedience Warning (1993)</a></li><li><a href="/film/spicy-falafel-1993">Spicy Falafel (1993)</a></li><li><a href="/film/the-coma-1998">The Coma (1998)</a></li><li><a href="/film/the-day-demon-1997">The Day Demon (1997)</a></li><li><a href="/film/the-empress-1999">The Empress (1999)</a></li><li><a href="/film/the-evil-man-1989">The Evil Man (1989)</a></li><li><a href="/film/the-third-man-1995">The Third Man (1995)</a></li></ul></div></div>

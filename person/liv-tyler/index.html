@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Liv Tyler</bdi></h1><p>26 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-lord-of-the-rings-the-fellowship-of-the-ring-2001">The Lord of the Rings: The Fellowship of the Ring (2001)</a></li><li><a href="/film/the-incredible-hulk-2008">The Incredible Hulk (2008)</a></li><li><a href="/film/armageddon-1998">Armageddon (1998)</a></li><li><a href="/film/ad-astra-2019">Ad Astra (2019)</a></li><li><a href="/film/captain-america-brave-new-world-2025">Captain America: Brave New World (2025)</a></li><li><a href="/film/the-strangers-2008">The Strangers (2008)</a></li><li><a href="/film/super-2010">Super (2010)</a></li><li><a href="/film/reign-over-me-2007">Reign Over Me (2007)</a></li><li><a href="/film/robot-frank-2012">Robot &amp; Frank (2012)</a></li><li><a href="/film/jersey-girl-2004">Jersey Girl (2004)</a></li><li><a href="/film/that-thing-you-do-1996">That Thing You Do! (1996)</a></li><li><a href="/film/empire-records-1995">Empire Records (1995)</a></li><li><a href="/film/stealing-beauty-1996">Stealing Beauty (1996)</a></li><li><a href="/film/dr-t-the-women-2000">Dr. T &amp; the Women (2000)</a></li><li><a href="/film/the-ledge-2011">The Ledge (2011)</a></li><li><a href="/film/wildling-2018">Wildling (2018)</a></li><li><a href="/film/one-night-at-mccool-s-2001">One Night at McCool&#39;s (2001)</a></li><li><a href="/film/inventing-the-abbotts-1997">Inventing the Abbotts (1997)</a></li><li><a href="/film/space-station-76-2014">Space Station 76 (2014)</a></li><li><a href="/film/cookie-s-fortune-1999">Cookie&#39;s Fortune (1999)</a></li><li><a href="/film/plunkett-macleane-1999">Plunkett &amp; Macleane (1999)</a></li><li><a href="/film/onegin-1999">Onegin (1999)</a></li><li><a href="/film/lonesome-jim-2005">Lonesome Jim (2005)</a></li><li><a href="/film/heavy-1995">Heavy (1995)</a></li><li><a href="/film/silent-fall-1994">Silent Fall (1994)</a></li><li><a href="/film/smother-2008">Smother (2008)</a></li></ul></div></div>

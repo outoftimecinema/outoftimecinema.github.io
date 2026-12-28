@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>George Newbern</bdi></h1><p>19 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/father-of-the-bride-1991">Father of the Bride (1991)</a></li><li><a href="/film/superman-shazam-the-return-of-black-adam-2010">Superman/Shazam!: The Return of Black Adam (2010)</a></li><li><a href="/film/justice-league-war-2014">Justice League: War (2014)</a></li><li><a href="/film/father-of-the-bride-part-ii-1995">Father of the Bride Part II (1995)</a></li><li><a href="/film/adventures-in-babysitting-1987">Adventures in Babysitting (1987)</a></li><li><a href="/film/batman-gotham-knight-2008">Batman: Gotham Knight (2008)</a></li><li><a href="/film/superman-vs-the-elite-2012">Superman vs. The Elite (2012)</a></li><li><a href="/film/justice-league-vs-the-fatal-five-2019">Justice League vs. the Fatal Five (2019)</a></li><li><a href="/film/dadnapped-2009">Dadnapped (2009)</a></li><li><a href="/film/theodore-rex-1995">Theodore Rex (1995)</a></li><li><a href="/film/justice-league-secret-origins-2001">Justice League: Secret Origins (2001)</a></li><li><a href="/film/justice-league-starcrossed-the-movie-2004">Justice League: Starcrossed - The Movie (2004)</a></li><li><a href="/film/a-dennis-the-menace-christmas-2007">A Dennis the Menace Christmas (2007)</a></li><li><a href="/film/doppelganger-1993">Doppelganger (1993)</a></li><li><a href="/film/the-evening-star-1996">The Evening Star (1996)</a></li><li><a href="/film/switching-channels-1988">Switching Channels (1988)</a></li><li><a href="/film/same-time-next-christmas-2019">Same Time, Next Christmas (2019)</a></li><li><a href="/film/crazy-eights-2006">Crazy Eights (2006)</a></li><li><a href="/film/i-am-elizabeth-smart-2017">I Am Elizabeth Smart (2017)</a></li></ul></div></div>

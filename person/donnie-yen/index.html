@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Donnie Yen</bdi></h1><p>34 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/rogue-one-a-star-wars-story-2016">Rogue One: A Star Wars Story (2016)</a></li><li><a href="/film/xxx-return-of-xander-cage-2017">xXx: Return of Xander Cage (2017)</a></li><li><a href="/film/john-wick-chapter-4-2023">John Wick: Chapter 4 (2023)</a></li><li><a href="/film/mulan-2020">Mulan (2020)</a></li><li><a href="/film/ip-man-2008">Ip Man (2008)</a></li><li><a href="/film/hero-2002">Hero (2002)</a></li><li><a href="/film/ip-man-2-2010">Ip Man 2 (2010)</a></li><li><a href="/film/shanghai-knights-2003">Shanghai Knights (2003)</a></li><li><a href="/film/ip-man-4-the-finale-2019">Ip Man 4: The Finale (2019)</a></li><li><a href="/film/ip-man-3-2015">Ip Man 3 (2015)</a></li><li><a href="/film/crouching-tiger-hidden-dragon-sword-of-destiny-2016">Crouching Tiger, Hidden Dragon: Sword of Destiny (2016)</a></li><li><a href="/film/kung-fu-jungle-2014">Kung Fu Jungle (2014)</a></li><li><a href="/film/highlander-endgame-2000">Highlander: Endgame (2000)</a></li><li><a href="/film/legend-of-the-fist-the-return-of-chen-zhen-2010">Legend of the Fist: The Return of Chen Zhen (2010)</a></li><li><a href="/film/bodyguards-and-assassins-2009">Bodyguards and Assassins (2009)</a></li><li><a href="/film/flash-point-2007">Flash Point (2007)</a></li><li><a href="/film/spl-kill-zone-2005">SPL: Kill Zone (2005)</a></li><li><a href="/film/iron-monkey-1993">Iron Monkey (1993)</a></li><li><a href="/film/dragon-2011">Dragon (2011)</a></li><li><a href="/film/raging-fire-2021">Raging Fire (2021)</a></li><li><a href="/film/big-brother-2018">Big Brother (2018)</a></li><li><a href="/film/once-upon-a-time-in-china-ii-1992">Once Upon a Time in China II (1992)</a></li><li><a href="/film/dragon-tiger-gate-2006">Dragon Tiger Gate (2006)</a></li><li><a href="/film/the-prosecutor-2024">The Prosecutor (2024)</a></li><li><a href="/film/the-monkey-king-2014">The Monkey King (2014)</a></li><li><a href="/film/iceman-2014">Iceman (2014)</a></li><li><a href="/film/14-blades-2010">14 Blades (2010)</a></li><li><a href="/film/seven-swords-2005">Seven Swords (2005)</a></li><li><a href="/film/sakra-2023">Sakra (2023)</a></li><li><a href="/film/special-id-2013">Special ID (2013)</a></li><li><a href="/film/painted-skin-2008">Painted Skin (2008)</a></li><li><a href="/film/an-empress-and-the-warriors-2008">An Empress and the Warriors (2008)</a></li><li><a href="/film/the-lost-bladesman-2011">The Lost Bladesman (2011)</a></li><li><a href="/film/the-founding-of-a-republic-2009">The Founding of a Republic (2009)</a></li></ul></div></div>

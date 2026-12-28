@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Abla Kamel</bdi></h1><p>43 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/el-lemby-2002">El Lemby (2002)</a></li><li><a href="/film/you-know-who-2003">You Know Who (2003)</a></li><li><a href="/film/auntie-faransa-2004">Auntie Faransa (2004)</a></li><li><a href="/film/date-wine-1999">Date Wine (1999)</a></li><li><a href="/film/romantic-sayed-2005">Romantic Sayed (2005)</a></li><li><a href="/film/alexandria-again-and-forever-1989">Alexandria Again and Forever (1989)</a></li><li><a href="/film/adieu-bonaparte-1985">Adieu Bonaparte (1985)</a></li><li><a href="/film/the-villainous-returns-2006">The Villainous Returns (2006)</a></li><li><a href="/film/talk-to-mum-2003">Talk To Mum (2003)</a></li><li><a href="/film/mercedes-1993">Mercedes (1993)</a></li><li><a href="/film/the-sixth-day-1986">The Sixth Day (1986)</a></li><li><a href="/film/the-city-1999">The City (1999)</a></li><li><a href="/film/the-talisman-1987">The Talisman (1987)</a></li><li><a href="/film/bitter-day-sweet-day-1988">Bitter Day, Sweet Day (1988)</a></li><li><a href="/film/the-lady-s-driver-1993">The Lady&#39;s Driver (1993)</a></li><li><a href="/film/love-in-the-fridge-1992">Love In The Fridge (1992)</a></li><li><a href="/film/sayidati-anisati-1990">Sayidati Anisati (1990)</a></li><li><a href="/film/summer-thefts-1988">Summer Thefts (1988)</a></li><li><a href="/film/the-adults-2010">The Adults (2010)</a></li><li><a href="/film/the-chicest-man-in-roxie-1999">The Chicest Man in Roxie (1999)</a></li><li><a href="/film/a-point-of-view-1989">A Point Of View (1989)</a></li><li><a href="/film/clash-of-the-grandchildren-1989">Clash of the Grandchildren (1989)</a></li><li><a href="/film/hysteria-1996">Hysteria (1996)</a></li><li><a href="/film/nahr-al-khoof-1988">Nahr Al Khoof (1988)</a></li><li><a href="/film/swimming-boltia-2008">Swimming Boltia (2008)</a></li><li><a href="/film/qanun-ika-1991">Qanun Ika (1991)</a></li><li><a href="/film/the-knight-the-princess-2020">The Knight &amp; The Princess (2020)</a></li><li><a href="/film/love-has-a-final-story-1986">Love has a Final Story (1986)</a></li><li><a href="/film/nasser-1998">Nasser (1998)</a></li><li><a href="/film/the-flood-1985">The Flood (1985)</a></li><li><a href="/film/the-joy-thief-1995">The Joy thief (1995)</a></li><li><a href="/film/women-1992">Women (1992)</a></li><li><a href="/film/axe-in-the-head-1992">Axe in the head (1992)</a></li><li><a href="/film/crazy-incident-1993">Crazy Incident (1993)</a></li><li><a href="/film/nutshells-1995">Nutshells (1995)</a></li><li><a href="/film/story-of-half-a-million-dollar-1988">Story Of Half a Million Dollar (1988)</a></li><li><a href="/film/the-girls-and-the-unknown-1986">The Girls and the Unknown (1986)</a></li><li><a href="/film/the-life-of-a-modern-woman-1987">The Life of a Modern Woman (1987)</a></li><li><a href="/film/the-speed-doesn-t-exceed-zero-1992">The Speed Doesn&#39;t Exceed Zero (1992)</a></li><li><a href="/film/film-1989-2">أنت عمري (1989)</a></li><li><a href="/film/film-2000-3">إعقل يا دكتور (2000)</a></li><li><a href="/film/film-1988-16">عفريت لكل مواطن (1988)</a></li><li><a href="/film/film-63">مقالب حيران</a></li></ul></div></div>

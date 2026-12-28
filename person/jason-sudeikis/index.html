@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Jason Sudeikis</bdi></h1><p>30 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/we-re-the-millers-2013">We&#39;re the Millers (2013)</a></li><li><a href="/film/horrible-bosses-2011">Horrible Bosses (2011)</a></li><li><a href="/film/horrible-bosses-2-2014">Horrible Bosses 2 (2014)</a></li><li><a href="/film/the-angry-birds-movie-2016">The Angry Birds Movie (2016)</a></li><li><a href="/film/what-happens-in-vegas-2008">What Happens in Vegas (2008)</a></li><li><a href="/film/the-bounty-hunter-2010">The Bounty Hunter (2010)</a></li><li><a href="/film/epic-2013">Epic (2013)</a></li><li><a href="/film/booksmart-2019">Booksmart (2019)</a></li><li><a href="/film/colossal-2017">Colossal (2017)</a></li><li><a href="/film/hall-pass-2011">Hall Pass (2011)</a></li><li><a href="/film/the-angry-birds-movie-2-2019">The Angry Birds Movie 2 (2019)</a></li><li><a href="/film/the-campaign-2012">The Campaign (2012)</a></li><li><a href="/film/masterminds-2016">Masterminds (2016)</a></li><li><a href="/film/race-2016">Race (2016)</a></li><li><a href="/film/mother-s-day-2016">Mother&#39;s Day (2016)</a></li><li><a href="/film/sleeping-with-other-people-2015">Sleeping with Other People (2015)</a></li><li><a href="/film/drinking-buddies-2013">Drinking Buddies (2013)</a></li><li><a href="/film/next-gen-2018">Next Gen (2018)</a></li><li><a href="/film/going-the-distance-2010">Going the Distance (2010)</a></li><li><a href="/film/the-rocker-2008">The Rocker (2008)</a></li><li><a href="/film/kodachrome-2017">Kodachrome (2017)</a></li><li><a href="/film/a-good-old-fashioned-orgy-2011">A Good Old Fashioned Orgy (2011)</a></li><li><a href="/film/driven-2019">Driven (2019)</a></li><li><a href="/film/the-book-of-love-2017">The Book of Love (2017)</a></li><li><a href="/film/watching-the-detectives-2007">Watching the Detectives (2007)</a></li><li><a href="/film/tumbledown-2016">Tumbledown (2016)</a></li><li><a href="/film/permission-2018">Permission (2018)</a></li><li><a href="/film/fool-s-paradise-2023">Fool&#39;s Paradise (2023)</a></li><li><a href="/film/south-of-heaven-2021">South of Heaven (2021)</a></li><li><a href="/film/hitpig-2024">Hitpig! (2024)</a></li></ul></div></div>

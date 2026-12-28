@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Elden Henson</bdi></h1><p>14 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-butterfly-effect-2004">The Butterfly Effect (2004)</a></li><li><a href="/film/deja-vu-2006">Déjà Vu (2006)</a></li><li><a href="/film/jobs-2013">Jobs (2013)</a></li><li><a href="/film/she-s-all-that-1999">She&#39;s All That (1999)</a></li><li><a href="/film/the-mighty-ducks-1992">The Mighty Ducks (1992)</a></li><li><a href="/film/idle-hands-1999">Idle Hands (1999)</a></li><li><a href="/film/d2-the-mighty-ducks-1994">D2: The Mighty Ducks (1994)</a></li><li><a href="/film/d3-the-mighty-ducks-1996">D3: The Mighty Ducks (1996)</a></li><li><a href="/film/o-2001">O (2001)</a></li><li><a href="/film/the-mighty-1998">The Mighty (1998)</a></li><li><a href="/film/manic-2002">Manic (2002)</a></li><li><a href="/film/cheats-2002">Cheats (2002)</a></li><li><a href="/film/marilyn-hotchkiss-ballroom-dancing-charm-school-2006">Marilyn Hotchkiss&#39; Ballroom Dancing &amp; Charm School (2006)</a></li><li><a href="/film/the-battle-of-shaker-heights-2003">The Battle of Shaker Heights (2003)</a></li></ul></div></div>

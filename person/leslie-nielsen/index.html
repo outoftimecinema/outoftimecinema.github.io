@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Leslie Nielsen</bdi></h1><p>30 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/airplane-1980">Airplane! (1980)</a></li><li><a href="/film/the-naked-gun-from-the-files-of-police-squad-1988">The Naked Gun: From the Files of Police Squad! (1988)</a></li><li><a href="/film/scary-movie-3-2003">Scary Movie 3 (2003)</a></li><li><a href="/film/scary-movie-4-2006">Scary Movie 4 (2006)</a></li><li><a href="/film/the-naked-gun-212-the-smell-of-fear-1991">The Naked Gun 2½: The Smell of Fear (1991)</a></li><li><a href="/film/naked-gun-3313-the-final-insult-1994">Naked Gun 33⅓: The Final Insult (1994)</a></li><li><a href="/film/superhero-movie-2008">Superhero Movie (2008)</a></li><li><a href="/film/creepshow-1982">Creepshow (1982)</a></li><li><a href="/film/dracula-dead-and-loving-it-1995">Dracula: Dead and Loving It (1995)</a></li><li><a href="/film/forbidden-planet-1956">Forbidden Planet (1956)</a></li><li><a href="/film/spy-hard-1996">Spy Hard (1996)</a></li><li><a href="/film/wrongfully-accused-1998">Wrongfully Accused (1998)</a></li><li><a href="/film/prom-night-1980">Prom Night (1980)</a></li><li><a href="/film/stan-helsing-2009">Stan Helsing (2009)</a></li><li><a href="/film/mr-magoo-1997">Mr. Magoo (1997)</a></li><li><a href="/film/repossessed-1990">Repossessed (1990)</a></li><li><a href="/film/2001-a-space-travesty-2000">2001: A Space Travesty (2000)</a></li><li><a href="/film/s-p-q-r-2-000-and-a-half-years-ago-1994">S.P.Q.R.: 2,000 and a Half Years Ago (1994)</a></li><li><a href="/film/soul-man-1986">Soul Man (1986)</a></li><li><a href="/film/surf-ninjas-1993">Surf Ninjas (1993)</a></li><li><a href="/film/nuts-1987">Nuts (1987)</a></li><li><a href="/film/an-american-carol-2008">An American Carol (2008)</a></li><li><a href="/film/santa-who-2000">Santa Who? (2000)</a></li><li><a href="/film/rent-a-kid-1995">Rent-a-Kid (1995)</a></li><li><a href="/film/day-of-the-animals-1977">Day of the Animals (1977)</a></li><li><a href="/film/camouflage-2001">Camouflage (2001)</a></li><li><a href="/film/the-sheepman-1958">The Sheepman (1958)</a></li><li><a href="/film/wrong-is-right-1982">Wrong Is Right (1982)</a></li><li><a href="/film/the-reluctant-astronaut-1967">The Reluctant Astronaut (1967)</a></li><li><a href="/film/city-on-fire-1979">City on Fire (1979)</a></li></ul></div></div>

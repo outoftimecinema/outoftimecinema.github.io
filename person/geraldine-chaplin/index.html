@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Geraldine Chaplin</bdi></h1><p>38 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-impossible-2012">The Impossible (2012)</a></li><li><a href="/film/the-wolfman-2010">The Wolfman (2010)</a></li><li><a href="/film/talk-to-her-2002">Talk to Her (2002)</a></li><li><a href="/film/doctor-zhivago-1965">Doctor Zhivago (1965)</a></li><li><a href="/film/chaplin-1992">Chaplin (1992)</a></li><li><a href="/film/the-age-of-innocence-1993">The Age of Innocence (1993)</a></li><li><a href="/film/bloodrayne-2006">BloodRayne (2006)</a></li><li><a href="/film/melissa-p-2005">Melissa P. (2005)</a></li><li><a href="/film/nashville-1975">Nashville (1975)</a></li><li><a href="/film/the-three-musketeers-1973">The Three Musketeers (1973)</a></li><li><a href="/film/diary-of-a-nymphomaniac-2008">Diary of a Nymphomaniac (2008)</a></li><li><a href="/film/cria-1976">Cria! (1976)</a></li><li><a href="/film/the-mirror-crack-d-1980">The Mirror Crack&#39;d (1980)</a></li><li><a href="/film/another-me-2013">Another Me (2013)</a></li><li><a href="/film/jane-eyre-1996">Jane Eyre (1996)</a></li><li><a href="/film/the-four-musketeers-1974">The Four Musketeers (1974)</a></li><li><a href="/film/home-for-the-holidays-1995">Home for the Holidays (1995)</a></li><li><a href="/film/perched-on-a-tree-1971">Perched on a Tree (1971)</a></li><li><a href="/film/the-return-of-the-musketeers-1989">The Return of the Musketeers (1989)</a></li><li><a href="/film/heidi-2005">Heidi (2005)</a></li><li><a href="/film/the-monk-2011">The Monk (2011)</a></li><li><a href="/film/buffalo-bill-and-the-indians-or-sitting-bull-s-history-lesson-1976">Buffalo Bill and the Indians, or Sitting Bull&#39;s History Lesson (1976)</a></li><li><a href="/film/all-together-2012">All Together (2012)</a></li><li><a href="/film/the-forbidden-room-2015">The Forbidden Room (2015)</a></li><li><a href="/film/tell-me-about-love-2008">Tell Me About Love (2008)</a></li><li><a href="/film/marguerite-julien-2015">Marguerite &amp; Julien (2015)</a></li><li><a href="/film/bolero-1981">Bolero (1981)</a></li><li><a href="/film/a-wedding-1978">A Wedding (1978)</a></li><li><a href="/film/charlie-the-life-and-art-of-charles-chaplin-2003">Charlie: The Life and Art of Charles Chaplin (2003)</a></li><li><a href="/film/white-mischief-1987">White Mischief (1987)</a></li><li><a href="/film/anna-and-the-wolves-1973">Anna and the Wolves (1973)</a></li><li><a href="/film/z-p-g-1972">Z.P.G. (1972)</a></li><li><a href="/film/memories-of-my-melancholy-whores-2011">Memories of My Melancholy Whores (2011)</a></li><li><a href="/film/the-apostle-2012">The Apostle (2012)</a></li><li><a href="/film/a-christmas-carol-2004">A Christmas Carol (2004)</a></li><li><a href="/film/peppermint-frappe-1967">Peppermint Frappé (1967)</a></li><li><a href="/film/imago-mortis-2009">Imago Mortis (2009)</a></li><li><a href="/film/noroit-1976">Noroît (1976)</a></li></ul></div></div>

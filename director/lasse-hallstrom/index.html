@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Lasse Hallström</bdi></h1><p>21 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/casanova-2005">Casanova (2005)</a></li><li><a href="/film/an-unfinished-life-2005">An Unfinished Life (2005)</a></li><li><a href="/film/what-s-eating-gilbert-grape-1993">What&#39;s Eating Gilbert Grape (1993)</a></li><li><a href="/film/hachi-a-dog-s-tale-2009">Hachi: A Dog&#39;s Tale (2009)</a></li><li><a href="/film/dear-john-2010">Dear John (2010)</a></li><li><a href="/film/a-dog-s-purpose-2017">A Dog&#39;s Purpose (2017)</a></li><li><a href="/film/chocolat-2000">Chocolat (2000)</a></li><li><a href="/film/the-nutcracker-and-the-four-realms-2018">The Nutcracker and the Four Realms (2018)</a></li><li><a href="/film/safe-haven-2013">Safe Haven (2013)</a></li><li><a href="/film/the-hundred-foot-journey-2014">The Hundred-Foot Journey (2014)</a></li><li><a href="/film/the-cider-house-rules-1999">The Cider House Rules (1999)</a></li><li><a href="/film/salmon-fishing-in-the-yemen-2012">Salmon Fishing in the Yemen (2012)</a></li><li><a href="/film/the-shipping-news-2001">The Shipping News (2001)</a></li><li><a href="/film/the-map-that-leads-to-you-2025">The Map That Leads to You (2025)</a></li><li><a href="/film/my-life-as-a-dog-1985">My Life as a Dog (1985)</a></li><li><a href="/film/something-to-talk-about-1995">Something to Talk About (1995)</a></li><li><a href="/film/the-hoax-2006">The Hoax (2006)</a></li><li><a href="/film/the-hypnotist-2012">The Hypnotist (2012)</a></li><li><a href="/film/the-children-of-noisy-village-1986">The Children of Noisy Village (1986)</a></li><li><a href="/film/abba-the-movie-1977">ABBA: The Movie (1977)</a></li><li><a href="/film/once-around-1991">Once Around (1991)</a></li></ul></div></div>

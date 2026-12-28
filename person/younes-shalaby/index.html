@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Younes Shalaby</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-prince-of-darkness-2002">The Prince of Darkness (2002)</a></li><li><a href="/film/karnak-1975">Karnak (1975)</a></li><li><a href="/film/shafiqa-and-metwally-1978">Shafiqa and Metwally (1978)</a></li><li><a href="/film/4-2-4-1981">4-2-4 (1981)</a></li><li><a href="/film/fun-station-1985">Fun station (1985)</a></li><li><a href="/film/rayya-and-sakina-1983">Rayya and  Sakina (1983)</a></li><li><a href="/film/the-bakery-1984">The Bakery (1984)</a></li><li><a href="/film/the-fugitives-2023">The Fugitives (2023)</a></li><li><a href="/film/hassan-beh-el-ghalban-1982">Hassan Beh El Ghalban (1982)</a></li><li><a href="/film/al-zouj-al-mohtaram-1977">Al Zouj Al Mohtaram (1977)</a></li><li><a href="/film/avenging-ragab-1984">Avenging Ragab (1984)</a></li><li><a href="/film/bamba-kasher-1974">Bamba Kasher (1974)</a></li><li><a href="/film/bride-and-two-grooms-1982">Bride and two grooms (1982)</a></li><li><a href="/film/caught-in-a-honey-trap-1977">Caught in a Honey Trap (1977)</a></li><li><a href="/film/five-in-hell-1982">Five in Hell (1982)</a></li><li><a href="/film/mister-dollar-1993">Mister Dollar (1993)</a></li><li><a href="/film/naeema-fakeha-moharama-1984">Naeema Fakeha Moharama (1984)</a></li><li><a href="/film/qamar-al-zaman-1976">Qamar Al-Zaman (1976)</a></li><li><a href="/film/shadows-on-the-other-side-1975">Shadows on the Other Side (1975)</a></li><li><a href="/film/stop-1991">Stop (1991)</a></li><li><a href="/film/your-wisdom-god-1976">Your Wisdom, God! (1976)</a></li><li><a href="/film/al-ashqia-1984">Al Ashqia (1984)</a></li><li><a href="/film/al-dababeer-1994">Al-Dababeer (1994)</a></li><li><a href="/film/al-tayyeb-effendi-1984">Al-Tayyeb Effendi (1984)</a></li><li><a href="/film/al-astaa-maharuws-1990">Al&#39;astaa maharuws (1990)</a></li><li><a href="/film/behind-the-university-s-walls-1981">Behind The University&#39;s Walls (1981)</a></li><li><a href="/film/cairo-in-a-thousand-years-1969">Cairo in a Thousand Years (1969)</a></li><li><a href="/film/conqueror-of-the-knights-1988">Conqueror of the Knights (1988)</a></li><li><a href="/film/days-journey-1976">Days Journey (1976)</a></li><li><a href="/film/el-arbagy-1983">El Arbagy (1983)</a></li><li><a href="/film/el-magnona-wil-hob-1992">El Magnona Wil Hob (1992)</a></li><li><a href="/film/el-shaweesh-hassan-1988">El Shaweesh Hassan (1988)</a></li><li><a href="/film/el-tayeb-wil-sharess-wil-wahsh-1990">El Tayeb Wil Sharess Wil Wahsh (1990)</a></li><li><a href="/film/el-arafa-1981">El-Arafa (1981)</a></li><li><a href="/film/el-halal-yksab-1985">El-Halal Yksab (1985)</a></li><li><a href="/film/ela-al-ma2zoon-ya-habibi-1977">Ela Al Ma2zoon Ya Habibi (1977)</a></li><li><a href="/film/elish-went-to-the-army-1989">Elish Went to the Army (1989)</a></li><li><a href="/film/everyone-deceives-everyone-1992">Everyone Deceives Everyone (1992)</a></li><li><a href="/film/had-al-saif-1986">Had Al-Saif (1986)</a></li><li><a href="/film/hadha-uhibbuh-wa-hadha-uriduh-1975">Hadha Uhibbuh wa Hadha Uriduh (1975)</a></li><li><a href="/film/harat-el-habayeb-1989">Harat El-Habayeb (1989)</a></li><li><a href="/film/harib-min-al-tagneed-1992">Harib min Al-tagneed (1992)</a></li><li><a href="/film/husbands-in-trouble-1992">Husbands in Trouble (1992)</a></li><li><a href="/film/kafr-el-tamaeen-1989">Kafr El-tamaeen (1989)</a></li><li><a href="/film/kebab-but-1990">Kebab..But (1990)</a></li><li><a href="/film/khabtta-el-umar-1991">Khabtta El-Umar (1991)</a></li><li><a href="/film/lips-that-don-t-know-lies-1980">Lips that don&#39;t know lies (1980)</a></li><li><a href="/film/luck-beach-1983">Luck Beach (1983)</a></li><li><a href="/film/maghawry-in-college-1985">Maghawry in college (1985)</a></li><li><a href="/film/man-in-women-s-prison-1982">Man in women&#39;s prison (1982)</a></li><li><a href="/film/mekhemar-is-always-ready-1982">Mekhemar Is Always Ready (1982)</a></li><li><a href="/film/men-in-danger-1993">Men In Danger (1993)</a></li><li><a href="/film/one-woman-is-not-enough-1990">One Woman Is Not Enough (1990)</a></li><li><a href="/film/rioters-in-the-army-1984">Rioters in the army (1984)</a></li><li><a href="/film/sargeant-shabrawi-1982">Sargeant Shabrawi (1982)</a></li><li><a href="/film/scorpions-hill-1985">Scorpions&#39; Hill (1985)</a></li><li><a href="/film/sotohi-foq-al-shagra-1983">Sotohi Foq Al-Shagra (1983)</a></li><li><a href="/film/star-maker-1977">Star Maker (1977)</a></li><li><a href="/film/stupid-on-zero-1993">Stupid on Zero (1993)</a></li><li><a href="/film/tabounet-hamza-1984">Tabounet Hamza - طابونة حمزة (1984)</a></li></ul></div></div>

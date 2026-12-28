@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ashley Judd</bdi></h1><p>29 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/divergent-2014">Divergent (2014)</a></li><li><a href="/film/heat-1995">Heat (1995)</a></li><li><a href="/film/a-time-to-kill-1996">A Time to Kill (1996)</a></li><li><a href="/film/tooth-fairy-2010">Tooth Fairy (2010)</a></li><li><a href="/film/kiss-the-girls-1997">Kiss the Girls (1997)</a></li><li><a href="/film/double-jeopardy-1999">Double Jeopardy (1999)</a></li><li><a href="/film/a-dog-s-way-home-2019">A Dog&#39;s Way Home (2019)</a></li><li><a href="/film/high-crimes-2002">High Crimes (2002)</a></li><li><a href="/film/flypaper-2011">Flypaper (2011)</a></li><li><a href="/film/where-the-heart-is-2000">Where the Heart Is (2000)</a></li><li><a href="/film/dolphin-tale-2011">Dolphin Tale (2011)</a></li><li><a href="/film/bug-2007">Bug (2007)</a></li><li><a href="/film/twisted-2004">Twisted (2004)</a></li><li><a href="/film/crossing-over-2009">Crossing Over (2009)</a></li><li><a href="/film/someone-like-you-2001">Someone Like You... (2001)</a></li><li><a href="/film/dolphin-tale-2-2014">Dolphin Tale 2 (2014)</a></li><li><a href="/film/good-kids-2016">Good Kids (2016)</a></li><li><a href="/film/simon-birch-1998">Simon Birch (1998)</a></li><li><a href="/film/divine-secrets-of-the-ya-ya-sisterhood-2002">Divine Secrets of the Ya-Ya Sisterhood (2002)</a></li><li><a href="/film/kuffs-1992">Kuffs (1992)</a></li><li><a href="/film/eye-of-the-beholder-1999">Eye of the Beholder (1999)</a></li><li><a href="/film/de-lovely-2004">De-Lovely (2004)</a></li><li><a href="/film/trafficked-2017">Trafficked (2017)</a></li><li><a href="/film/the-passion-of-darkly-noon-1995">The Passion of Darkly Noon (1995)</a></li><li><a href="/film/big-stone-gap-2014">Big Stone Gap (2014)</a></li><li><a href="/film/lazareth-2024">Lazareth (2024)</a></li><li><a href="/film/helen-2009">Helen (2009)</a></li><li><a href="/film/the-identical-2014">The Identical (2014)</a></li><li><a href="/film/normal-life-1996">Normal Life (1996)</a></li></ul></div></div>

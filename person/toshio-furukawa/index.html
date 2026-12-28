@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Toshio Furukawa</bdi></h1><p>24 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/dragon-ball-super-broly-2018">Dragon Ball Super: Broly (2018)</a></li><li><a href="/film/dragon-ball-super-super-hero-2022">Dragon Ball Super: Super Hero (2022)</a></li><li><a href="/film/dragon-ball-z-battle-of-gods-2013">Dragon Ball Z: Battle of Gods (2013)</a></li><li><a href="/film/dragon-ball-z-the-return-of-cooler-1992">Dragon Ball Z: The Return of Cooler (1992)</a></li><li><a href="/film/dragon-ball-z-broly-the-legendary-super-saiyan-1993">Dragon Ball Z: Broly - The Legendary Super Saiyan (1993)</a></li><li><a href="/film/dragon-ball-z-cooler-s-revenge-1991">Dragon Ball Z: Cooler&#39;s Revenge (1991)</a></li><li><a href="/film/dragon-ball-z-bojack-unbound-1993">Dragon Ball Z: Bojack Unbound (1993)</a></li><li><a href="/film/dragon-ball-z-the-tree-of-might-1990">Dragon Ball Z: The Tree of Might (1990)</a></li><li><a href="/film/dragon-ball-z-dead-zone-1989">Dragon Ball Z: Dead Zone (1989)</a></li><li><a href="/film/dragon-ball-z-super-android-13-1992">Dragon Ball Z: Super Android 13! (1992)</a></li><li><a href="/film/dragon-ball-z-lord-slug-1991">Dragon Ball Z: Lord Slug (1991)</a></li><li><a href="/film/dragon-ball-z-the-world-s-strongest-1990">Dragon Ball Z: The World&#39;s Strongest (1990)</a></li><li><a href="/film/dragon-ball-z-plan-to-eradicate-the-super-saiyans-2010">Dragon Ball Z: Plan to Eradicate the Super Saiyans (2010)</a></li><li><a href="/film/patlabor-the-movie-1989">Patlabor: The Movie (1989)</a></li><li><a href="/film/fist-of-the-north-star-1986">Fist of the North Star (1986)</a></li><li><a href="/film/patlabor-2-the-movie-1993">Patlabor 2: The Movie (1993)</a></li><li><a href="/film/dragon-ball-z-gather-together-goku-s-world-1992">Dragon Ball Z: Gather Together! Goku&#39;s World (1992)</a></li><li><a href="/film/mobile-suit-gundam-i-1981">Mobile Suit Gundam I (1981)</a></li><li><a href="/film/urusei-yatsura-beautiful-dreamer-1984">Urusei Yatsura: Beautiful Dreamer (1984)</a></li><li><a href="/film/appleseed-1988">Appleseed (1988)</a></li><li><a href="/film/mobile-suit-gundam-ii-soldiers-of-sorrow-1981">Mobile Suit Gundam II: Soldiers of Sorrow (1981)</a></li><li><a href="/film/lupin-the-third-the-fuma-conspiracy-1987">Lupin the Third: The Fuma Conspiracy (1987)</a></li><li><a href="/film/dragon-ball-z-side-story-plan-to-eradicate-the-saiyans-1993">Dragon Ball Z Side Story: Plan to Eradicate the Saiyans (1993)</a></li><li><a href="/film/patlabor-wxiii-the-movie-2002">Patlabor WXIII the Movie (2002)</a></li></ul></div></div>

@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Cedric Hardwicke</bdi></h1><p>19 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/rope-1948">Rope (1948)</a></li><li><a href="/film/the-ten-commandments-1956">The Ten Commandments (1956)</a></li><li><a href="/film/suspicion-1941">Suspicion (1941)</a></li><li><a href="/film/things-to-come-1936">Things to Come (1936)</a></li><li><a href="/film/the-hunchback-of-notre-dame-1939">The Hunchback of Notre Dame (1939)</a></li><li><a href="/film/the-ghost-of-frankenstein-1942">The Ghost of Frankenstein (1942)</a></li><li><a href="/film/the-invisible-man-returns-1940">The Invisible Man Returns (1940)</a></li><li><a href="/film/the-desert-fox-the-story-of-rommel-1951">The Desert Fox: The Story of Rommel (1951)</a></li><li><a href="/film/the-lodger-1944">The Lodger (1944)</a></li><li><a href="/film/richard-iii-1955">Richard III (1955)</a></li><li><a href="/film/lured-1947">Lured (1947)</a></li><li><a href="/film/i-remember-mama-1948">I Remember Mama (1948)</a></li><li><a href="/film/helen-of-troy-1956">Helen of Troy (1956)</a></li><li><a href="/film/invisible-agent-1942">Invisible Agent (1942)</a></li><li><a href="/film/the-ghoul-1933">The Ghoul (1933)</a></li><li><a href="/film/les-miserables-1935">Les Misérables (1935)</a></li><li><a href="/film/the-keys-of-the-kingdom-1944">The Keys of the Kingdom (1944)</a></li><li><a href="/film/the-pumpkin-eater-1964">The Pumpkin Eater (1964)</a></li><li><a href="/film/salome-1953">Salome (1953)</a></li></ul></div></div>

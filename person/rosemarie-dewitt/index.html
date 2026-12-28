@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Rosemarie DeWitt</bdi></h1><p>20 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/la-la-land-2016">La La Land (2016)</a></li><li><a href="/film/the-watch-2012">The Watch (2012)</a></li><li><a href="/film/smile-2-2024">Smile 2 (2024)</a></li><li><a href="/film/poltergeist-2015">Poltergeist (2015)</a></li><li><a href="/film/the-professor-2019">The Professor (2019)</a></li><li><a href="/film/the-odd-life-of-timothy-green-2012">The Odd Life of Timothy Green (2012)</a></li><li><a href="/film/men-women-children-2014">Men, Women &amp; Children (2014)</a></li><li><a href="/film/the-company-men-2010">The Company Men (2010)</a></li><li><a href="/film/promised-land-2012">Promised Land (2012)</a></li><li><a href="/film/rachel-getting-married-2008">Rachel Getting Married (2008)</a></li><li><a href="/film/a-little-bit-of-heaven-2011">A Little Bit of Heaven (2011)</a></li><li><a href="/film/your-sister-s-sister-2011">Your Sister&#39;s Sister (2011)</a></li><li><a href="/film/sweet-virginia-2017">Sweet Virginia (2017)</a></li><li><a href="/film/arizona-2018">Arizona (2018)</a></li><li><a href="/film/digging-for-fire-2015">Digging for Fire (2015)</a></li><li><a href="/film/the-estate-2022">The Estate (2022)</a></li><li><a href="/film/afterschool-2009">Afterschool (2009)</a></li><li><a href="/film/out-of-my-mind-2024">Out of My Mind (2024)</a></li><li><a href="/film/touchy-feely-2013">Touchy Feely (2013)</a></li><li><a href="/film/nobody-walks-2012">Nobody Walks (2012)</a></li></ul></div></div>

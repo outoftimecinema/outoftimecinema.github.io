@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Daniel Day-Lewis</bdi></h1><p>17 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/there-will-be-blood-2007">There Will Be Blood (2007)</a></li><li><a href="/film/gangs-of-new-york-2002">Gangs of New York (2002)</a></li><li><a href="/film/lincoln-2012">Lincoln (2012)</a></li><li><a href="/film/phantom-thread-2017">Phantom Thread (2017)</a></li><li><a href="/film/the-last-of-the-mohicans-1992">The Last of the Mohicans (1992)</a></li><li><a href="/film/in-the-name-of-the-father-1993">In the Name of the Father (1993)</a></li><li><a href="/film/the-age-of-innocence-1993">The Age of Innocence (1993)</a></li><li><a href="/film/my-left-foot-the-story-of-christy-brown-1989">My Left Foot: The Story of Christy Brown (1989)</a></li><li><a href="/film/a-room-with-a-view-1986">A Room with a View (1986)</a></li><li><a href="/film/the-bounty-1984">The Bounty (1984)</a></li><li><a href="/film/nine-2009">Nine (2009)</a></li><li><a href="/film/the-crucible-1996">The Crucible (1996)</a></li><li><a href="/film/the-unbearable-lightness-of-being-1988">The Unbearable Lightness of Being (1988)</a></li><li><a href="/film/the-boxer-1997">The Boxer (1997)</a></li><li><a href="/film/my-beautiful-laundrette-1985">My Beautiful Laundrette (1985)</a></li><li><a href="/film/the-ballad-of-jack-and-rose-2005">The Ballad of Jack and Rose (2005)</a></li><li><a href="/film/anemone-2025">Anemone (2025)</a></li></ul></div></div>

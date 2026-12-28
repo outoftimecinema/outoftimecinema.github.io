@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Clyde Geronimi</bdi></h1><p>19 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-adventures-of-ichabod-and-mr-toad-1949">The Adventures of Ichabod and Mr. Toad (1949)</a></li><li><a href="/film/peter-pan-1953">Peter Pan (1953)</a></li><li><a href="/film/alice-in-wonderland-1951">Alice in Wonderland (1951)</a></li><li><a href="/film/sleeping-beauty-1959">Sleeping Beauty (1959)</a></li><li><a href="/film/melody-time-1948">Melody Time (1948)</a></li><li><a href="/film/the-legend-of-sleepy-hollow-1949">The Legend of Sleepy Hollow (1949)</a></li><li><a href="/film/make-mine-music-1946">Make Mine Music (1946)</a></li><li><a href="/film/peter-and-the-wolf-1946">Peter and the Wolf (1946)</a></li><li><a href="/film/officer-duck-1939">Officer Duck (1939)</a></li><li><a href="/film/education-for-death-the-making-of-the-nazi-1943">Education for Death: The Making of the Nazi (1943)</a></li><li><a href="/film/mr-mouse-takes-a-trip-1940">Mr. Mouse Takes a Trip (1940)</a></li><li><a href="/film/chicken-little-1943">Chicken Little (1943)</a></li><li><a href="/film/tugboat-mickey-1940">Tugboat Mickey (1940)</a></li><li><a href="/film/canine-caddy-1941">Canine Caddy (1941)</a></li><li><a href="/film/beach-picnic-1939">Beach Picnic (1939)</a></li><li><a href="/film/pluto-junior-1942">Pluto Junior (1942)</a></li><li><a href="/film/lend-a-paw-1941">Lend a Paw (1941)</a></li><li><a href="/film/susie-the-little-blue-coupe-1952">Susie, the Little Blue Coupe (1952)</a></li><li><a href="/film/the-pointer-1939">The Pointer (1939)</a></li></ul></div></div>

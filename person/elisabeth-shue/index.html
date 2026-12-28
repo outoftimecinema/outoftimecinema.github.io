@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Elisabeth Shue</bdi></h1><p>31 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/back-to-the-future-part-ii-1989">Back to the Future Part II (1989)</a></li><li><a href="/film/back-to-the-future-part-iii-1990">Back to the Future Part III (1990)</a></li><li><a href="/film/the-karate-kid-1984">The Karate Kid (1984)</a></li><li><a href="/film/greyhound-2020">Greyhound (2020)</a></li><li><a href="/film/hollow-man-2000">Hollow Man (2000)</a></li><li><a href="/film/death-wish-2018">Death Wish (2018)</a></li><li><a href="/film/piranha-3d-2010">Piranha 3D (2010)</a></li><li><a href="/film/battle-of-the-sexes-2017">Battle of the Sexes (2017)</a></li><li><a href="/film/house-at-the-end-of-the-street-2012">House at the End of the Street (2012)</a></li><li><a href="/film/hide-and-seek-2005">Hide and Seek (2005)</a></li><li><a href="/film/leaving-las-vegas-1995">Leaving Las Vegas (1995)</a></li><li><a href="/film/cocktail-1988">Cocktail (1988)</a></li><li><a href="/film/mysterious-skin-2005">Mysterious Skin (2005)</a></li><li><a href="/film/the-saint-1997">The Saint (1997)</a></li><li><a href="/film/deconstructing-harry-1997">Deconstructing Harry (1997)</a></li><li><a href="/film/adventures-in-babysitting-1987">Adventures in Babysitting (1987)</a></li><li><a href="/film/behaving-badly-2014">Behaving Badly (2014)</a></li><li><a href="/film/chasing-mavericks-2012">Chasing Mavericks (2012)</a></li><li><a href="/film/whalefall-2026">Whalefall (2026)</a></li><li><a href="/film/dreamer-inspired-by-a-true-story-2005">Dreamer: Inspired By a True Story (2005)</a></li><li><a href="/film/heart-and-souls-1993">Heart and Souls (1993)</a></li><li><a href="/film/soapdish-1991">Soapdish (1991)</a></li><li><a href="/film/palmetto-1998">Palmetto (1998)</a></li><li><a href="/film/link-1986">Link (1986)</a></li><li><a href="/film/the-marrying-man-1991">The Marrying Man (1991)</a></li><li><a href="/film/the-trigger-effect-1996">The Trigger Effect (1996)</a></li><li><a href="/film/the-underneath-1995">The Underneath (1995)</a></li><li><a href="/film/molly-1999">Molly (1999)</a></li><li><a href="/film/first-born-2007">First Born (2007)</a></li><li><a href="/film/twenty-bucks-1993">Twenty Bucks (1993)</a></li><li><a href="/film/don-mckay-2009">Don McKay (2009)</a></li></ul></div></div>

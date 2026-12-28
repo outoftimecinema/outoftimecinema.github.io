@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Claude Chabrol</bdi></h1><p>38 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/marie-chantal-contre-le-docteur-kha-1965">Marie-Chantal contre le docteur Kha (1965)</a></li><li><a href="/film/les-cousins-1959">Les Cousins (1959)</a></li><li><a href="/film/the-breach-1970">The Breach (1970)</a></li><li><a href="/film/the-bridesmaid-2004">The Bridesmaid (2004)</a></li><li><a href="/film/the-color-of-lies-1999">The Color of Lies (1999)</a></li><li><a href="/film/the-cry-of-the-owl-1987">The Cry of the Owl (1987)</a></li><li><a href="/film/death-rite-1976">Death Rite (1976)</a></li><li><a href="/film/innocents-with-dirty-hands-1975">Innocents with Dirty Hands (1975)</a></li><li><a href="/film/the-blood-of-others-1984">The Blood of Others (1984)</a></li><li><a href="/film/merci-pour-le-chocolat-2000">Merci pour le chocolat (2000)</a></li><li><a href="/film/la-ceremonie-1995">La Cérémonie (1995)</a></li><li><a href="/film/the-butcher-1970">The Butcher (1970)</a></li><li><a href="/film/torment-1994">Torment (1994)</a></li><li><a href="/film/this-man-must-die-1969">This Man Must Die (1969)</a></li><li><a href="/film/story-of-women-1988">Story of Women (1988)</a></li><li><a href="/film/bluebeard-1963">Bluebeard (1963)</a></li><li><a href="/film/the-flower-of-evil-2003">The Flower of Evil (2003)</a></li><li><a href="/film/a-girl-cut-in-two-2007">A Girl Cut in Two (2007)</a></li><li><a href="/film/madame-bovary-1991">Madame Bovary (1991)</a></li><li><a href="/film/the-unfaithful-wife-1969">The Unfaithful Wife (1969)</a></li><li><a href="/film/inspector-lavardin-1986">Inspector Lavardin (1986)</a></li><li><a href="/film/comedy-of-power-2006">Comedy of Power (2006)</a></li><li><a href="/film/the-swindle-1997">The Swindle (1997)</a></li><li><a href="/film/violette-noziere-1978">Violette Nozière (1978)</a></li><li><a href="/film/les-biches-1968">Les Biches (1968)</a></li><li><a href="/film/cop-au-vin-1985">Cop au Vin (1985)</a></li><li><a href="/film/just-before-nightfall-1971">Just Before Nightfall (1971)</a></li><li><a href="/film/wedding-in-blood-1973">Wedding in Blood (1973)</a></li><li><a href="/film/le-beau-serge-1959">Le Beau Serge (1959)</a></li><li><a href="/film/masks-1987">Masks (1987)</a></li><li><a href="/film/bellamy-2009">Bellamy (2009)</a></li><li><a href="/film/les-bonnes-femmes-1960">Les Bonnes Femmes (1960)</a></li><li><a href="/film/betty-1992">Betty (1992)</a></li><li><a href="/film/the-hatter-s-ghost-1982">The Hatter&#39;s Ghost (1982)</a></li><li><a href="/film/a-double-tour-1959">À double tour (1959)</a></li><li><a href="/film/alice-or-the-last-escapade-1977">Alice or the Last Escapade (1977)</a></li><li><a href="/film/line-of-demarcation-1966">Line of Demarcation (1966)</a></li><li><a href="/film/the-third-lover-1962">The Third Lover (1962)</a></li></ul></div></div>

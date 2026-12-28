@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>François Truffaut</bdi></h1><p>23 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-400-blows-1959">The 400 Blows (1959)</a></li><li><a href="/film/the-bride-wore-black-1968">The Bride Wore Black (1968)</a></li><li><a href="/film/confidentially-yours-1983">Confidentially Yours (1983)</a></li><li><a href="/film/jules-and-jim-1962">Jules and Jim (1962)</a></li><li><a href="/film/two-english-girls-1971">Two English Girls (1971)</a></li><li><a href="/film/day-for-night-1973">Day for Night (1973)</a></li><li><a href="/film/the-last-metro-1980">The Last Metro (1980)</a></li><li><a href="/film/fahrenheit-451-1966">Fahrenheit 451 (1966)</a></li><li><a href="/film/stolen-kisses-1968">Stolen Kisses (1968)</a></li><li><a href="/film/shoot-the-piano-player-1960">Shoot the Piano Player (1960)</a></li><li><a href="/film/the-woman-next-door-1981">The Woman Next Door (1981)</a></li><li><a href="/film/bed-and-board-1970">Bed and Board (1970)</a></li><li><a href="/film/the-wild-child-1970">The Wild Child (1970)</a></li><li><a href="/film/antoine-and-colette-1962">Antoine and Colette (1962)</a></li><li><a href="/film/mississippi-mermaid-1969">Mississippi Mermaid (1969)</a></li><li><a href="/film/the-story-of-adele-h-1975">The Story of Adèle H. (1975)</a></li><li><a href="/film/the-soft-skin-1964">The Soft Skin (1964)</a></li><li><a href="/film/the-man-who-loved-women-1977">The Man Who Loved Women (1977)</a></li><li><a href="/film/love-on-the-run-1979">Love on the Run (1979)</a></li><li><a href="/film/a-gorgeous-kid-like-me-1972">A Gorgeous Kid Like Me (1972)</a></li><li><a href="/film/small-change-1976">Small Change (1976)</a></li><li><a href="/film/the-green-room-1978">The Green Room (1978)</a></li><li><a href="/film/the-mischief-makers-1958">The Mischief Makers (1958)</a></li></ul></div></div>

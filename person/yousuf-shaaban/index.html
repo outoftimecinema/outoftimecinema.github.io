@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Yousuf Shaaban</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/mother-of-the-bride-1963">Mother of the Bride (1963)</a></li><li><a href="/film/the-fourth-pyramid-2016">The Fourth Pyramid (2016)</a></li><li><a href="/film/the-malatily-bathhouse-1973">The Malatily Bathhouse (1973)</a></li><li><a href="/film/for-men-only-1964">For Men Only (1964)</a></li><li><a href="/film/idol-of-the-masses-1967">Idol of the Masses (1967)</a></li><li><a href="/film/miramar-1969">Miramar (1969)</a></li><li><a href="/film/el-fil-fel-mandil-2011">El Fil Fel Mandil (2011)</a></li><li><a href="/film/the-sinners-1976">The Sinners (1976)</a></li><li><a href="/film/alley-of-the-pestle-1963">Alley of The Pestle (1963)</a></li><li><a href="/film/the-night-of-bakiza-and-zaghlouls-arrest-1988">The Night of Bakiza and Zaghloul’s Arrest (1988)</a></li><li><a href="/film/the-world-on-a-dove-s-wing-1989">The World on a Dove&#39;s Wing (1989)</a></li><li><a href="/film/unfaithful-1965">Unfaithful (1965)</a></li><li><a href="/film/visitor-at-dawn-1975">Visitor at Dawn (1975)</a></li><li><a href="/film/fokaraa-lah-yatkholoona-al-gana-1984">Fokaraa Lah Yatkholoona Al Gana (1984)</a></li><li><a href="/film/i-killed-al-hanash-1985">I Killed Al Hanash (1985)</a></li><li><a href="/film/marriage-for-half-an-hour-1969">Marriage for Half an Hour (1969)</a></li><li><a href="/film/revealing-the-hidden-1994">Revealing the Hidden (1994)</a></li><li><a href="/film/the-bullet-is-still-in-my-pocket-1974">The Bullet is Still in My Pocket (1974)</a></li><li><a href="/film/the-man-who-lost-his-shadow-1968">The Man Who Lost His Shadow (1968)</a></li><li><a href="/film/ah-ya-lail-ya-zaman-1977">Ah Ya Lail Ya Zaman (1977)</a></li><li><a href="/film/al-alamein-1965">Al-Alamein (1965)</a></li><li><a href="/film/al-masageen-al-talata-1968">Al-Masageen Al-Talata (1968)</a></li><li><a href="/film/the-impersonator-p2-2016">The Impersonator P2 (2016)</a></li><li><a href="/film/the-newspaper-seller-1963">The Newspaper Seller (1963)</a></li><li><a href="/film/the-train-1986">The Train (1986)</a></li><li><a href="/film/3-1973">3 فتيات مراهقات (1973)</a></li><li><a href="/film/a-castle-in-the-air-1978">A Castle in the Air (1978)</a></li><li><a href="/film/a-day-without-tomorrow-1962">A day without tomorrow (1962)</a></li><li><a href="/film/a-tale-from-the-arabian-nights-1964">A Tale from the Arabian Nights (1964)</a></li><li><a href="/film/a-woman-with-a-bad-reputation-1973">A Woman With a Bad Reputation (1973)</a></li><li><a href="/film/alhaqibat-alsawda-1964">Alhaqibat alsawda (1964)</a></li><li><a href="/film/an-ordinary-girl-1968">An Ordinary Girl (1968)</a></li><li><a href="/film/and-it-was-love-1974">And it was love (1974)</a></li><li><a href="/film/assassination-of-a-teacher-1988">Assassination of a Teacher (1988)</a></li><li><a href="/film/ayam-bela-hob-1962">Ayam Bela Hob (1962)</a></li><li><a href="/film/cold-winter-2015">Cold Winter (2015)</a></li><li><a href="/film/el-talata-yuhebbunaha-1965">El talata yuhebbunaha (1965)</a></li><li><a href="/film/eyvah-1970">Eyvah (1970)</a></li><li><a href="/film/like-a-matchstick-2016">Like A Matchstick (2016)</a></li><li><a href="/film/midnight-story-1964">Midnight story (1964)</a></li><li><a href="/film/remember-me-1978">Remember Me (1978)</a></li><li><a href="/film/the-giants-1974">The Giants (1974)</a></li><li><a href="/film/the-iron-lady-1987">The Iron Lady (1987)</a></li><li><a href="/film/the-nun-1965">The Nun (1965)</a></li><li><a href="/film/the-place-of-weeping-lovers-1966">The Place of Weeping Lovers (1966)</a></li><li><a href="/film/the-second-groom-1967">The second groom (1967)</a></li><li><a href="/film/widow-wanted-1965">Widow Wanted (1965)</a></li><li><a href="/film/film-1967">غراميات مجنون (1967)</a></li><li><a href="/film/a-crime-in-the-depths-1992">A Crime in the Depths (1992)</a></li><li><a href="/film/a-date-with-wolves-1992">A date with wolves (1992)</a></li><li><a href="/film/a-trip-of-terror-1981">A Trip of Terror (1981)</a></li><li><a href="/film/al-mawardi-cafe-1981">Al Mawardi Cafe (1981)</a></li><li><a href="/film/al-dabah-1987">Al-Dabah (1987)</a></li><li><a href="/film/al-karawan-loh-shafayef-1976">Al-Karawan Loh Shafayef (1976)</a></li><li><a href="/film/arousa-teganen-1980">Arousa teganen (1980)</a></li><li><a href="/film/borgwan-lane-1989">Borgwan Lane (1989)</a></li><li><a href="/film/cats-of-hamra-street-1971">Cats of Hamra Street (1971)</a></li><li><a href="/film/cocktail-2009">Cocktail (2009)</a></li><li><a href="/film/curse-of-money-1987">Curse of Money (1987)</a></li><li><a href="/film/darb-el-jadaan-1992">Darb El Jadaan (1992)</a></li></ul></div></div>

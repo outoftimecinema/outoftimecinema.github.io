@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Adel El Aassar</bdi></h1><p>14 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/a-deal-with-a-woman-1985">A Deal With a Woman (1985)</a></li><li><a href="/film/tears-of-the-devil-1986">Tears of the devil (1986)</a></li><li><a href="/film/operation-no-42-1987">Operation No. 42 (1987)</a></li><li><a href="/film/makhalib-aimraa-1988">Makhalib aimraa (1988)</a></li><li><a href="/film/scandal-of-a-lifetime-1989">Scandal of a Lifetime (1989)</a></li><li><a href="/film/the-downfall-1990">The Downfall (1990)</a></li><li><a href="/film/el-gabalawy-1991">El-Gabalawy (1991)</a></li><li><a href="/film/the-gate-of-satan-1993">The Gate of Satan (1993)</a></li><li><a href="/film/escape-to-the-top-1996">Escape To The Top (1996)</a></li><li><a href="/film/suspicious-connections-1996">Suspicious Connections (1996)</a></li><li><a href="/film/the-day-demon-1997">The Day Demon (1997)</a></li><li><a href="/film/the-disappearance-of-jaafar-al-masri-1998">The Disappearance of Jaafar Al-Masri (1998)</a></li><li><a href="/film/we-love-the-life-of-freedom-2001">We Love The Life Of Freedom (2001)</a></li><li><a href="/film/anbar-and-the-colors-2001">Anbar and the Colors (2001)</a></li></ul></div></div>

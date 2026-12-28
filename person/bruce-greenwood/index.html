@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Bruce Greenwood</bdi></h1><p>51 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/i-robot-2004">I, Robot (2004)</a></li><li><a href="/film/star-trek-2009">Star Trek (2009)</a></li><li><a href="/film/star-trek-into-darkness-2013">Star Trek Into Darkness (2013)</a></li><li><a href="/film/flight-2012">Flight (2012)</a></li><li><a href="/film/national-treasure-book-of-secrets-2007">National Treasure: Book of Secrets (2007)</a></li><li><a href="/film/deja-vu-2006">Déjà Vu (2006)</a></li><li><a href="/film/the-post-2017">The Post (2017)</a></li><li><a href="/film/gerald-s-game-2017">Gerald&#39;s Game (2017)</a></li><li><a href="/film/the-core-2003">The Core (2003)</a></li><li><a href="/film/spectral-2016">Spectral (2016)</a></li><li><a href="/film/dinner-for-schmucks-2010">Dinner for Schmucks (2010)</a></li><li><a href="/film/eight-below-2006">Eight Below (2006)</a></li><li><a href="/film/gold-2016">Gold (2016)</a></li><li><a href="/film/batman-under-the-red-hood-2010">Batman: Under the Red Hood (2010)</a></li><li><a href="/film/endless-love-2014">Endless Love (2014)</a></li><li><a href="/film/capote-2005">Capote (2005)</a></li><li><a href="/film/double-jeopardy-1999">Double Jeopardy (1999)</a></li><li><a href="/film/the-captive-2014">The Captive (2014)</a></li><li><a href="/film/passenger-57-1992">Passenger 57 (1992)</a></li><li><a href="/film/fathers-and-daughters-2015">Fathers and Daughters (2015)</a></li><li><a href="/film/the-world-s-fastest-indian-2005">The World&#39;s Fastest Indian (2005)</a></li><li><a href="/film/thirteen-days-2000">Thirteen Days (2000)</a></li><li><a href="/film/rules-of-engagement-2000">Rules of Engagement (2000)</a></li><li><a href="/film/batman-gotham-by-gaslight-2018">Batman: Gotham by Gaslight (2018)</a></li><li><a href="/film/devil-s-knot-2013">Devil&#39;s Knot (2013)</a></li><li><a href="/film/hollywood-homicide-2003">Hollywood Homicide (2003)</a></li><li><a href="/film/racing-stripes-2005">Racing Stripes (2005)</a></li><li><a href="/film/good-kill-2015">Good Kill (2015)</a></li><li><a href="/film/below-2002">Below (2002)</a></li><li><a href="/film/truth-2015">Truth (2015)</a></li><li><a href="/film/barney-s-version-2010">Barney&#39;s Version (2010)</a></li><li><a href="/film/kodachrome-2017">Kodachrome (2017)</a></li><li><a href="/film/dc-showcase-batman-death-in-the-family-2020">DC Showcase - Batman: Death in the Family (2020)</a></li><li><a href="/film/disturbing-behavior-1998">Disturbing Behavior (1998)</a></li><li><a href="/film/exotica-1994">Exotica (1994)</a></li><li><a href="/film/meek-s-cutoff-2011">Meek&#39;s Cutoff (2011)</a></li><li><a href="/film/swept-away-2002">Swept Away (2002)</a></li><li><a href="/film/fathers-day-1997">Fathers&#39; Day (1997)</a></li><li><a href="/film/wild-orchid-1989">Wild Orchid (1989)</a></li><li><a href="/film/firehouse-dog-2007">Firehouse Dog (2007)</a></li><li><a href="/film/here-on-earth-2000">Here on Earth (2000)</a></li><li><a href="/film/elephant-song-2015">Elephant Song (2015)</a></li><li><a href="/film/the-challenger-disaster-2013">The Challenger Disaster (2013)</a></li><li><a href="/film/wildlike-2015">Wildlike (2015)</a></li><li><a href="/film/being-julia-2004">Being Julia (2004)</a></li><li><a href="/film/mao-s-last-dancer-2009">Mao’s Last Dancer (2009)</a></li><li><a href="/film/donovan-s-echo-2011">Donovan&#39;s Echo (2011)</a></li><li><a href="/film/cell-213-2011">Cell 213 (2011)</a></li><li><a href="/film/bear-island-1979">Bear Island (1979)</a></li><li><a href="/film/hide-and-seek-2000">Hide and Seek (2000)</a></li><li><a href="/film/beyond-2012">Beyond (2012)</a></li></ul></div></div>

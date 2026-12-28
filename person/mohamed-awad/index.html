@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Mohamed Awad</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/sameer-shaheer-baheer-2010">Sameer &amp; Shaheer &amp; Baheer (2010)</a></li><li><a href="/film/searching-for-a-scandal-1973">Searching for a Scandal (1973)</a></li><li><a href="/film/women-catcher-1975">Women Catcher (1975)</a></li><li><a href="/film/ai-ai-1992">Ai Ai (1992)</a></li><li><a href="/film/al-masageen-al-talata-1968">Al-Masageen Al-Talata (1968)</a></li><li><a href="/film/chakawet-rejala-1966">Chakawet rejala (1966)</a></li><li><a href="/film/naughty-girl-1967">Naughty Girl (1967)</a></li><li><a href="/film/princess-of-arabia-1963">Princess Of Arabia (1963)</a></li><li><a href="/film/shakket-al-talaba-1967">Shakket Al-Talaba (1967)</a></li><li><a href="/film/the-circus-1968">The Circus (1968)</a></li><li><a href="/film/a-tale-from-the-arabian-nights-1964">A Tale from the Arabian Nights (1964)</a></li><li><a href="/film/akher-shakawa-1964">Akher Shakawa (1964)</a></li><li><a href="/film/al-hob-sanat-70-1969">Al-Hob Sanat 70 (1969)</a></li><li><a href="/film/couples-and-summer-1961">Couples and summer (1961)</a></li><li><a href="/film/his-sisters-1976">His Sisters (1976)</a></li><li><a href="/film/housing-crisis-1972">Housing crisis (1972)</a></li><li><a href="/film/love-on-the-agricultural-road-1971">Love on the Agricultural Road (1971)</a></li><li><a href="/film/nemar-el-talamzah-1964">Nemar el-Talamzah (1964)</a></li><li><a href="/film/sweet-and-naughty-1968">Sweet and Naughty (1968)</a></li><li><a href="/film/the-criminal-1978">The Criminal (1978)</a></li><li><a href="/film/widow-wanted-1965">Widow Wanted (1965)</a></li><li><a href="/film/years-of-love-1963">Years of love (1963)</a></li><li><a href="/film/film-1984">أنا إللي أستاهل (1984)</a></li><li><a href="/film/film-1969">يوم واحد عسل (1969)</a></li><li><a href="/film/6-1965">6 بنات وعريس (1965)</a></li><li><a href="/film/a-woman-is-a-woman-1978">A woman is a woman (1978)</a></li><li><a href="/film/al-saqayen-lane-1966">Al Saqayen Lane (1966)</a></li><li><a href="/film/alshayatin-fi-ajaza-1973">Alshayatin fi &#39;ajaza (1973)</a></li><li><a href="/film/apartment-for-love-1973">Apartment for Love (1973)</a></li><li><a href="/film/baba-ayez-keda-1968">Baba Ayez Keda (1968)</a></li><li><a href="/film/deposit-with-honors-1978">Deposit with Honors (1978)</a></li><li><a href="/film/ehtaressy-min-el-regal-ya-mama-1975">Ehtaressy Min El Regal ya Mama (1975)</a></li><li><a href="/film/el-banat-wel-mercedes-1973">El Banat Wel Mercedes (1973)</a></li><li><a href="/film/el-mughammerun-el-talata-1965">El mughammerun el talata (1965)</a></li><li><a href="/film/eve-and-the-monkey-1968">Eve and the monkey (1968)</a></li><li><a href="/film/eve-s-lies-1969">Eve&#39;s Lies (1969)</a></li><li><a href="/film/ghazeya-min-sonbat-1967">Ghazeya Min Sonbat (1967)</a></li><li><a href="/film/girls-and-love-1974">Girls and love (1974)</a></li><li><a href="/film/honeymoon-without-hassle-1968">Honeymoon without hassle (1968)</a></li><li><a href="/film/love-above-the-clouds-1986">Love Above the Clouds (1986)</a></li><li><a href="/film/mirror-in-the-palm-1981">Mirror in the palm (1981)</a></li><li><a href="/film/moghamret-shabab-1970">Moghamret Shabab (1970)</a></li><li><a href="/film/mr-ayub-1975">Mr. Ayub (1975)</a></li><li><a href="/film/my-brother-and-friend-i-will-kill-you-1986">My brother and friend I will kill you (1986)</a></li><li><a href="/film/nemra-etneen-yeksab-1966">Nemra Etneen Yeksab (1966)</a></li><li><a href="/film/shayatteen-el-bahr-1972">Shayatteen El-bahr (1972)</a></li><li><a href="/film/teen-madness-1972">Teen Madness (1972)</a></li><li><a href="/film/the-lucky-groom-1974">The Lucky Groom (1974)</a></li><li><a href="/film/the-swindlers-1973">The Swindlers (1973)</a></li><li><a href="/film/thug-in-high-school-1992">Thug In High School (1992)</a></li><li><a href="/film/wellness-leave-1966">Wellness leave (1966)</a></li><li><a href="/film/what-a-prank-1968">What a Prank! (1968)</a></li><li><a href="/film/where-were-you-ali-1992">Where Were You, Ali? (1992)</a></li><li><a href="/film/wife-of-five-men-1970">Wife of five men (1970)</a></li><li><a href="/film/woman-on-the-margin-1963">Woman on the Margin (1963)</a></li><li><a href="/film/wonderful-trip-1974">Wonderful Trip (1974)</a></li><li><a href="/film/young-people-these-days-1975">Young People These Days (1975)</a></li><li><a href="/film/film-1965">آخر جنان (1965)</a></li><li><a href="/film/film-1963-2">أصل وصورة (1963)</a></li><li><a href="/film/film-1986-4">افتح المحضر (1986)</a></li></ul></div></div>

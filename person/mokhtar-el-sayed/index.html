@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Mokhtar El Sayed</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/wife-number-13-1962">Wife Number 13 (1962)</a></li><li><a href="/film/mother-of-the-bride-1963">Mother of the Bride (1963)</a></li><li><a href="/film/the-tiger-and-the-female-1987">The Tiger and The Female (1987)</a></li><li><a href="/film/idol-of-the-masses-1967">Idol of the Masses (1967)</a></li><li><a href="/film/shaaban-below-zero-1980">Shaaban Below Zero (1980)</a></li><li><a href="/film/take-care-of-your-neighbors-1979">Take Care of Your Neighbors (1979)</a></li><li><a href="/film/a-husband-on-demand-1985">A Husband On Demand (1985)</a></li><li><a href="/film/a-day-of-my-life-1961">A Day of My Life (1961)</a></li><li><a href="/film/body-and-passion-1972">Body and Passion (1972)</a></li><li><a href="/film/ismail-yassine-in-the-air-force-1959">Ismail Yassine in the Air Force (1959)</a></li><li><a href="/film/reckless-husbands-1976">Reckless Husbands (1976)</a></li><li><a href="/film/the-dancer-the-politician-1990">The Dancer &amp; the Politician (1990)</a></li><li><a href="/film/the-night-of-fatima-s-arrest-1984">The Night Of Fatima&#39;s Arrest (1984)</a></li><li><a href="/film/word-of-honour-1973">Word of Honour (1973)</a></li><li><a href="/film/enemy-of-women-1966">Enemy of Women (1966)</a></li><li><a href="/film/i-have-the-wallet-1978">I Have the Wallet (1978)</a></li><li><a href="/film/girls-of-today-1956">Girls of Today (1956)</a></li><li><a href="/film/leila-raheeba-1957">Leila Raheeba (1957)</a></li><li><a href="/film/marriage-for-half-an-hour-1969">Marriage for Half an Hour (1969)</a></li><li><a href="/film/the-demons-husbands-1977">The Demons Husbands (1977)</a></li><li><a href="/film/the-love-thief-1977">The Love Thief (1977)</a></li><li><a href="/film/the-man-who-lost-his-shadow-1968">The Man Who Lost His Shadow (1968)</a></li><li><a href="/film/a-world-of-children-1976">A World of Children (1976)</a></li><li><a href="/film/ah-ya-lail-ya-zaman-1977">Ah Ya Lail Ya Zaman (1977)</a></li><li><a href="/film/al-koubla-al-akhira-1967">Al koubla al akhira (1967)</a></li><li><a href="/film/al-khobz-al-mor-1982">Al-khobz Al-mor (1982)</a></li><li><a href="/film/al-torgoman-1961">Al-Torgoman (1961)</a></li><li><a href="/film/barefoot-on-the-gold-bridge-1976">Barefoot on the Gold Bridge (1976)</a></li><li><a href="/film/for-the-sake-of-a-woman-1959">For the Sake of a Woman (1959)</a></li><li><a href="/film/his-excellency-the-ambassador-1966">His Excellency, The Ambassador (1966)</a></li><li><a href="/film/ismail-yassine-in-prison-1960">Ismail Yassine in Prison (1960)</a></li><li><a href="/film/love-of-my-life-1958">Love of my life (1958)</a></li><li><a href="/film/no-my-ex-lover-1976">No My Ex-Lover (1976)</a></li><li><a href="/film/our-green-land-1956">Our Green land (1956)</a></li><li><a href="/film/rawaat-el-hob-1968">Rawaat El Hob (1968)</a></li><li><a href="/film/the-lady-and-the-wolves-1975">The Lady and the Wolves (1975)</a></li><li><a href="/film/the-naked-truth-1963">The Naked Truth (1963)</a></li><li><a href="/film/the-tale-of-three-girls-1968">The Tale of Three Girls (1968)</a></li><li><a href="/film/abul-eyoun-garia-1958">Abul Eyoun Garia (1958)</a></li><li><a href="/film/al-sharida-1980">Al Sharida (1980)</a></li><li><a href="/film/an-ordinary-girl-1968">An Ordinary Girl (1968)</a></li><li><a href="/film/child-for-rent-1953">Child For rent (1953)</a></li><li><a href="/film/couples-and-summer-1961">Couples and summer (1961)</a></li><li><a href="/film/dearer-than-my-life-1965">Dearer Than My Life (1965)</a></li><li><a href="/film/desire-and-loss-1972">Desire and Loss (1972)</a></li><li><a href="/film/el-madbah-1985">El Madbah (1985)</a></li><li><a href="/film/el-talata-yuhebbunaha-1965">El talata yuhebbunaha (1965)</a></li><li><a href="/film/every-beat-of-my-heart-1959">Every Beat of My Heart (1959)</a></li><li><a href="/film/hearts-in-a-sea-of-tears-1978">Hearts in a Sea of Tears (1978)</a></li><li><a href="/film/hobi-al-awal-wa-al-akhir-1975">Hobi Al Awal Wa Al Akhir (1975)</a></li><li><a href="/film/in-summer-we-must-love-1974">In summer, we must love (1974)</a></li><li><a href="/film/journey-of-a-lifetime-1974">Journey of a Lifetime (1974)</a></li><li><a href="/film/kholkhal-habibi-1960">Kholkhal habibi (1960)</a></li><li><a href="/film/lasna-mala-ekah-1970">Lasna Mala&#39;ekah (1970)</a></li><li><a href="/film/lost-in-memories-1961">Lost in Memories (1961)</a></li><li><a href="/film/love-pride-1972">Love &amp; Pride (1972)</a></li><li><a href="/film/marriage-on-air-1976">Marriage on Air (1976)</a></li><li><a href="/film/my-husbands-woman-1970">My Husband’s Woman (1970)</a></li><li><a href="/film/remember-me-1978">Remember Me (1978)</a></li><li><a href="/film/the-shortcoming-1967">The Shortcoming (1967)</a></li></ul></div></div>

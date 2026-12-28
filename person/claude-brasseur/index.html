@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Claude Brasseur</bdi></h1><p>25 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-party-1980">The Party (1980)</a></li><li><a href="/film/camping-2006">Camping (2006)</a></li><li><a href="/film/eyes-without-a-face-1960">Eyes Without a Face (1960)</a></li><li><a href="/film/rolling-to-you-2018">Rolling to You (2018)</a></li><li><a href="/film/the-party-2-1982">The Party 2 (1982)</a></li><li><a href="/film/camping-2-2010">Camping 2 (2010)</a></li><li><a href="/film/band-of-outsiders-1964">Band of Outsiders (1964)</a></li><li><a href="/film/camping-3-2016">Camping 3 (2016)</a></li><li><a href="/film/chouchou-2003">Chouchou (2003)</a></li><li><a href="/film/the-student-and-mister-henri-2015">The Student and Mister Henri (2015)</a></li><li><a href="/film/pardon-mon-affaire-1976">Pardon Mon Affaire (1976)</a></li><li><a href="/film/we-will-all-meet-in-paradise-1977">We Will All Meet in Paradise (1977)</a></li><li><a href="/film/the-annuity-1972">The Annuity (1972)</a></li><li><a href="/film/avenue-montaigne-2006">Avenue Montaigne (2006)</a></li><li><a href="/film/actors-2000">Actors (2000)</a></li><li><a href="/film/malabar-princess-2004">Malabar Princess (2004)</a></li><li><a href="/film/a-gorgeous-kid-like-me-1972">A Gorgeous Kid Like Me (1972)</a></li><li><a href="/film/brothers-in-arms-1989">Brothers in Arms (1989)</a></li><li><a href="/film/detective-1985">Detective (1985)</a></li><li><a href="/film/icy-breasts-1974">Icy Breasts (1974)</a></li><li><a href="/film/a-simple-story-1978">A Simple Story (1978)</a></li><li><a href="/film/shock-troops-1967">Shock Troops (1967)</a></li><li><a href="/film/the-upper-hand-1966">The Upper Hand (1966)</a></li><li><a href="/film/descent-into-hell-1986">Descent into Hell (1986)</a></li><li><a href="/film/germinal-1963">Germinal (1963)</a></li></ul></div></div>

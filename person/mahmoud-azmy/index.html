@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Mahmoud Azmy</bdi></h1><p>22 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/between-heaven-and-earth-1959">Between Heaven and Earth (1959)</a></li><li><a href="/film/the-most-dangerous-man-in-the-world-1967">The Most Dangerous Man in the World (1967)</a></li><li><a href="/film/mottarada-gharameya-1968">Mottarada Gharameya (1968)</a></li><li><a href="/film/the-return-of-the-world-s-most-dangerous-man-1972">The return of the world&#39;s most dangerous man (1972)</a></li><li><a href="/film/they-re-driving-me-crazy-1960">They&#39;re Driving Me Crazy (1960)</a></li><li><a href="/film/traces-in-the-sand-1954">Traces in the Sand (1954)</a></li><li><a href="/film/beach-of-secrets-1958">Beach of Secrets (1958)</a></li><li><a href="/film/abu-ahmad-1960">Abu Ahmad (1960)</a></li><li><a href="/film/alforsan-althalatha-1962">Alforsan Althalatha (1962)</a></li><li><a href="/film/inni-rahela-1955">Inni rahela (1955)</a></li><li><a href="/film/nadia-1949">Nadia (1949)</a></li><li><a href="/film/tell-no-one-1952">Tell No One (1952)</a></li><li><a href="/film/the-big-brother-1958">The Big Brother (1958)</a></li><li><a href="/film/the-night-is-ours-1949">The night is ours (1949)</a></li><li><a href="/film/years-of-love-1963">Years of love (1963)</a></li><li><a href="/film/alfarysa-1986">Alfarysa (1986)</a></li><li><a href="/film/an-unfinished-crime-1972">An unfinished crime (1972)</a></li><li><a href="/film/qalb-yahtarek-1959">Qalb Yahtarek (1959)</a></li><li><a href="/film/the-aberrants-1976">The Aberrants (1976)</a></li><li><a href="/film/the-safe-road-1964">The Safe Road (1964)</a></li><li><a href="/film/this-is-love-1958">This is Love (1958)</a></li><li><a href="/film/film-1955-4">الميعاد (1955)</a></li></ul></div></div>

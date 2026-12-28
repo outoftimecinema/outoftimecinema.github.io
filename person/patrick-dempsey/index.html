@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Patrick Dempsey</bdi></h1><p>23 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/enchanted-2007">Enchanted (2007)</a></li><li><a href="/film/scream-3-2000">Scream 3 (2000)</a></li><li><a href="/film/valentine-s-day-2010">Valentine&#39;s Day (2010)</a></li><li><a href="/film/bridget-jones-s-baby-2016">Bridget Jones&#39;s Baby (2016)</a></li><li><a href="/film/outbreak-1995">Outbreak (1995)</a></li><li><a href="/film/freedom-writers-2007">Freedom Writers (2007)</a></li><li><a href="/film/made-of-honor-2008">Made of Honor (2008)</a></li><li><a href="/film/sweet-home-alabama-2002">Sweet Home Alabama (2002)</a></li><li><a href="/film/thanksgiving-2023">Thanksgiving (2023)</a></li><li><a href="/film/brother-bear-2-2006">Brother Bear 2 (2006)</a></li><li><a href="/film/ferrari-2023">Ferrari (2023)</a></li><li><a href="/film/disenchanted-2022">Disenchanted (2022)</a></li><li><a href="/film/flypaper-2011">Flypaper (2011)</a></li><li><a href="/film/can-t-buy-me-love-1987">Can&#39;t Buy Me Love (1987)</a></li><li><a href="/film/with-honors-1994">With Honors (1994)</a></li><li><a href="/film/mobsters-1991">Mobsters (1991)</a></li><li><a href="/film/loverboy-1989">Loverboy (1989)</a></li><li><a href="/film/some-girls-1988">Some Girls (1988)</a></li><li><a href="/film/happy-together-1989">Happy Together (1989)</a></li><li><a href="/film/run-1991">Run (1991)</a></li><li><a href="/film/lucky-7-2003">Lucky 7 (2003)</a></li><li><a href="/film/hugo-pool-1997">Hugo Pool (1997)</a></li><li><a href="/film/jeremiah-1998">Jeremiah (1998)</a></li></ul></div></div>

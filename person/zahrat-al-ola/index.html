@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Zahrat  Al-Ola</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/our-best-days-1955">Our Best Days (1955)</a></li><li><a href="/film/the-bus-driver-1982">The Bus Driver (1982)</a></li><li><a href="/film/jamila-the-algerian-1958">Jamila, the Algerian (1958)</a></li><li><a href="/film/return-my-heart-1957">Return My Heart (1957)</a></li><li><a href="/film/the-secret-of-the-magic-hat-1959">The Secret of the Magic Hat (1959)</a></li><li><a href="/film/ismail-yassine-in-the-navy-1957">Ismail Yassine In the Navy (1957)</a></li><li><a href="/film/appointment-with-love-1956">Appointment with Love (1956)</a></li><li><a href="/film/i-m-not-lying-i-m-sugar-coating-1981">I&#39;m Not Lying, I&#39;m Sugar Coating (1981)</a></li><li><a href="/film/ismail-yassine-in-the-air-force-1959">Ismail Yassine in the Air Force (1959)</a></li><li><a href="/film/the-empty-pillow-1957">The Empty Pillow (1957)</a></li><li><a href="/film/the-river-of-love-1960">The River of Love (1960)</a></li><li><a href="/film/el-maganeen-fi-naeem-1963">El Maganeen Fi Naeem (1963)</a></li><li><a href="/film/ismail-yassine-in-the-police-1956">Ismail Yassine in the Police (1956)</a></li><li><a href="/film/omar-s-journey-1986">Omar&#39;s Journey (1986)</a></li><li><a href="/film/traces-in-the-sand-1954">Traces in the Sand (1954)</a></li><li><a href="/film/al-malak-al-zalem-1954">Al-Malak Al-Zalem (1954)</a></li><li><a href="/film/al-torgoman-1961">Al-Torgoman (1961)</a></li><li><a href="/film/crime-and-punishment-1957">Crime and Punishment (1957)</a></li><li><a href="/film/daa-el-omr-ya-walady-1978">Daa El-Omr Ya Walady (1978)</a></li><li><a href="/film/the-king-of-petrol-1962">The King of Petrol (1962)</a></li><li><a href="/film/the-road-of-hope-1957">The Road of Hope (1957)</a></li><li><a href="/film/the-unknown-woman-1959">The Unknown Woman (1959)</a></li><li><a href="/film/abul-eyoun-garia-1958">Abul Eyoun Garia (1958)</a></li><li><a href="/film/aisha-1953">Aisha (1953)</a></li><li><a href="/film/al-shaqiqan-1965">Al Shaqiqan (1965)</a></li><li><a href="/film/alribat-almuqadas-1960">Alribat Almuqadas (1960)</a></li><li><a href="/film/ard-ard-1998">Ard Ard (1998)</a></li><li><a href="/film/ashour-the-lion-s-heart-1961">Ashour The Lion&#39;s Heart (1961)</a></li><li><a href="/film/assaad-el-ayam-1954">Assaad El Ayam (1954)</a></li><li><a href="/film/believing-in-god-1952">Believing in God (1952)</a></li><li><a href="/film/bufakkar-filli-nassini-1959">Bufakkar filli nassini (1959)</a></li><li><a href="/film/down-with-colonialism-1952">Down with Colonialism! (1952)</a></li><li><a href="/film/eve-at-12-o-clock-1969">Eve at 12 o&#39;clock (1969)</a></li><li><a href="/film/ghaltet-el-omr-1953">Ghaltet El Omr (1953)</a></li><li><a href="/film/hawaa2-el-sa3a-12-1968">Hawaa2 el sa3a 12 (1968)</a></li><li><a href="/film/i-am-love-1954">I Am Love (1954)</a></li><li><a href="/film/i-killed-my-wife-1956">I Killed My Wife (1956)</a></li><li><a href="/film/life-s-wishes-1955">Life&#39;s Wishes (1955)</a></li><li><a href="/film/my-father-deceived-me-1951">My Father Deceived Me (1951)</a></li><li><a href="/film/nafeza-a-la-al-ganna-1953">Nafeza A&#39;la Al-Ganna (1953)</a></li><li><a href="/film/paying-the-price-1978">Paying the Price (1978)</a></li><li><a href="/film/pity-my-tears-1954">Pity My Tears (1954)</a></li><li><a href="/film/port-said-1957">Port Said (1957)</a></li><li><a href="/film/sageen-abu-za-abal-1957">Sageen Abu Za&#39;abal (1957)</a></li><li><a href="/film/satrak-ya-rab-1986">Satrak Ya Rab (1986)</a></li><li><a href="/film/soul-lover-1955">Soul lover (1955)</a></li><li><a href="/film/spring-fantasies-1955">Spring Fantasies (1955)</a></li><li><a href="/film/the-headmaster-woman-1968">The Headmaster Woman (1968)</a></li><li><a href="/film/the-next-door-girl-1964">The Next-Door Girl (1964)</a></li><li><a href="/film/the-pasha-s-daughter-1991">The Pasha&#39;s daughter (1991)</a></li><li><a href="/film/the-place-of-weeping-lovers-1966">The Place of Weeping Lovers (1966)</a></li><li><a href="/film/the-stranger-1956">The Stranger (1956)</a></li><li><a href="/film/victory-of-love-1954">Victory of Love (1954)</a></li><li><a href="/film/youm-el-ahad-el-damy-1975">Youm El Ahad El Damy (1975)</a></li><li><a href="/film/film-1967-2">اللقاء الثاني (1967)</a></li><li><a href="/film/afifi-s-love-affairs-1970">Afifi&#39;s love affairs (1970)</a></li><li><a href="/film/after-the-farewell-1953">After the Farewell (1953)</a></li><li><a href="/film/ahla-ayam-al-omr-1978">Ahla Ayam Al Omr (1978)</a></li><li><a href="/film/al-sokkareya-1973">Al Sokkareya (1973)</a></li><li><a href="/film/al-liqaa-al-akhir-1953">Al-Liqaa&#39; Al Akhir (1953)</a></li></ul></div></div>

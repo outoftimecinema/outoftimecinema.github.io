@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Aaron Taylor-Johnson</bdi></h1><p>24 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/kick-ass-2010">Kick-Ass (2010)</a></li><li><a href="/film/tenet-2020">Tenet (2020)</a></li><li><a href="/film/godzilla-2014">Godzilla (2014)</a></li><li><a href="/film/nocturnal-animals-2016">Nocturnal Animals (2016)</a></li><li><a href="/film/bullet-train-2022">Bullet Train (2022)</a></li><li><a href="/film/kick-ass-2-2013">Kick-Ass 2 (2013)</a></li><li><a href="/film/the-illusionist-2006">The Illusionist (2006)</a></li><li><a href="/film/the-fall-guy-2024">The Fall Guy (2024)</a></li><li><a href="/film/nosferatu-2024">Nosferatu (2024)</a></li><li><a href="/film/28-years-later-2025">28 Years Later (2025)</a></li><li><a href="/film/kraven-the-hunter-2024">Kraven the Hunter (2024)</a></li><li><a href="/film/shanghai-knights-2003">Shanghai Knights (2003)</a></li><li><a href="/film/anna-karenina-2012">Anna Karenina (2012)</a></li><li><a href="/film/savages-2012">Savages (2012)</a></li><li><a href="/film/outlaw-king-2018">Outlaw King (2018)</a></li><li><a href="/film/the-wall-2017">The Wall (2017)</a></li><li><a href="/film/nowhere-boy-2009">Nowhere Boy (2009)</a></li><li><a href="/film/angus-thongs-and-perfect-snogging-2008">Angus, Thongs and Perfect Snogging (2008)</a></li><li><a href="/film/fuze-2025">Fuze (2025)</a></li><li><a href="/film/albert-nobbs-2011">Albert Nobbs (2011)</a></li><li><a href="/film/chatroom-2010">Chatroom (2010)</a></li><li><a href="/film/the-thief-lord-2006">The Thief Lord (2006)</a></li><li><a href="/film/the-greatest-2009">The Greatest (2009)</a></li><li><a href="/film/a-million-little-pieces-2019">A Million Little Pieces (2019)</a></li></ul></div></div>

@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Amanda Seyfried</bdi></h1><p>38 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/in-time-2011">In Time (2011)</a></li><li><a href="/film/mean-girls-2004">Mean Girls (2004)</a></li><li><a href="/film/ted-2-2015">Ted 2 (2015)</a></li><li><a href="/film/mamma-mia-2008">Mamma Mia! (2008)</a></li><li><a href="/film/les-miserables-2012">Les Misérables (2012)</a></li><li><a href="/film/a-million-ways-to-die-in-the-west-2014">A Million Ways to Die in the West (2014)</a></li><li><a href="/film/jennifer-s-body-2009">Jennifer&#39;s Body (2009)</a></li><li><a href="/film/dear-john-2010">Dear John (2010)</a></li><li><a href="/film/mamma-mia-here-we-go-again-2018">Mamma Mia! Here We Go Again (2018)</a></li><li><a href="/film/the-housemaid-2025">The Housemaid (2025)</a></li><li><a href="/film/red-riding-hood-2011">Red Riding Hood (2011)</a></li><li><a href="/film/letters-to-juliet-2010">Letters to Juliet (2010)</a></li><li><a href="/film/epic-2013">Epic (2013)</a></li><li><a href="/film/pan-2015">Pan (2015)</a></li><li><a href="/film/chloe-2010">Chloe (2010)</a></li><li><a href="/film/mank-2020">Mank (2020)</a></li><li><a href="/film/scoob-2020">Scoob! (2020)</a></li><li><a href="/film/anon-2018">Anon (2018)</a></li><li><a href="/film/the-art-of-racing-in-the-rain-2019">The Art of Racing in the Rain (2019)</a></li><li><a href="/film/alpha-dog-2006">Alpha Dog (2006)</a></li><li><a href="/film/first-reformed-2018">First Reformed (2018)</a></li><li><a href="/film/gone-2012">Gone (2012)</a></li><li><a href="/film/the-big-wedding-2013">The Big Wedding (2013)</a></li><li><a href="/film/while-we-re-young-2015">While We&#39;re Young (2015)</a></li><li><a href="/film/things-heard-seen-2021">Things Heard &amp; Seen (2021)</a></li><li><a href="/film/fathers-and-daughters-2015">Fathers and Daughters (2015)</a></li><li><a href="/film/you-should-have-left-2020">You Should Have Left (2020)</a></li><li><a href="/film/love-the-coopers-2015">Love the Coopers (2015)</a></li><li><a href="/film/gringo-2018">Gringo (2018)</a></li><li><a href="/film/lovelace-2013">Lovelace (2013)</a></li><li><a href="/film/you-can-see-everything-2026">You Can See Everything (2026)</a></li><li><a href="/film/the-last-word-2017">The Last Word (2017)</a></li><li><a href="/film/the-clapper-2018">The Clapper (2018)</a></li><li><a href="/film/steps-2026">Steps (2026)</a></li><li><a href="/film/the-testament-of-ann-lee-2025">The Testament of Ann Lee (2025)</a></li><li><a href="/film/solstice-2008">Solstice (2008)</a></li><li><a href="/film/a-mouthful-of-air-2021">A Mouthful of Air (2021)</a></li><li><a href="/film/seven-veils-2025">Seven Veils (2025)</a></li></ul></div></div>

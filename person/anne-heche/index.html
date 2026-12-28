@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Anne Heche</bdi></h1><p>32 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/donnie-brasco-1997">Donnie Brasco (1997)</a></li><li><a href="/film/i-know-what-you-did-last-summer-1997">I Know What You Did Last Summer (1997)</a></li><li><a href="/film/volcano-1997">Volcano (1997)</a></li><li><a href="/film/six-days-seven-nights-1998">Six Days Seven Nights (1998)</a></li><li><a href="/film/wag-the-dog-1997">Wag the Dog (1997)</a></li><li><a href="/film/psycho-1998">Psycho (1998)</a></li><li><a href="/film/spread-2009">Spread (2009)</a></li><li><a href="/film/birth-2004">Birth (2004)</a></li><li><a href="/film/superman-doomsday-2007">Superman: Doomsday (2007)</a></li><li><a href="/film/my-friend-dahmer-2017">My Friend Dahmer (2017)</a></li><li><a href="/film/the-best-of-enemies-2019">The Best of Enemies (2019)</a></li><li><a href="/film/cedar-rapids-2011">Cedar Rapids (2011)</a></li><li><a href="/film/the-juror-1996">The Juror (1996)</a></li><li><a href="/film/rampart-2011">Rampart (2011)</a></li><li><a href="/film/the-last-word-2017">The Last Word (2017)</a></li><li><a href="/film/the-vanished-2020">The Vanished (2020)</a></li><li><a href="/film/prozac-nation-2003">Prozac Nation (2003)</a></li><li><a href="/film/milk-money-1994">Milk Money (1994)</a></li><li><a href="/film/return-to-paradise-1998">Return to Paradise (1998)</a></li><li><a href="/film/13-minutes-2021">13 Minutes (2021)</a></li><li><a href="/film/supercell-2023">Supercell (2023)</a></li><li><a href="/film/arthur-newman-2012">Arthur Newman (2012)</a></li><li><a href="/film/catfight-2017">Catfight (2017)</a></li><li><a href="/film/the-adventures-of-huck-finn-1993">The Adventures of Huck Finn (1993)</a></li><li><a href="/film/armed-response-2017">Armed Response (2017)</a></li><li><a href="/film/nothing-left-to-fear-2013">Nothing Left to Fear (2013)</a></li><li><a href="/film/against-the-wall-1994">Against the Wall (1994)</a></li><li><a href="/film/you-re-killing-me-2023">You&#39;re Killing Me (2023)</a></li><li><a href="/film/gracie-s-choice-2004">Gracie&#39;s Choice (2004)</a></li><li><a href="/film/walking-and-talking-1996">Walking and Talking (1996)</a></li><li><a href="/film/wild-side-1996">Wild Side (1996)</a></li><li><a href="/film/the-third-miracle-1999">The Third Miracle (1999)</a></li></ul></div></div>

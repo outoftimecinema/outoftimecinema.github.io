@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Kristin Chenoweth</bdi></h1><p>22 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/rio-2-2014">Rio 2 (2014)</a></li><li><a href="/film/roald-dahl-s-the-witches-2020">Roald Dahl&#39;s The Witches (2020)</a></li><li><a href="/film/holidate-2020">Holidate (2020)</a></li><li><a href="/film/the-pink-panther-2006">The Pink Panther (2006)</a></li><li><a href="/film/the-boy-next-door-2015">The Boy Next Door (2015)</a></li><li><a href="/film/rv-2006">RV (2006)</a></li><li><a href="/film/bewitched-2005">Bewitched (2005)</a></li><li><a href="/film/tinker-bell-2008">Tinker Bell (2008)</a></li><li><a href="/film/you-again-2010">You Again (2010)</a></li><li><a href="/film/four-christmases-2008">Four Christmases (2008)</a></li><li><a href="/film/tinker-bell-and-the-lost-treasure-2009">Tinker Bell and the Lost Treasure (2009)</a></li><li><a href="/film/tinker-bell-and-the-great-fairy-rescue-2010">Tinker Bell and the Great Fairy Rescue (2010)</a></li><li><a href="/film/deck-the-halls-2006">Deck the Halls (2006)</a></li><li><a href="/film/our-little-secret-2024">Our Little Secret (2024)</a></li><li><a href="/film/strange-magic-2015">Strange Magic (2015)</a></li><li><a href="/film/hit-run-2012">Hit &amp; Run (2012)</a></li><li><a href="/film/space-chimps-2008">Space Chimps (2008)</a></li><li><a href="/film/family-weekend-2013">Family Weekend (2013)</a></li><li><a href="/film/annie-1999">Annie (1999)</a></li><li><a href="/film/hairspray-live-2016">Hairspray Live! (2016)</a></li><li><a href="/film/12-men-of-christmas-2009">12 Men of Christmas (2009)</a></li><li><a href="/film/hard-sell-2016">Hard Sell (2016)</a></li></ul></div></div>

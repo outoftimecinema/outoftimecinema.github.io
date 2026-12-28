@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Mahmoud Rashad</bdi></h1><p>39 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/my-father-is-on-the-tree-1969">My Father Is on the Tree (1969)</a></li><li><a href="/film/a-husband-on-demand-1985">A Husband On Demand (1985)</a></li><li><a href="/film/amira-my-love-1975">Amira.. My Love (1975)</a></li><li><a href="/film/reckless-husbands-1976">Reckless Husbands (1976)</a></li><li><a href="/film/a-crime-in-the-calm-neighbourhood-1967">A Crime in the Calm Neighbourhood (1967)</a></li><li><a href="/film/zizo-my-beloved-uncle-1977">Zizo, My Beloved Uncle (1977)</a></li><li><a href="/film/the-little-charmer-1963">The Little Charmer (1963)</a></li><li><a href="/film/the-love-thief-1977">The Love Thief (1977)</a></li><li><a href="/film/the-man-who-lost-his-shadow-1968">The Man Who Lost His Shadow (1968)</a></li><li><a href="/film/the-tender-gender-1977">The Tender Gender (1977)</a></li><li><a href="/film/my-wife-s-dignity-1967">My Wife&#39;s Dignity (1967)</a></li><li><a href="/film/a-woman-with-a-bad-reputation-1973">A Woman With a Bad Reputation (1973)</a></li><li><a href="/film/dala-ilbanat-1969">Dala ilbanat (1969)</a></li><li><a href="/film/eashiqat-nafsiha-1972">Eashiqat nafsiha (1972)</a></li><li><a href="/film/enheraf-1985">Enheraf (1985)</a></li><li><a href="/film/fingerprints-on-water-1985">Fingerprints On Water (1985)</a></li><li><a href="/film/joys-1968">Joys (1968)</a></li><li><a href="/film/on-cellophane-paper-1975">On Cellophane Paper (1975)</a></li><li><a href="/film/something-in-my-chest-1971">Something in My Chest (1971)</a></li><li><a href="/film/then-the-sun-rises-1971">Then the sun rises (1971)</a></li><li><a href="/film/film-1978">رحلة داخل امرأة (1978)</a></li><li><a href="/film/a-woman-for-love-1974">A Woman for Love (1974)</a></li><li><a href="/film/al-moutah-wal-azab-1971">Al-Moutah Wal Azab (1971)</a></li><li><a href="/film/antar-invades-the-desert-1960">Antar Invades the Desert (1960)</a></li><li><a href="/film/baba-ayez-keda-1968">Baba Ayez Keda (1968)</a></li><li><a href="/film/el-arafa-1981">El-Arafa (1981)</a></li><li><a href="/film/end-of-the-devils-1970">End of the devils (1970)</a></li><li><a href="/film/ghdaan-saantaqim-1983">Ghdaan saantaqim (1983)</a></li><li><a href="/film/imtithal-1972">Imtithal (1972)</a></li><li><a href="/film/life-is-a-moment-1978">Life is a Moment (1978)</a></li><li><a href="/film/love-in-the-rain-1975">Love in the Rain (1975)</a></li><li><a href="/film/me-my-wife-and-the-secretary-1970">Me, my wife and the secretary (1970)</a></li><li><a href="/film/qaher-el-zalam-1979">Qaher El Zalam (1979)</a></li><li><a href="/film/the-belle-and-the-thief-1971">The Belle and the Thief (1971)</a></li><li><a href="/film/the-tale-of-a-girl-named-marmar-1972">The Tale of a Girl Named Marmar (1972)</a></li><li><a href="/film/film-1976-2">أمواج بلا شاطئ (1976)</a></li><li><a href="/film/film-1976-3">الكل يحب (1976)</a></li><li><a href="/film/film-1978-8">المليونيرة النشالة (1978)</a></li><li><a href="/film/film-1977-7">عذراء .. ولكن (1977)</a></li></ul></div></div>

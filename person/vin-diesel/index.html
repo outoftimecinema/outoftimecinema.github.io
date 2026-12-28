@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Vin Diesel</bdi></h1><p>37 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/guardians-of-the-galaxy-2014">Guardians of the Galaxy (2014)</a></li><li><a href="/film/guardians-of-the-galaxy-vol-2-2017">Guardians of the Galaxy Vol. 2 (2017)</a></li><li><a href="/film/saving-private-ryan-1998">Saving Private Ryan (1998)</a></li><li><a href="/film/furious-7-2015">Furious 7 (2015)</a></li><li><a href="/film/fast-furious-6-2013">Fast &amp; Furious 6 (2013)</a></li><li><a href="/film/the-fast-and-the-furious-2001">The Fast and the Furious (2001)</a></li><li><a href="/film/the-fate-of-the-furious-2017">The Fate of the Furious (2017)</a></li><li><a href="/film/xxx-return-of-xander-cage-2017">xXx: Return of Xander Cage (2017)</a></li><li><a href="/film/fast-five-2011">Fast Five (2011)</a></li><li><a href="/film/guardians-of-the-galaxy-vol-3-2023">Guardians of the Galaxy Vol. 3 (2023)</a></li><li><a href="/film/fast-furious-2009">Fast &amp; Furious (2009)</a></li><li><a href="/film/f9-2021">F9 (2021)</a></li><li><a href="/film/fast-x-2023">Fast X (2023)</a></li><li><a href="/film/the-iron-giant-1999">The Iron Giant (1999)</a></li><li><a href="/film/bloodshot-2020">Bloodshot (2020)</a></li><li><a href="/film/xxx-2002">xXx (2002)</a></li><li><a href="/film/pitch-black-2000">Pitch Black (2000)</a></li><li><a href="/film/the-chronicles-of-riddick-2004">The Chronicles of Riddick (2004)</a></li><li><a href="/film/riddick-2013">Riddick (2013)</a></li><li><a href="/film/the-last-witch-hunter-2015">The Last Witch Hunter (2015)</a></li><li><a href="/film/the-pacifier-2005">The Pacifier (2005)</a></li><li><a href="/film/the-guardians-of-the-galaxy-holiday-special-2022">The Guardians of the Galaxy Holiday Special (2022)</a></li><li><a href="/film/babylon-a-d-2008">Babylon A.D. (2008)</a></li><li><a href="/film/a-man-apart-2003">A Man Apart (2003)</a></li><li><a href="/film/boiler-room-2000">Boiler Room (2000)</a></li><li><a href="/film/billy-lynn-s-long-halftime-walk-2016">Billy Lynn&#39;s Long Halftime Walk (2016)</a></li><li><a href="/film/find-me-guilty-2006">Find Me Guilty (2006)</a></li><li><a href="/film/knockaround-guys-2001">Knockaround Guys (2001)</a></li><li><a href="/film/los-bandoleros-2009">Los Bandoleros (2009)</a></li><li><a href="/film/groot-s-first-steps-2022">Groot&#39;s First Steps (2022)</a></li><li><a href="/film/groot-takes-a-bath-2022">Groot Takes a Bath (2022)</a></li><li><a href="/film/the-chronicles-of-riddick-dark-fury-2004">The Chronicles of Riddick: Dark Fury (2004)</a></li><li><a href="/film/the-little-guy-2022">The Little Guy (2022)</a></li><li><a href="/film/groot-s-pursuit-2022">Groot&#39;s Pursuit (2022)</a></li><li><a href="/film/magnum-opus-2022">Magnum Opus (2022)</a></li><li><a href="/film/the-turbo-charged-prelude-for-2-fast-2-furious-2003">The Turbo Charged Prelude for 2 Fast 2 Furious (2003)</a></li><li><a href="/film/into-pitch-black-2000">Into Pitch Black (2000)</a></li></ul></div></div>

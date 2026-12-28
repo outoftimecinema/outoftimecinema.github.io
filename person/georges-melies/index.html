@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Georges Méliès</bdi></h1><p>23 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/a-trip-to-the-moon-1902">A Trip to the Moon (1902)</a></li><li><a href="/film/the-astronomer-s-dream-1898">The Astronomer&#39;s Dream (1898)</a></li><li><a href="/film/le-manoir-du-diable-1896">Le manoir du diable (1896)</a></li><li><a href="/film/the-impossible-voyage-1904">The Impossible Voyage (1904)</a></li><li><a href="/film/the-four-troublesome-heads-1898">The Four Troublesome Heads (1898)</a></li><li><a href="/film/the-man-with-the-rubber-head-1901">The Man with the Rubber Head (1901)</a></li><li><a href="/film/the-one-man-band-1900">The One-Man Band (1900)</a></li><li><a href="/film/the-infernal-cauldron-1903">The Infernal Cauldron (1903)</a></li><li><a href="/film/the-melomaniac-1903">The Melomaniac (1903)</a></li><li><a href="/film/the-kingdom-of-the-fairies-1903">The Kingdom of the Fairies (1903)</a></li><li><a href="/film/the-black-imp-1905">The Black Imp (1905)</a></li><li><a href="/film/bluebeard-1901">Bluebeard (1901)</a></li><li><a href="/film/the-diabolic-tenant-1909">The Diabolic Tenant (1909)</a></li><li><a href="/film/the-mermaid-1904">The Mermaid (1904)</a></li><li><a href="/film/joan-of-arc-1900">Joan of Arc (1900)</a></li><li><a href="/film/the-monster-1903">The Monster (1903)</a></li><li><a href="/film/the-merry-frolics-of-satan-1906">The Merry Frolics of Satan (1906)</a></li><li><a href="/film/the-living-playing-cards-1905">The Living Playing Cards (1905)</a></li><li><a href="/film/the-eclipse-courtship-of-the-sun-and-moon-1907">The Eclipse: Courtship of the Sun and Moon (1907)</a></li><li><a href="/film/going-to-bed-under-difficulties-1900">Going to Bed Under Difficulties (1900)</a></li><li><a href="/film/the-conquest-of-the-pole-1912">The Conquest of the Pole (1912)</a></li><li><a href="/film/the-fat-and-lean-wrestling-match-1900">The Fat and Lean Wrestling Match (1900)</a></li><li><a href="/film/the-infernal-cake-walk-1903">The Infernal Cake-Walk (1903)</a></li></ul></div></div>

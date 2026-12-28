@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ingmar Bergman</bdi></h1><p>41 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-seventh-seal-1957">The Seventh Seal (1957)</a></li><li><a href="/film/persona-1966">Persona (1966)</a></li><li><a href="/film/wild-strawberries-1957">Wild Strawberries (1957)</a></li><li><a href="/film/fanny-and-alexander-1982">Fanny and Alexander (1982)</a></li><li><a href="/film/cries-and-whispers-1972">Cries and Whispers (1972)</a></li><li><a href="/film/autumn-sonata-1978">Autumn Sonata (1978)</a></li><li><a href="/film/the-virgin-spring-1960">The Virgin Spring (1960)</a></li><li><a href="/film/hour-of-the-wolf-1968">Hour of the Wolf (1968)</a></li><li><a href="/film/through-a-glass-darkly-1961">Through a Glass Darkly (1961)</a></li><li><a href="/film/winter-light-1963">Winter Light (1963)</a></li><li><a href="/film/scenes-from-a-marriage-1974">Scenes from a Marriage (1974)</a></li><li><a href="/film/the-silence-1963">The Silence (1963)</a></li><li><a href="/film/summer-with-monika-1953">Summer with Monika (1953)</a></li><li><a href="/film/smiles-of-a-summer-night-1955">Smiles of a Summer Night (1955)</a></li><li><a href="/film/the-magician-1958">The Magician (1958)</a></li><li><a href="/film/shame-1968">Shame (1968)</a></li><li><a href="/film/the-passion-of-anna-1969">The Passion of Anna (1969)</a></li><li><a href="/film/summer-interlude-1951">Summer Interlude (1951)</a></li><li><a href="/film/sawdust-and-tinsel-1953">Sawdust and Tinsel (1953)</a></li><li><a href="/film/face-to-face-1976-29454">Face to Face (1976)</a></li><li><a href="/film/saraband-2003">Saraband (2003)</a></li><li><a href="/film/the-serpent-s-egg-1977">The Serpent&#39;s Egg (1977)</a></li><li><a href="/film/the-devil-s-eye-1960">The Devil&#39;s Eye (1960)</a></li><li><a href="/film/from-the-life-of-the-marionettes-1980">From the Life of the Marionettes (1980)</a></li><li><a href="/film/crisis-1946">Crisis (1946)</a></li><li><a href="/film/the-magic-flute-1975">The Magic Flute (1975)</a></li><li><a href="/film/brink-of-life-1958">Brink of Life (1958)</a></li><li><a href="/film/the-rite-1969">The Rite (1969)</a></li><li><a href="/film/dreams-1955">Dreams (1955)</a></li><li><a href="/film/to-joy-1950">To Joy (1950)</a></li><li><a href="/film/a-lesson-in-love-1954">A Lesson in Love (1954)</a></li><li><a href="/film/port-of-call-1948">Port of Call (1948)</a></li><li><a href="/film/after-the-rehearsal-1984">After the Rehearsal (1984)</a></li><li><a href="/film/thirst-1950">Thirst (1950)</a></li><li><a href="/film/waiting-women-1952">Waiting Women (1952)</a></li><li><a href="/film/it-rains-on-our-love-1946">It Rains on Our Love (1946)</a></li><li><a href="/film/all-these-women-1964">All These Women (1964)</a></li><li><a href="/film/the-touch-1971">The Touch (1971)</a></li><li><a href="/film/a-ship-to-india-1947">A Ship to India (1947)</a></li><li><a href="/film/prison-1949">Prison (1949)</a></li><li><a href="/film/music-in-darkness-1948">Music in Darkness (1948)</a></li></ul></div></div>

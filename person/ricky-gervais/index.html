@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ricky Gervais</bdi></h1><p>22 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/night-at-the-museum-2006">Night at the Museum (2006)</a></li><li><a href="/film/night-at-the-museum-secret-of-the-tomb-2014">Night at the Museum: Secret of the Tomb (2014)</a></li><li><a href="/film/the-invention-of-lying-2009">The Invention of Lying (2009)</a></li><li><a href="/film/ghost-town-2008">Ghost Town (2008)</a></li><li><a href="/film/the-willoughbys-2020">The Willoughbys (2020)</a></li><li><a href="/film/valiant-2005">Valiant (2005)</a></li><li><a href="/film/muppets-most-wanted-2014">Muppets Most Wanted (2014)</a></li><li><a href="/film/escape-from-planet-earth-2013">Escape from Planet Earth (2013)</a></li><li><a href="/film/special-correspondents-2016">Special Correspondents (2016)</a></li><li><a href="/film/ricky-gervais-humanity-2018">Ricky Gervais: Humanity (2018)</a></li><li><a href="/film/dog-man-2025">Dog Man (2025)</a></li><li><a href="/film/david-brent-life-on-the-road-2016">David Brent: Life on the Road (2016)</a></li><li><a href="/film/ricky-gervais-supernature-2022">Ricky Gervais: SuperNature (2022)</a></li><li><a href="/film/paws-of-fury-the-legend-of-hank-2022">Paws of Fury: The Legend of Hank (2022)</a></li><li><a href="/film/cemetery-junction-2010">Cemetery Junction (2010)</a></li><li><a href="/film/ricky-gervais-armageddon-2023">Ricky Gervais: Armageddon (2023)</a></li><li><a href="/film/the-unbelievers-2013">The Unbelievers (2013)</a></li><li><a href="/film/ricky-gervais-mortality-2025">Ricky Gervais: Mortality (2025)</a></li><li><a href="/film/ricky-gervais-out-of-england-2008">Ricky Gervais: Out of England (2008)</a></li><li><a href="/film/ricky-gervais-live-animals-2003">Ricky Gervais Live: Animals (2003)</a></li><li><a href="/film/ricky-gervais-live-2-politics-2004">Ricky Gervais Live 2: Politics (2004)</a></li><li><a href="/film/ricky-gervais-live-3-fame-2007">Ricky Gervais Live 3: Fame (2007)</a></li></ul></div></div>

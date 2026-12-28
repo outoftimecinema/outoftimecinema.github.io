@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Hasan El-Saifi</bdi></h1><p>99 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/esh-hado-ya-nas-1953">Esh Hado Ya Nas (1953)</a></li><li><a href="/film/lady-pickpocket-1953">Lady Pickpocket (1953)</a></li><li><a href="/film/son-of-the-rich-1953">Son of the Rich (1953)</a></li><li><a href="/film/khataf-merati-1954">Khataf Merati (1954)</a></li><li><a href="/film/afretet-ismaiel-yassin-1954">Afretet Ismaiel Yassin (1954)</a></li><li><a href="/film/el-zolm-haraam-1954">El-Zolm Haraam (1954)</a></li><li><a href="/film/the-country-girl-1954">The Country Girl (1954)</a></li><li><a href="/film/araess-fil-mazad-1955">Araess fil mazad (1955)</a></li><li><a href="/film/the-unknown-beloved-1955">The Unknown Beloved (1955)</a></li><li><a href="/film/the-great-lady-1956">The Great Lady (1956)</a></li><li><a href="/film/who-s-the-murderer-1956">Who&#39;s The Murderer? (1956)</a></li><li><a href="/film/samara-1956">Samara (1956)</a></li><li><a href="/film/zanuba-1956">Zanuba (1956)</a></li><li><a href="/film/the-lovely-bus-conductors-1957">The Lovely Bus Conductors (1957)</a></li><li><a href="/film/the-end-of-love-1957">The End of Love (1957)</a></li><li><a href="/film/tuha-1958">Tuha (1958)</a></li><li><a href="/film/habibi-el-asmar-1958">Habibi El Asmar (1958)</a></li><li><a href="/film/abul-eyoun-garia-1958">Abul Eyoun Garia (1958)</a></li><li><a href="/film/poor-millionaire-1959">Poor Millionaire (1959)</a></li><li><a href="/film/hassan-and-marika-1959">Hassan and Marika (1959)</a></li><li><a href="/film/katia-tarik-1959">Katia tarik (1959)</a></li><li><a href="/film/beware-of-love-1959">Beware of love (1959)</a></li><li><a href="/film/ismail-yassine-in-prison-1960">Ismail Yassine in Prison (1960)</a></li><li><a href="/film/sad-melody-1960">Sad Melody (1960)</a></li><li><a href="/film/banat-bahari-1960">Banat bahari (1960)</a></li><li><a href="/film/love-and-suffering-1961">Love and suffering (1961)</a></li><li><a href="/film/fatouma-1961">Fatouma (1961)</a></li><li><a href="/film/al-torgoman-1961">Al-Torgoman (1961)</a></li><li><a href="/film/the-king-of-petrol-1962">The King of Petrol (1962)</a></li><li><a href="/film/wives-killing-association-1962">Wives killing association (1962)</a></li><li><a href="/film/film-1962-8">قاضى الغرام (1962)</a></li><li><a href="/film/el-maganeen-fi-naeem-1963">El Maganeen Fi Naeem (1963)</a></li><li><a href="/film/alhaqibat-alsawda-1964">Alhaqibat alsawda (1964)</a></li><li><a href="/film/all-for-hanafy-1964">All for Hanafy (1964)</a></li><li><a href="/film/hekayet-gawaz-1964">Hekayet Gawaz (1964)</a></li><li><a href="/film/the-next-door-girl-1964">The Next-Door Girl (1964)</a></li><li><a href="/film/runaway-from-marriage-1964">Runaway from Marriage (1964)</a></li><li><a href="/film/al-shaqiqan-1965">Al Shaqiqan (1965)</a></li><li><a href="/film/please-kill-me-1965">Please, kill me (1965)</a></li><li><a href="/film/the-place-of-weeping-lovers-1966">The Place of Weeping Lovers (1966)</a></li><li><a href="/film/the-single-husband-1966">The Single Husband (1966)</a></li><li><a href="/film/the-second-groom-1967">The second groom (1967)</a></li><li><a href="/film/love-in-august-1966">Love in August (1966)</a></li><li><a href="/film/film-1967-2">اللقاء الثاني (1967)</a></li><li><a href="/film/shantat-hamza-1967">Shantat Hamza (1967)</a></li><li><a href="/film/the-fake-millionaire-1968">The Fake Millionaire (1968)</a></li><li><a href="/film/the-bravest-man-in-the-world-1968">The Bravest Man in the World (1968)</a></li><li><a href="/film/dala-ilbanat-1969">Dala ilbanat (1969)</a></li><li><a href="/film/nashal-raghm-anfuh-1969">Nashal raghm anfuh (1969)</a></li><li><a href="/film/seraa-all-mohtafeeen-1969">Seraa All Mohtafeeen (1969)</a></li><li><a href="/film/mama-s-secretary-1969">Mama&#39;s Secretary (1969)</a></li><li><a href="/film/the-two-friends-1970">The Two Friends (1970)</a></li><li><a href="/film/the-three-madmen-1970">The Three Madmen (1970)</a></li><li><a href="/film/lion-of-the-night-1971">Lion of the Night (1971)</a></li><li><a href="/film/the-den-of-the-wicked-1972">The Den of the Wicked (1972)</a></li><li><a href="/film/al-aneed-1973">Al-Aneed (1973)</a></li><li><a href="/film/wonderful-trip-1974">Wonderful Trip (1974)</a></li><li><a href="/film/forbidden-at-the-wedding-night-1975">Forbidden at the Wedding Night (1975)</a></li><li><a href="/film/night-of-men-1976">Night of Men (1976)</a></li><li><a href="/film/al-zouj-al-mohtaram-1977">Al Zouj Al Mohtaram (1977)</a></li></ul></div></div>

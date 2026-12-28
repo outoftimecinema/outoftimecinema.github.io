@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Lola Sedki</bdi></h1><p>51 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/have-mercy-1953">Have Mercy (1953)</a></li><li><a href="/film/the-devil-of-the-desert-1954">The Devil of the Desert (1954)</a></li><li><a href="/film/house-no-13-1952">House No. 13 (1952)</a></li><li><a href="/film/professor-fatima-1952">Professor Fatima (1952)</a></li><li><a href="/film/abu-zeid-el-hilali-1947">Abu Zeid el Hilali (1947)</a></li><li><a href="/film/fatma-marika-rachel-1949">Fatma, Marika &amp; Rachel (1949)</a></li><li><a href="/film/i-love-you-only-1949">I Love You Only (1949)</a></li><li><a href="/film/marouf-the-cobbler-1947">Marouf the Cobbler (1947)</a></li><li><a href="/film/my-wife-s-suitor-1959">My Wife&#39;s Suitor (1959)</a></li><li><a href="/film/the-avenger-1947">The Avenger (1947)</a></li><li><a href="/film/the-love-of-my-life-1947">The Love of My Life (1947)</a></li><li><a href="/film/abu-halmos-1947">Abu halmos (1947)</a></li><li><a href="/film/al-montaser-1952">Al Montaser (1952)</a></li><li><a href="/film/al-nemr-1952">Al-Nemr (1952)</a></li><li><a href="/film/awal-ghram-1956">Awal Ghram (1956)</a></li><li><a href="/film/baladay-wakhifa-1950">Baladay wakhifa (1950)</a></li><li><a href="/film/beware-of-pickpockets-1949">Beware of Pickpockets (1949)</a></li><li><a href="/film/bnt-alshshati-1952">Bnt alshshati (1952)</a></li><li><a href="/film/gooz-el-arba-a-1950">Gooz El-Arba&#39;a (1950)</a></li><li><a href="/film/i-am-the-past-1950">I Am the Past (1950)</a></li><li><a href="/film/in-a-rainy-night-1939">In a rainy night (1939)</a></li><li><a href="/film/land-of-heroes-1953">Land of Heroes (1953)</a></li><li><a href="/film/layla-the-country-girl-1941">Layla the Country Girl (1941)</a></li><li><a href="/film/mashghul-bghyriun-1951">mashghul bghyriun (1951)</a></li><li><a href="/film/nehayet-qessa-1951">Nehayet Qessa (1951)</a></li><li><a href="/film/samaeat-al-telefone-1951">Samaeat Al-Telefone (1951)</a></li><li><a href="/film/shari-al-bahlawan-1949">Shari al-bahlawan (1949)</a></li><li><a href="/film/sunset-1947">Sunset (1947)</a></li><li><a href="/film/tell-no-one-1952">Tell No One (1952)</a></li><li><a href="/film/the-honorable-thief-1953">The honorable thief (1953)</a></li><li><a href="/film/tough-road-1950">Tough Road (1950)</a></li><li><a href="/film/towards-glory-1948">Towards glory (1948)</a></li><li><a href="/film/a-burning-candle-1946">A burning candle (1946)</a></li><li><a href="/film/an-egyptian-in-lebanon-1952">An Egyptian In Lebanon (1952)</a></li><li><a href="/film/deadly-doubt-1953">Deadly doubt (1953)</a></li><li><a href="/film/eid-night-1949">Eid Night (1949)</a></li><li><a href="/film/el-masri-effendi-1949">El Masri Effendi (1949)</a></li><li><a href="/film/girls-school-1955">Girls&#39; School (1955)</a></li><li><a href="/film/my-eye-twinkles-1950">MY EYE TWINKLES (1950)</a></li><li><a href="/film/my-fathers-secret-1946">My Father’s secret (1946)</a></li><li><a href="/film/the-blow-of-fate-1947">The Blow of Fate (1947)</a></li><li><a href="/film/the-last-round-1947">The last round (1947)</a></li><li><a href="/film/the-little-millionaire-1948">The Little Millionaire (1948)</a></li><li><a href="/film/the-woman-is-a-devil-1949">The Woman is a Devil (1949)</a></li><li><a href="/film/wafaa-1953">Wafaa (1953)</a></li><li><a href="/film/wandering-souls-1949">Wandering Souls (1949)</a></li><li><a href="/film/film-1952">السماء لا تنام (1952)</a></li><li><a href="/film/film-1950-3">امرأة من نار (1950)</a></li><li><a href="/film/film-1960-2">ثلاث وريثات (1960)</a></li><li><a href="/film/film-1947-2">قلبي وسيفي (1947)</a></li><li><a href="/film/film-1955">مملكة النساء (1955)</a></li></ul></div></div>

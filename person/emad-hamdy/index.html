@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Emad Hamdy</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/searching-for-a-scandal-1973">Searching for a Scandal (1973)</a></li><li><a href="/film/mother-of-the-bride-1963">Mother of the Bride (1963)</a></li><li><a href="/film/karnak-1975">Karnak (1975)</a></li><li><a href="/film/life-or-death-1954">Life or Death (1954)</a></li><li><a href="/film/shaaban-below-zero-1980">Shaaban Below Zero (1980)</a></li><li><a href="/film/the-bus-driver-1982">The Bus Driver (1982)</a></li><li><a href="/film/rise-to-the-abyss-1978">Rise to the Abyss (1978)</a></li><li><a href="/film/my-father-is-on-the-tree-1969">My Father Is on the Tree (1969)</a></li><li><a href="/film/lady-of-the-train-1952">Lady of The Train (1952)</a></li><li><a href="/film/miramar-1969">Miramar (1969)</a></li><li><a href="/film/amira-my-love-1975">Amira.. My Love (1975)</a></li><li><a href="/film/appointment-with-love-1956">Appointment with Love (1956)</a></li><li><a href="/film/the-sinners-1976">The Sinners (1976)</a></li><li><a href="/film/my-wife-s-ghost-1968">My Wife&#39;s Ghost (1968)</a></li><li><a href="/film/where-is-my-mind-1974">Where Is My Mind? (1974)</a></li><li><a href="/film/alkhataya-1962">Alkhataya (1962)</a></li><li><a href="/film/devils-and-football-1973">Devils and football (1973)</a></li><li><a href="/film/driven-from-paradise-1965">Driven from Paradise (1965)</a></li><li><a href="/film/house-no-13-1952">House No. 13 (1952)</a></li><li><a href="/film/rabea-al-adaweiah-1963">Rabea Al Adaweiah (1963)</a></li><li><a href="/film/sonya-and-the-madman-1977">Sonya and the Madman (1977)</a></li><li><a href="/film/the-black-market-1945">The Black Market (1945)</a></li><li><a href="/film/the-dawn-of-islam-1951">The Dawn of Islam (1951)</a></li><li><a href="/film/the-man-who-lost-his-shadow-1968">The Man Who Lost His Shadow (1968)</a></li><li><a href="/film/the-sun-will-never-set-1961">The Sun Will Never Set (1961)</a></li><li><a href="/film/the-thin-thread-1971">The Thin Thread (1971)</a></li><li><a href="/film/traces-in-the-sand-1954">Traces in the Sand (1954)</a></li><li><a href="/film/a-world-of-children-1976">A World of Children (1976)</a></li><li><a href="/film/al-batniyya-1980">Al-Batniyya (1980)</a></li><li><a href="/film/appointment-with-happiness-1954">Appointment with Happiness (1954)</a></li><li><a href="/film/aziza-1954">Aziza (1954)</a></li><li><a href="/film/chakawet-rejala-1966">Chakawet rejala (1966)</a></li><li><a href="/film/daa-el-omr-ya-walady-1978">Daa El-Omr Ya Walady (1978)</a></li><li><a href="/film/el-khouroug-min-el-guana-1967">El Khouroug Min El Guana (1967)</a></li><li><a href="/film/his-excellency-the-ambassador-1966">His Excellency, The Ambassador (1966)</a></li><li><a href="/film/i-ll-never-cry-1957">I&#39;ll Never Cry (1957)</a></li><li><a href="/film/land-of-dreams-1956">Land of Dreams (1956)</a></li><li><a href="/film/love-and-the-death-penalty-1956">Love and the Death Penalty (1956)</a></li><li><a href="/film/rawaat-el-hob-1968">Rawaat El Hob (1968)</a></li><li><a href="/film/repentance-1958">Repentance (1958)</a></li><li><a href="/film/sound-of-love-1973">Sound Of Love (1973)</a></li><li><a href="/film/the-farewell-dance-1954">The Farewell Dance (1954)</a></li><li><a href="/film/the-important-thing-is-love-1974">The Important Thing Is Love (1974)</a></li><li><a href="/film/the-tale-of-three-girls-1968">The Tale of Three Girls (1968)</a></li><li><a href="/film/the-unknown-woman-1959">The Unknown Woman (1959)</a></li><li><a href="/film/the-yemen-revolution-1966">The Yemen Revolution (1966)</a></li><li><a href="/film/wife-from-the-street-1960">Wife from the Street (1960)</a></li><li><a href="/film/women-without-men-1953">Women Without Men (1953)</a></li><li><a href="/film/13-lies-1977">13 lies (1977)</a></li><li><a href="/film/a-criminal-on-leave-1958">A criminal on leave (1958)</a></li><li><a href="/film/a-heart-of-gold-1959">A Heart of Gold (1959)</a></li><li><a href="/film/a-sinful-life-1957">A Sinful Life (1957)</a></li><li><a href="/film/a-woman-in-a-spiral-1962">A Woman in a Spiral (1962)</a></li><li><a href="/film/a-woman-with-a-bad-reputation-1973">A Woman With a Bad Reputation (1973)</a></li><li><a href="/film/a-woman-s-secret-1960">A Woman&#39;s Secret (1960)</a></li><li><a href="/film/akwa-min-el-hub-1954">Akwa Min El Hub (1954)</a></li><li><a href="/film/al-abriaa-1974">Al Abriaa (1974)</a></li><li><a href="/film/al-shaqiqan-1965">Al Shaqiqan (1965)</a></li><li><a href="/film/alkharsaa-1961">Alkharsaa (1961)</a></li><li><a href="/film/alribat-almuqadas-1960">Alribat Almuqadas (1960)</a></li></ul></div></div>

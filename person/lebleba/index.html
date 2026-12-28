@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Lebleba</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/hassan-and-marcus-2008">Hassan and Marcus (2008)</a></li><li><a href="/film/a-groom-from-a-security-agency-2004">A Groom from a Security Agency (2004)</a></li><li><a href="/film/born-to-be-a-criminal-2006">Born to Be a Criminal (2006)</a></li><li><a href="/film/booha-2005">Booha (2005)</a></li><li><a href="/film/casablanca-2019">Casablanca (2019)</a></li><li><a href="/film/the-other-1999">The Other (1999)</a></li><li><a href="/film/against-the-government-1992">Against the Government (1992)</a></li><li><a href="/film/his-excellency-the-minister-2002">His Excellency the Minister (2002)</a></li><li><a href="/film/watch-out-for-al-khett-1984">Watch Out for Al Khett (1984)</a></li><li><a href="/film/alexandria-new-york-2004">Alexandria... New York (2004)</a></li><li><a href="/film/villa-69-2013">Villa 69 (2013)</a></li><li><a href="/film/fallen-angels-paradise-2000">Fallen Angels Paradise (2000)</a></li><li><a href="/film/take-care-of-yourself-2026">Take Care of Yourself (2026)</a></li><li><a href="/film/24-hours-of-love-1974">24 Hours of Love (1974)</a></li><li><a href="/film/a-hot-night-1995">A Hot Night (1995)</a></li><li><a href="/film/some-visit-the-marriage-registrar-twice-1978">Some Visit the Marriage Registrar Twice (1978)</a></li><li><a href="/film/take-care-of-your-neighbors-1979">Take Care of Your Neighbors (1979)</a></li><li><a href="/film/the-gang-of-hamada-and-toto-1982">The Gang of Hamada and Toto (1982)</a></li><li><a href="/film/the-jeweler-2026">The Jeweler (2026)</a></li><li><a href="/film/my-aunt-s-theory-2013">My Aunt&#39;s Theory (2013)</a></li><li><a href="/film/4-2-4-1981">4-2-4 (1981)</a></li><li><a href="/film/mickey-s-family-2010">Mickey&#39;s Family (2010)</a></li><li><a href="/film/fun-station-1985">Fun station (1985)</a></li><li><a href="/film/the-ostrich-and-the-peacock-2002">The Ostrich and the Peacock (2002)</a></li><li><a href="/film/mr-romantic-2009">Mr. Romantic (2009)</a></li><li><a href="/film/the-shanabs-2023">The Shanabs (2023)</a></li><li><a href="/film/farhaan-melaazem-adam-2005">Farhaan Melaazem Adam (2005)</a></li><li><a href="/film/my-story-with-time-1974">My Story With Time (1974)</a></li><li><a href="/film/the-day-we-met-2009">The Day We Met (2009)</a></li><li><a href="/film/the-gang-of-el-max-2024">The Gang of El Max (2024)</a></li><li><a href="/film/adventurers-around-the-world-1979">Adventurers Around the World (1979)</a></li><li><a href="/film/budhur-alshaytan-1980">Budhur alshaytan (1980)</a></li><li><a href="/film/four-girls-and-an-officer-1954">Four Girls and an Officer (1954)</a></li><li><a href="/film/home-sweet-home-1952">home sweet home (1952)</a></li><li><a href="/film/in-summer-we-must-love-1974">In summer, we must love (1974)</a></li><li><a href="/film/lak-youm-ya-beh-1984">Lak Youm Ya Beh (1984)</a></li><li><a href="/film/life-is-a-carnival-1975">Life is a Carnival (1975)</a></li><li><a href="/film/mean-yekdar-al-aziza-1975">Mean yekdar al-aziza (1975)</a></li><li><a href="/film/nemar-el-talamzah-1964">Nemar el-Talamzah (1964)</a></li><li><a href="/film/sad-melody-1960">Sad Melody (1960)</a></li><li><a href="/film/something-of-love-1973">Something of Love (1973)</a></li><li><a href="/film/the-devil-who-loved-me-1990">The devil who loved me (1990)</a></li><li><a href="/film/the-flame-of-vengeance-1993">The Flame of Vengeance (1993)</a></li><li><a href="/film/the-unknown-beloved-1955">The Unknown Beloved (1955)</a></li><li><a href="/film/virgo-1970">Virgo (1970)</a></li><li><a href="/film/al-sokkareya-1973">Al Sokkareya (1973)</a></li><li><a href="/film/al-qadeya-al-mashhora-1978">Al-Qadeya Al-Mashhora (1978)</a></li><li><a href="/film/alshayatin-fi-ajaza-1973">Alshayatin fi &#39;ajaza (1973)</a></li><li><a href="/film/awlad-al-usul-1985">Awlad Al-Usul (1985)</a></li><li><a href="/film/behold-how-bold-is-sokkar-1977">Behold How Bold Is Sokkar (1977)</a></li><li><a href="/film/bokra-ahla-men-el-naharda-1986">Bokra Ahla Men El-Naharda (1986)</a></li><li><a href="/film/ehtaressy-min-el-regal-ya-mama-1975">Ehtaressy Min El Regal ya Mama (1975)</a></li><li><a href="/film/el-banat-wel-mercedes-1973">El Banat Wel Mercedes (1973)</a></li><li><a href="/film/el-hesab-ya-mademosile-1978">El hesab ya mademosile (1978)</a></li><li><a href="/film/el-ganna-taht-qadmeha-1979">El-Ganna Taht Qadmeha (1979)</a></li><li><a href="/film/forced-marriage-1972">Forced Marriage (1972)</a></li><li><a href="/film/girls-and-love-1974">Girls and love (1974)</a></li><li><a href="/film/heartless-woman-1978">heartless woman (1978)</a></li><li><a href="/film/hob-fauq-al-burkan-1978">Hob Fauq Al-Burkan (1978)</a></li><li><a href="/film/jiran-akhar-zaman-1989">Jiran akhar zaman (1989)</a></li></ul></div></div>

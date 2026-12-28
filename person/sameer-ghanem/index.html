@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Sameer Ghanem</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/ramadan-on-the-volcano-1985">Ramadan On The Volcano (1985)</a></li><li><a href="/film/encrypted-letter-2008">Encrypted Letter (2008)</a></li><li><a href="/film/too-young-for-love-1966">Too Young for Love (1966)</a></li><li><a href="/film/smart-but-stupid-1980">Smart but Stupid (1980)</a></li><li><a href="/film/please-here-driver-2008">Please, here, driver! (2008)</a></li><li><a href="/film/24-hours-of-love-1974">24 Hours of Love (1974)</a></li><li><a href="/film/30-days-in-prison-1966">30 Days in Prison (1966)</a></li><li><a href="/film/my-mother-in-law-loves-me-2014">My Mother-In-Law Loves Me (2014)</a></li><li><a href="/film/some-visit-the-marriage-registrar-twice-1978">Some Visit the Marriage Registrar Twice (1978)</a></li><li><a href="/film/forbidden-at-the-wedding-night-1975">Forbidden at the Wedding Night (1975)</a></li><li><a href="/film/4-2-4-1981">4-2-4 (1981)</a></li><li><a href="/film/a-boy-child-amen-1984">A Boy Child, Amen (1984)</a></li><li><a href="/film/amira-my-love-1975">Amira.. My Love (1975)</a></li><li><a href="/film/reckless-husbands-1976">Reckless Husbands (1976)</a></li><li><a href="/film/fun-station-1985">Fun station (1985)</a></li><li><a href="/film/the-man-who-sneezed-1985">The Man Who Sneezed (1985)</a></li><li><a href="/film/viva-zalata-1976">Viva Zalata (1976)</a></li><li><a href="/film/a-girl-named-mahmoud-1975">A Girl Named Mahmoud (1975)</a></li><li><a href="/film/blue-stars-hotel-1985">Blue-Stars Hotel (1985)</a></li><li><a href="/film/marriage-on-the-modern-way-1968">Marriage on the Modern Way (1968)</a></li><li><a href="/film/shabab-magnoun-geddan-1967">Shabab Magnoun Geddan (1967)</a></li><li><a href="/film/shatte-e-el-marah-1967">Shatte&#39;e El-Marah (1967)</a></li><li><a href="/film/the-tender-gender-1977">The Tender Gender (1977)</a></li><li><a href="/film/a-genius-on-a-paper-stamp-1987">A Genius on a Paper Stamp (1987)</a></li><li><a href="/film/a-world-of-children-1976">A World of Children (1976)</a></li><li><a href="/film/ah-ya-lail-ya-zaman-1977">Ah Ya Lail Ya Zaman (1977)</a></li><li><a href="/film/hassan-beh-el-ghalban-1982">Hassan Beh El Ghalban (1982)</a></li><li><a href="/film/naughty-girl-1967">Naughty Girl (1967)</a></li><li><a href="/film/the-impersonator-p2-2016">The Impersonator P2 (2016)</a></li><li><a href="/film/the-important-thing-is-love-1974">The Important Thing Is Love (1974)</a></li><li><a href="/film/what-do-girls-want-1980">What Do Girls Want ? (1980)</a></li><li><a href="/film/whatever-you-do-it-s-always-that-way-1982">Whatever You Do, It&#39;s Always That Way (1982)</a></li><li><a href="/film/13-lies-1977">13 lies (1977)</a></li><li><a href="/film/a-solution-that-pleases-all-1986">A solution that pleases all (1986)</a></li><li><a href="/film/adventurers-around-the-world-1979">Adventurers Around the World (1979)</a></li><li><a href="/film/agent-77-1969">Agent 77 (1969)</a></li><li><a href="/film/akher-shakawa-1964">Akher Shakawa (1964)</a></li><li><a href="/film/al-shaqiqan-1965">Al Shaqiqan (1965)</a></li><li><a href="/film/al-zouj-al-mohtaram-1977">Al Zouj Al Mohtaram (1977)</a></li><li><a href="/film/albint-alhulwat-alkadaba-1977">Albint Alhulwat Alkadaba (1977)</a></li><li><a href="/film/anisat-wasaydat-1974">Anisat wasaydat (1974)</a></li><li><a href="/film/arbab-sawabeq-1988">Arbab Sawabeq (1988)</a></li><li><a href="/film/bride-and-two-grooms-1982">Bride and two grooms (1982)</a></li><li><a href="/film/cairo-at-night-1963">Cairo at Night (1963)</a></li><li><a href="/film/caught-in-a-honey-trap-1977">Caught in a Honey Trap (1977)</a></li><li><a href="/film/city-lights-1972">City Lights (1972)</a></li><li><a href="/film/drums-1968">Drums (1968)</a></li><li><a href="/film/in-summer-we-must-love-1974">In summer, we must love (1974)</a></li><li><a href="/film/joys-1968">Joys (1968)</a></li><li><a href="/film/kill-my-wife-and-i-will-salute-you-1990">Kill my wife and I will salute you (1990)</a></li><li><a href="/film/lasna-mala-ekah-1970">Lasna Mala&#39;ekah (1970)</a></li><li><a href="/film/marriage-on-air-1976">Marriage on Air (1976)</a></li><li><a href="/film/our-gang-doesn-t-have-any-other-branches-1990">Our Gang Doesn&#39;t Have Any Other Branches (1990)</a></li><li><a href="/film/sweet-and-naughty-1968">Sweet and Naughty (1968)</a></li><li><a href="/film/the-liar-1975">The Liar (1975)</a></li><li><a href="/film/the-second-groom-1967">The second groom (1967)</a></li><li><a href="/film/when-the-dice-rolls-2020">When The Dice Rolls (2020)</a></li><li><a href="/film/3">3 فرخات وديك</a></li><li><a href="/film/a-kind-of-woman-1979">A kind of woman (1979)</a></li><li><a href="/film/a-million-dollar-deal-1992">A Million Dollar Deal (1992)</a></li></ul></div></div>

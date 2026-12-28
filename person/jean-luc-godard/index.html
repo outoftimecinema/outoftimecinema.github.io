@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Jean-Luc Godard</bdi></h1><p>36 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/breathless-1960">Breathless (1960)</a></li><li><a href="/film/contempt-1963">Contempt (1963)</a></li><li><a href="/film/pierrot-le-fou-1965">Pierrot le Fou (1965)</a></li><li><a href="/film/cleo-from-5-to-7-1962">Cleo from 5 to 7 (1962)</a></li><li><a href="/film/vivre-sa-vie-1962">Vivre Sa Vie (1962)</a></li><li><a href="/film/alphaville-1965">Alphaville (1965)</a></li><li><a href="/film/band-of-outsiders-1964">Band of Outsiders (1964)</a></li><li><a href="/film/masculin-feminin-1966">Masculin Féminin (1966)</a></li><li><a href="/film/a-woman-is-a-woman-1961">A Woman Is a Woman (1961)</a></li><li><a href="/film/weekend-1967">Weekend (1967)</a></li><li><a href="/film/la-chinoise-1967">La Chinoise (1967)</a></li><li><a href="/film/2-or-3-things-i-know-about-her-1967">2 or 3 Things I Know About Her (1967)</a></li><li><a href="/film/goodbye-to-language-2014">Goodbye to Language (2014)</a></li><li><a href="/film/le-petit-soldat-1963">Le Petit Soldat (1963)</a></li><li><a href="/film/the-married-woman-1964">The Married Woman (1964)</a></li><li><a href="/film/ro-go-pa-g-1963">Ro.Go.Pa.G. (1963)</a></li><li><a href="/film/first-name-carmen-1983">First Name: Carmen (1983)</a></li><li><a href="/film/made-in-u-s-a-1967">Made in U.S.A (1967)</a></li><li><a href="/film/hail-mary-1985">Hail Mary (1985)</a></li><li><a href="/film/the-carabineers-1963">The Carabineers (1963)</a></li><li><a href="/film/every-man-for-himself-1980">Every Man for Himself (1980)</a></li><li><a href="/film/the-image-book-2018">The Image Book (2018)</a></li><li><a href="/film/tout-va-bien-1972">Tout Va Bien (1972)</a></li><li><a href="/film/fiances-on-the-bridge-1962">Fiancés on the Bridge (1962)</a></li><li><a href="/film/all-the-boys-are-called-patrick-1959">All the Boys Are Called Patrick (1959)</a></li><li><a href="/film/hail-sarajevo-1993">Hail, Sarajevo (1993)</a></li><li><a href="/film/detective-1985">Detective (1985)</a></li><li><a href="/film/godard-s-passion-1982">Godard&#39;s Passion (1982)</a></li><li><a href="/film/sympathy-for-the-devil-1968">Sympathy for the Devil (1968)</a></li><li><a href="/film/a-story-of-water-1961">A Story of Water (1961)</a></li><li><a href="/film/room-666-1985">Room 666 (1985)</a></li><li><a href="/film/film-socialisme-2010">Film Socialisme (2010)</a></li><li><a href="/film/charlotte-and-her-boyfriend-1958">Charlotte and Her Boyfriend (1958)</a></li><li><a href="/film/meetin-wa-1986">Meetin&#39; WA (1986)</a></li><li><a href="/film/in-praise-of-love-2001">In Praise of Love (2001)</a></li><li><a href="/film/sun-in-your-eyes-1962">Sun in Your Eyes (1962)</a></li></ul></div></div>

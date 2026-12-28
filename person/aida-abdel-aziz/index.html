@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Aida Abdel Aziz</bdi></h1><p>29 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/i-love-cinema-2004">I Love Cinema (2004)</a></li><li><a href="/film/mahrous-the-minister-s-attache-1999">Mahrous the Minister&#39;s Attaché (1999)</a></li><li><a href="/film/missing-person-1984">Missing Person (1984)</a></li><li><a href="/film/heliopolis-2009">Heliopolis (2009)</a></li><li><a href="/film/the-thief-and-the-fool-2013">The Thief and the Fool (2013)</a></li><li><a href="/film/the-tiger-and-the-female-1987">The Tiger and The Female (1987)</a></li><li><a href="/film/struggle-of-the-heroes-1962">Struggle of the Heroes (1962)</a></li><li><a href="/film/the-asphalt-kings-1996">The Asphalt Kings (1996)</a></li><li><a href="/film/diary-of-a-country-prosecutor-1969">Diary of a Country Prosecutor (1969)</a></li><li><a href="/film/revealing-the-hidden-1994">Revealing the Hidden (1994)</a></li><li><a href="/film/supermarket-1990">Supermarket (1990)</a></li><li><a href="/film/dawn-of-islam-1971">Dawn of Islam (1971)</a></li><li><a href="/film/old-house-for-sale-1986">Old house for sale (1986)</a></li><li><a href="/film/on-cellophane-paper-1975">On Cellophane Paper (1975)</a></li><li><a href="/film/shadows-on-the-other-side-1975">Shadows on the Other Side (1975)</a></li><li><a href="/film/the-gate-of-satan-1993">The Gate of Satan (1993)</a></li><li><a href="/film/uncensored-2009">Uncensored (2009)</a></li><li><a href="/film/film-1978">رحلة داخل امرأة (1978)</a></li><li><a href="/film/film-1986">شارع السد (1986)</a></li><li><a href="/film/a-man-killed-by-love-1986">A man killed by love (1986)</a></li><li><a href="/film/a-woman-in-love-1974">A woman in love (1974)</a></li><li><a href="/film/fawziya-s-secret-recipe-2009">Fawziya&#39;s Secret Recipe (2009)</a></li><li><a href="/film/hassan-tayara-2008">Hassan Tayara (2008)</a></li><li><a href="/film/prayer-of-the-oppressed-1977">Prayer of the oppressed (1977)</a></li><li><a href="/film/raghabat-mamnou-aa-1972">Raghabat Mamnou&#39;aa (1972)</a></li><li><a href="/film/shahd-al-maleka-1985">Shahd Al-Maleka (1985)</a></li><li><a href="/film/shouq-1976">Shouq (1976)</a></li><li><a href="/film/travel-route-1987">Travel Route (1987)</a></li><li><a href="/film/wall-of-heroism-1998">Wall of Heroism (1998)</a></li></ul></div></div>

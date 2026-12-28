@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Wedad Hamdy</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-nobody-1984">The Nobody (1984)</a></li><li><a href="/film/wife-number-13-1962">Wife Number 13 (1962)</a></li><li><a href="/film/mouths-and-rabbits-1977">Mouths and Rabbits (1977)</a></li><li><a href="/film/soft-hands-1963">Soft Hands (1963)</a></li><li><a href="/film/hassan-and-nayima-1959">Hassan and Nayima (1959)</a></li><li><a href="/film/miss-hanafi-1954">Miss Hanafi (1954)</a></li><li><a href="/film/lady-aziza-1961">Lady Aziza (1961)</a></li><li><a href="/film/antar-the-black-prince-1961">Antar: The Black Prince (1961)</a></li><li><a href="/film/appointment-with-satan-1955">Appointment with Satan (1955)</a></li><li><a href="/film/fascinating-mothers-in-law-1953">Fascinating Mothers-In-Law (1953)</a></li><li><a href="/film/the-millionaire-1950">The Millionaire (1950)</a></li><li><a href="/film/we-re-all-thieves-my-dear-1989">We&#39;re All Thieves, My Dear (1989)</a></li><li><a href="/film/whom-should-we-shoot-1975">Whom Should We Shoot? (1975)</a></li><li><a href="/film/almaz-and-abdo-el-hamouly-1962">Almaz And Abdo El Hamouly (1962)</a></li><li><a href="/film/house-no-13-1952">House No. 13 (1952)</a></li><li><a href="/film/love-and-tears-1955">Love and Tears (1955)</a></li><li><a href="/film/nour-al-din-and-the-three-sailors-1944">Nour al-Din and the Three Sailors (1944)</a></li><li><a href="/film/red-lipstick-1946">Red Lipstick (1946)</a></li><li><a href="/film/the-demons-husbands-1977">The Demons Husbands (1977)</a></li><li><a href="/film/the-general-inspector-1956">The General Inspector (1956)</a></li><li><a href="/film/the-girls-in-summer-1960">The Girls in Summer (1960)</a></li><li><a href="/film/the-great-clown-1952">The Great Clown (1952)</a></li><li><a href="/film/they-re-driving-me-crazy-1960">They&#39;re Driving Me Crazy (1960)</a></li><li><a href="/film/traces-in-the-sand-1954">Traces in the Sand (1954)</a></li><li><a href="/film/waheiba-maleket-al-ghagar-1951">Waheiba Maleket Al-Ghagar (1951)</a></li><li><a href="/film/3-men-and-a-woman-1960">3 Men and a Woman (1960)</a></li><li><a href="/film/al-alamein-1965">Al-Alamein (1965)</a></li><li><a href="/film/antar-and-abla-1945">Antar and Abla (1945)</a></li><li><a href="/film/appointment-with-happiness-1954">Appointment with Happiness (1954)</a></li><li><a href="/film/chakawet-rejala-1966">Chakawet rejala (1966)</a></li><li><a href="/film/hassan-beh-el-ghalban-1982">Hassan Beh El Ghalban (1982)</a></li><li><a href="/film/i-ll-never-cry-1957">I&#39;ll Never Cry (1957)</a></li><li><a href="/film/land-of-dreams-1956">Land of Dreams (1956)</a></li><li><a href="/film/marret-el-ayam-1954">Marret El-ayam (1954)</a></li><li><a href="/film/melody-of-devotion-1955">Melody of Devotion (1955)</a></li><li><a href="/film/miracle-from-heaven-1956">Miracle from heaven (1956)</a></li><li><a href="/film/princess-of-arabia-1963">Princess Of Arabia (1963)</a></li><li><a href="/film/the-barred-road-1958">The Barred Road (1958)</a></li><li><a href="/film/the-charmer-1958">The Charmer (1958)</a></li><li><a href="/film/the-man-of-my-dreams-1957">The Man of My Dreams (1957)</a></li><li><a href="/film/the-road-of-hope-1957">The Road of Hope (1957)</a></li><li><a href="/film/welad-eleih-1989">Welad Eleih (1989)</a></li><li><a href="/film/women-without-men-1953">Women Without Men (1953)</a></li><li><a href="/film/you-killed-my-father-1970">You killed my father (1970)</a></li><li><a href="/film/13-lies-1977">13 lies (1977)</a></li><li><a href="/film/20-1977">20 فرخة وديك (1977)</a></li><li><a href="/film/a-criminal-on-leave-1958">A criminal on leave (1958)</a></li><li><a href="/film/a-sinful-life-1957">A Sinful Life (1957)</a></li><li><a href="/film/a-storm-of-love-1961">A Storm of Love (1961)</a></li><li><a href="/film/according-to-your-taste-1952">According to Your Taste (1952)</a></li><li><a href="/film/al-masyada-1963">Al Masyada (1963)</a></li><li><a href="/film/april-fool-1954">April Fool (1954)</a></li><li><a href="/film/believing-in-god-1952">Believing in God (1952)</a></li><li><a href="/film/bent-16-1963">Bent 16 (1963)</a></li><li><a href="/film/child-for-rent-1953">Child For rent (1953)</a></li><li><a href="/film/come-and-greet-1951">Come and Greet (1951)</a></li><li><a href="/film/divine-love-1960">Divine Love (1960)</a></li><li><a href="/film/divorce-of-saad-hanem-1948">Divorce of Saad Hanem (1948)</a></li><li><a href="/film/end-of-the-road-1960">End of the Road (1960)</a></li><li><a href="/film/every-beat-of-my-heart-1959">Every Beat of My Heart (1959)</a></li></ul></div></div>

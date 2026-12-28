@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Jim Caviezel</bdi></h1><p>26 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/escape-plan-2013">Escape Plan (2013)</a></li><li><a href="/film/deja-vu-2006">Déjà Vu (2006)</a></li><li><a href="/film/the-passion-of-the-christ-2004">The Passion of the Christ (2004)</a></li><li><a href="/film/the-thin-red-line-1998">The Thin Red Line (1998)</a></li><li><a href="/film/sound-of-freedom-2023">Sound of Freedom (2023)</a></li><li><a href="/film/frequency-2000">Frequency (2000)</a></li><li><a href="/film/the-count-of-monte-cristo-2002">The Count of Monte Cristo (2002)</a></li><li><a href="/film/pay-it-forward-2000">Pay It Forward (2000)</a></li><li><a href="/film/g-i-jane-1997">G.I. Jane (1997)</a></li><li><a href="/film/outlander-2008">Outlander (2008)</a></li><li><a href="/film/high-crimes-2002">High Crimes (2002)</a></li><li><a href="/film/the-final-cut-2004">The Final Cut (2004)</a></li><li><a href="/film/angel-eyes-2001">Angel Eyes (2001)</a></li><li><a href="/film/unknown-2006">Unknown (2006)</a></li><li><a href="/film/paul-apostle-of-christ-2018">Paul, Apostle of Christ (2018)</a></li><li><a href="/film/when-the-game-stands-tall-2014">When the Game Stands Tall (2014)</a></li><li><a href="/film/the-stoning-of-soraya-m-2009">The Stoning of Soraya M. (2009)</a></li><li><a href="/film/transit-2012">Transit (2012)</a></li><li><a href="/film/highwaymen-2004">Highwaymen (2004)</a></li><li><a href="/film/ride-with-the-devil-1999">Ride with the Devil (1999)</a></li><li><a href="/film/the-ballad-of-lefty-brown-2017">The Ballad of Lefty Brown (2017)</a></li><li><a href="/film/long-weekend-2009">Long Weekend (2009)</a></li><li><a href="/film/i-am-david-2003">I Am David (2003)</a></li><li><a href="/film/infidel-2019">Infidel (2019)</a></li><li><a href="/film/ghost-soldier-2026">Ghost Soldier (2026)</a></li><li><a href="/film/bobby-jones-stroke-of-genius-2004">Bobby Jones: Stroke of Genius (2004)</a></li></ul></div></div>

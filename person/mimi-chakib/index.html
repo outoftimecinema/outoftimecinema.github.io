@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Mimi Chakib</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/searching-for-a-scandal-1973">Searching for a Scandal (1973)</a></li><li><a href="/film/the-open-door-1963">The Open Door (1963)</a></li><li><a href="/film/30-days-in-prison-1966">30 Days in Prison (1966)</a></li><li><a href="/film/gold-1953">Gold (1953)</a></li><li><a href="/film/ismail-yassine-in-the-house-of-ghosts-1952">Ismail Yassine in the House of Ghosts (1952)</a></li><li><a href="/film/my-one-and-only-love-1957">My One And Only Love (1957)</a></li><li><a href="/film/a-bird-on-the-road-1981">A Bird on the Road (1981)</a></li><li><a href="/film/ismail-yassine-as-tarzan-1958">Ismail Yassine as Tarzan (1958)</a></li><li><a href="/film/the-thug-1957">The Thug (1957)</a></li><li><a href="/film/fascinating-mothers-in-law-1953">Fascinating Mothers-In-Law (1953)</a></li><li><a href="/film/hassan-wa-morcos-wa-cohen-1960">Hassan wa Morcos wa Cohen (1960)</a></li><li><a href="/film/mansion-of-longing-1966">Mansion of Longing (1966)</a></li><li><a href="/film/el-maganeen-fi-naeem-1963">El Maganeen Fi Naeem (1963)</a></li><li><a href="/film/naharak-saeed-1955">Naharak saeed (1955)</a></li><li><a href="/film/shabab-magnoun-geddan-1967">Shabab Magnoun Geddan (1967)</a></li><li><a href="/film/the-laughing-crime-1963">The Laughing Crime (1963)</a></li><li><a href="/film/the-quail-and-autumn-1967">The Quail and Autumn (1967)</a></li><li><a href="/film/we-the-students-1959">We the Students (1959)</a></li><li><a href="/film/devil-girl-1964">Devil Girl (1964)</a></li><li><a href="/film/shore-of-love-1950">Shore of Love (1950)</a></li><li><a href="/film/the-man-of-my-dreams-1957">The Man of My Dreams (1957)</a></li><li><a href="/film/the-mirror-1970">The Mirror (1970)</a></li><li><a href="/film/the-road-of-hope-1957">The Road of Hope (1957)</a></li><li><a href="/film/you-killed-my-father-1970">You killed my father (1970)</a></li><li><a href="/film/30-days-in-prison-1959">30 Days in Prison (1959)</a></li><li><a href="/film/a-lie-within-a-lie-1944">A lie within a lie (1944)</a></li><li><a href="/film/afrah-1950">Afrah (1950)</a></li><li><a href="/film/al-mohtal-1954">Al-Mohtal (1954)</a></li><li><a href="/film/ashab-el-saadah-1946">Ashab El Saadah (1946)</a></li><li><a href="/film/bayoumi-afandi-1949">Bayoumi Afandi (1949)</a></li><li><a href="/film/between-two-palaces-1964">Between Two Palaces (1964)</a></li><li><a href="/film/casino-el-latafa-1945">Casino el latafa (1945)</a></li><li><a href="/film/el-mazaher-1945">El Mazaher (1945)</a></li><li><a href="/film/esh-el-gharam-1959">Esh El-Gharam (1959)</a></li><li><a href="/film/goodbye-night-1966">Goodbye, Night (1966)</a></li><li><a href="/film/h-3-1961">H-3 (1961)</a></li><li><a href="/film/habib-el-rooh-1951">Habib el-Rooh (1951)</a></li><li><a href="/film/hakam-qaraqush-1953">Hakam Qaraqush (1953)</a></li><li><a href="/film/heya-wil-regal-1965">Heya Wil Regal (1965)</a></li><li><a href="/film/kalimat-el-hak-1953">Kalimat el hak (1953)</a></li><li><a href="/film/lady-pickpocket-1953">Lady Pickpocket (1953)</a></li><li><a href="/film/layla-the-schoolgirl-1941">Layla The Schoolgirl (1941)</a></li><li><a href="/film/life-is-sweet-1966">Life is Sweet (1966)</a></li><li><a href="/film/life-s-wishes-1955">Life&#39;s Wishes (1955)</a></li><li><a href="/film/long-live-women-1944">Long live women! (1944)</a></li><li><a href="/film/maalesh-ya-zahar-1950">Maalesh Ya Zahar (1950)</a></li><li><a href="/film/men-gheir-ma-ad-1962">Men Gheir Ma&#39;ad (1962)</a></li><li><a href="/film/mohammed-ali-street-1944">Mohammed Ali Street (1944)</a></li><li><a href="/film/mughamarat-khadra-1950">Mughamarat Khadra (1950)</a></li><li><a href="/film/my-dear-soso-1951">My dear Soso (1951)</a></li><li><a href="/film/my-super-crazy-wife-1968">My Super Crazy Wife (1968)</a></li><li><a href="/film/pledge-of-love-1955">Pledge of Love (1955)</a></li><li><a href="/film/samaeat-al-telefone-1951">Samaeat Al-Telefone (1951)</a></li><li><a href="/film/schoolgirl-s-notes-1962">Schoolgirl&#39;s notes (1962)</a></li><li><a href="/film/the-bashmakul-1940">The Bashmakul (1940)</a></li><li><a href="/film/the-life-of-darkness-1940">The Life of Darkness (1940)</a></li><li><a href="/film/the-nun-1965">The Nun (1965)</a></li><li><a href="/film/they-taught-me-love-1957">They Taught Me Love (1957)</a></li><li><a href="/film/towards-glory-1948">Towards glory (1948)</a></li><li><a href="/film/yama-kan-fy-nefsi-1960">Yama Kan Fy Nefsi (1960)</a></li></ul></div></div>

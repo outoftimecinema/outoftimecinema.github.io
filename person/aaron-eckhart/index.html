@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Aaron Eckhart</bdi></h1><p>44 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-dark-knight-2008">The Dark Knight (2008)</a></li><li><a href="/film/sully-2016">Sully (2016)</a></li><li><a href="/film/olympus-has-fallen-2013">Olympus Has Fallen (2013)</a></li><li><a href="/film/london-has-fallen-2016">London Has Fallen (2016)</a></li><li><a href="/film/battle-los-angeles-2011">Battle: Los Angeles (2011)</a></li><li><a href="/film/erin-brockovich-2000">Erin Brockovich (2000)</a></li><li><a href="/film/midway-2019">Midway (2019)</a></li><li><a href="/film/thank-you-for-smoking-2005">Thank You for Smoking (2005)</a></li><li><a href="/film/the-core-2003">The Core (2003)</a></li><li><a href="/film/paycheck-2003">Paycheck (2003)</a></li><li><a href="/film/i-frankenstein-2014">I, Frankenstein (2014)</a></li><li><a href="/film/no-reservations-2007">No Reservations (2007)</a></li><li><a href="/film/the-rum-diary-2011">The Rum Diary (2011)</a></li><li><a href="/film/the-pledge-2001">The Pledge (2001)</a></li><li><a href="/film/the-black-dahlia-2006">The Black Dahlia (2006)</a></li><li><a href="/film/bleed-for-this-2016">Bleed for This (2016)</a></li><li><a href="/film/erased-2012">Erased (2012)</a></li><li><a href="/film/deep-water-2026">Deep Water (2026)</a></li><li><a href="/film/love-happens-2009">Love Happens (2009)</a></li><li><a href="/film/the-missing-2003">The Missing (2003)</a></li><li><a href="/film/rabbit-hole-2010">Rabbit Hole (2010)</a></li><li><a href="/film/incarnate-2016">Incarnate (2016)</a></li><li><a href="/film/nurse-betty-2000">Nurse Betty (2000)</a></li><li><a href="/film/the-bricklayer-2023">The Bricklayer (2023)</a></li><li><a href="/film/suspect-zero-2004">Suspect Zero (2004)</a></li><li><a href="/film/thursday-1998">Thursday (1998)</a></li><li><a href="/film/line-of-duty-2019">Line of Duty (2019)</a></li><li><a href="/film/muzzle-2023">Muzzle (2023)</a></li><li><a href="/film/meet-bill-2007">Meet Bill (2007)</a></li><li><a href="/film/wander-2020">Wander (2020)</a></li><li><a href="/film/chief-of-station-2024">Chief of Station (2024)</a></li><li><a href="/film/classified-2024">Classified (2024)</a></li><li><a href="/film/possession-2002">Possession (2002)</a></li><li><a href="/film/my-all-american-2015">My All American (2015)</a></li><li><a href="/film/conversations-with-other-women-2006">Conversations with Other Women (2006)</a></li><li><a href="/film/in-the-company-of-men-1997">In the Company of Men (1997)</a></li><li><a href="/film/muzzle-city-of-wolves-2025">Muzzle: City of Wolves (2025)</a></li><li><a href="/film/towelhead-2008">Towelhead (2008)</a></li><li><a href="/film/neverwas-2005">Neverwas (2005)</a></li><li><a href="/film/ambush-2023">Ambush (2023)</a></li><li><a href="/film/rumble-through-the-dark-2023">Rumble Through the Dark (2023)</a></li><li><a href="/film/thieves-highway-2025">Thieves Highway (2025)</a></li><li><a href="/film/your-friends-neighbors-1998">Your Friends &amp; Neighbors (1998)</a></li><li><a href="/film/molly-1999">Molly (1999)</a></li></ul></div></div>

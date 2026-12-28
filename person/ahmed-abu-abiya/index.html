@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ahmed Abu Abiya</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-egg-and-the-stone-1990">The Egg and the Stone (1990)</a></li><li><a href="/film/the-postman-1968">The Postman (1968)</a></li><li><a href="/film/the-bey-doorman-1987">The Bey Doorman (1987)</a></li><li><a href="/film/hallak-hoosh-1997">Hallak Hoosh (1997)</a></li><li><a href="/film/market-of-the-fish-1986">Market of The Fish (1986)</a></li><li><a href="/film/the-last-respectful-man-1984">The Last Respectful Man (1984)</a></li><li><a href="/film/four-on-an-official-mission-1987">Four On An Official Mission (1987)</a></li><li><a href="/film/here-s-cairo-1985">Here&#39;s Cairo (1985)</a></li><li><a href="/film/sleepless-eyes-1981">Sleepless Eyes (1981)</a></li><li><a href="/film/the-world-on-a-dove-s-wing-1989">The World on a Dove&#39;s Wing (1989)</a></li><li><a href="/film/omar-s-journey-1986">Omar&#39;s Journey (1986)</a></li><li><a href="/film/rape-1989">Rape (1989)</a></li><li><a href="/film/rooster-among-hens-1992">Rooster Among Hens (1992)</a></li><li><a href="/film/el-mwazafoun-fel-ard-1985">El Mwazafoun Fel Ard (1985)</a></li><li><a href="/film/please-kill-me-1965">Please, kill me (1965)</a></li><li><a href="/film/streets-of-fire-1984">Streets of Fire (1984)</a></li><li><a href="/film/the-mirror-1970">The Mirror (1970)</a></li><li><a href="/film/why-am-i-living-1961">Why Am I Living (1961)</a></li><li><a href="/film/al-jamaliyah-1987">Al Jamaliyah (1987)</a></li><li><a href="/film/awad-in-a-mess-2003">Awad in a Mess (2003)</a></li><li><a href="/film/but-something-remains-1984">But Something Remains (1984)</a></li><li><a href="/film/cheap-flesh-1995">Cheap Flesh (1995)</a></li><li><a href="/film/couples-and-summer-1961">Couples and summer (1961)</a></li><li><a href="/film/fingerprints-on-water-1985">Fingerprints On Water (1985)</a></li><li><a href="/film/fire-in-my-heart-1963">Fire in My Heart (1963)</a></li><li><a href="/film/ghosn-al-zaytoun-1962">Ghosn Al-Zaytoun (1962)</a></li><li><a href="/film/giant-1987">Giant (1987)</a></li><li><a href="/film/hassan-ellol-1997">Hassan Ellol (1997)</a></li><li><a href="/film/help-us-1989">Help Us (1989)</a></li><li><a href="/film/luck-oh-world-1982">Luck oh World (1982)</a></li><li><a href="/film/my-sister-1971">My Sister (1971)</a></li><li><a href="/film/nemar-el-talamzah-1964">Nemar el-Talamzah (1964)</a></li><li><a href="/film/qaffas-al-harim-1986">Qaffas al-Harim (1986)</a></li><li><a href="/film/serr-el-ghaeb-1962">Serr el ghaeb (1962)</a></li><li><a href="/film/thaman-al-hob-1963">Thaman Al-Hob (1963)</a></li><li><a href="/film/the-basement-1987">The Basement (1987)</a></li><li><a href="/film/the-death-ward-1989">The Death Ward (1989)</a></li><li><a href="/film/the-pasha-s-daughter-1991">The Pasha&#39;s daughter (1991)</a></li><li><a href="/film/the-place-of-weeping-lovers-1966">The Place of Weeping Lovers (1966)</a></li><li><a href="/film/the-promised-night-1984">The promised night (1984)</a></li><li><a href="/film/the-stoners-1991">The Stoners (1991)</a></li><li><a href="/film/film-1969">يوم واحد عسل (1969)</a></li><li><a href="/film/a-citizen-under-investigation-1993">A Citizen Under Investigation (1993)</a></li><li><a href="/film/a-widow-with-three-daughters-1965">A Widow with Three Daughters (1965)</a></li><li><a href="/film/al-shaitan-1969">Al shaitan (1969)</a></li><li><a href="/film/al-usta-al-modeer-1988">Al-Usta Al-Modeer (1988)</a></li><li><a href="/film/aldalala-1992">Aldalala (1992)</a></li><li><a href="/film/alfarysa-1986">Alfarysa (1986)</a></li><li><a href="/film/almanhus-1987">Almanhus (1987)</a></li><li><a href="/film/almilyunayr-alsaeuluk-1994">Almilyunayr alsaeuluk (1994)</a></li><li><a href="/film/ana-mshun-hiramia-1983">Ana mshun hiramia (1983)</a></li><li><a href="/film/betrayal-1989">Betrayal (1989)</a></li><li><a href="/film/bitterness-of-days-1986">Bitterness of Days (1986)</a></li><li><a href="/film/borgwan-lane-1989">Borgwan Lane (1989)</a></li><li><a href="/film/boy-girl-and-the-devil-1971">Boy, Girl And the Devil (1971)</a></li><li><a href="/film/demaa-baed-montasf-elayl-1995">Demaa Baed Montasf Elayl (1995)</a></li><li><a href="/film/donia-1974">Donia (1974)</a></li><li><a href="/film/ebn-al-shaitan-1969">Ebn Al-Shaitan (1969)</a></li><li><a href="/film/el-meaalema-samah-1989">El Meaalema Samah (1989)</a></li><li><a href="/film/el-mughammerun-el-talata-1965">El mughammerun el talata (1965)</a></li></ul></div></div>

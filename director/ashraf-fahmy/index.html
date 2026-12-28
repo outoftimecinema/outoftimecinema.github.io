@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ashraf Fahmy</bdi></h1><p>43 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/one-in-a-million-1970">One in a Million (1970)</a></li><li><a href="/film/forbidden-photos-the-second-story-the-past-1971">Forbidden Photos: the Second Story (the Past) (1971)</a></li><li><a href="/film/the-killers-1971">The Killers (1971)</a></li><li><a href="/film/raghabat-mamnou-aa-1972">Raghabat Mamnou&#39;aa (1972)</a></li><li><a href="/film/night-and-jail-bars-1973">Night and Jail Bars (1973)</a></li><li><a href="/film/a-woman-in-love-1974">A woman in love (1974)</a></li><li><a href="/film/hatta-akher-alomr-1975">Hatta Akher AlOmr (1975)</a></li><li><a href="/film/film-1976-2">أمواج بلا شاطئ (1976)</a></li><li><a href="/film/behold-how-bold-is-sokkar-1977">Behold How Bold Is Sokkar (1977)</a></li><li><a href="/film/shouq-1976">Shouq (1976)</a></li><li><a href="/film/the-other-woman-1978">The Other Woman (1978)</a></li><li><a href="/film/film-1978">رحلة داخل امرأة (1978)</a></li><li><a href="/film/my-dignity-1979">My Dignity (1979)</a></li><li><a href="/film/the-investigation-is-still-ongoing-1979">The Investigation Is Still Ongoing (1979)</a></li><li><a href="/film/the-beasts-1980">The Beasts (1980)</a></li><li><a href="/film/al-sharida-1980">Al Sharida (1980)</a></li><li><a href="/film/the-devil-preaches-1981">The Devil Preaches (1981)</a></li><li><a href="/film/al-khobz-al-mor-1982">Al-khobz Al-mor (1982)</a></li><li><a href="/film/al-aqwiyaa-1982">Al-Aqwiyaa (1982)</a></li><li><a href="/film/the-half-meter-incident-1983">The Half Meter Incident (1983)</a></li><li><a href="/film/the-dancer-the-drummer-1984">The Dancer &amp; the Drummer (1984)</a></li><li><a href="/film/the-servant-1984">The Servant (1984)</a></li><li><a href="/film/don-t-ask-me-who-i-am-1984">Don&#39;t Ask Me Who I Am (1984)</a></li><li><a href="/film/sign-of-disgrace-1986">Sign of Disgrace (1986)</a></li><li><a href="/film/eimra-mutlaqa-1986">Eimra mutlaqa (1986)</a></li><li><a href="/film/the-garden-of-blood-1987">The Garden of Blood (1987)</a></li><li><a href="/film/lack-of-evidence-1987">Lack of Evidence (1987)</a></li><li><a href="/film/assassination-of-a-teacher-1988">Assassination of a Teacher (1988)</a></li><li><a href="/film/the-death-ward-1989">The Death Ward (1989)</a></li><li><a href="/film/layl-wa-khawana-1990">Layl Wa Khawana (1990)</a></li><li><a href="/film/execution-of-a-judge-1990">Execution of a Judge (1990)</a></li><li><a href="/film/qanun-ika-1991">Qanun Ika (1991)</a></li><li><a href="/film/spies-trap-1992">Spies Trap (1992)</a></li><li><a href="/film/leylat-al-qatl-1994">Leylat Al-Qatl (1994)</a></li><li><a href="/film/five-star-thieves-1994">Five star thieves (1994)</a></li><li><a href="/film/film-1994-5">الراية حمرا (1994)</a></li><li><a href="/film/penalty-1995">Penalty (1995)</a></li><li><a href="/film/a-woman-over-the-top-1997">A Woman Over the Top (1997)</a></li><li><a href="/film/sweet-killing-1998">Sweet Killing (1998)</a></li><li><a href="/film/woman-under-surveillance-2000">Woman Under Surveillance (2000)</a></li><li><a href="/film/passion-and-blood-2002">Passion And Blood (2002)</a></li><li><a href="/film/saad-the-orphan-1985">Saad the Orphan (1985)</a></li><li><a href="/film/rendezvous-with-soso-1977">Rendezvous with Soso (1977)</a></li></ul></div></div>

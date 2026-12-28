@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Niazi Mostafa</bdi></h1><p>110 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-wafdist-congress-in-1934-1935">The Wafdist Congress in 1934 (1935)</a></li><li><a href="/film/el-doctor-1939">El Doctor (1939)</a></li><li><a href="/film/wives-factory-1941">Wives factory (1941)</a></li><li><a href="/film/rabiha-1943">Rabiha (1943)</a></li><li><a href="/film/valley-of-stars-1943">Valley of stars (1943)</a></li><li><a href="/film/the-invisibility-cap-1944">The invisibility cap (1944)</a></li><li><a href="/film/my-daughter-1944">my daughter (1944)</a></li><li><a href="/film/hababa-1944">Hababa (1944)</a></li><li><a href="/film/mohammed-ali-street-1944">Mohammed Ali Street (1944)</a></li><li><a href="/film/al-anissa-busa-1945">Al-anissa Busa (1945)</a></li><li><a href="/film/hassan-hassan-1945">Hassan &amp; Hassan (1945)</a></li><li><a href="/film/film-1945-3">البني آدم (1945)</a></li><li><a href="/film/antar-and-abla-1945">Antar and Abla (1945)</a></li><li><a href="/film/first-glance-1946">First Glance (1946)</a></li><li><a href="/film/dahaya-el-madania-1946">Dahaya el madania (1946)</a></li><li><a href="/film/rawiyah-1946">Rawiyah (1946)</a></li><li><a href="/film/ghani-harb-1947">Ghani Harb (1947)</a></li><li><a href="/film/nights-of-pleasure-1947">Nights of pleasure (1947)</a></li><li><a href="/film/love-and-youth-1948">Love and Youth (1948)</a></li><li><a href="/film/soultanat-al-sahra-1947">Soultanat al-sahra (1947)</a></li><li><a href="/film/laila-al-amriya-1948">Laila Al Amriya (1948)</a></li><li><a href="/film/sirr-al-amirah-1949">Sirr al-amirah (1949)</a></li><li><a href="/film/qamar-arba-tashar-1950">Qamar Arba&#39;tashar (1950)</a></li><li><a href="/film/afrah-1950">Afrah (1950)</a></li><li><a href="/film/set-elhosn-1950">Set Elhosn (1950)</a></li><li><a href="/film/my-dear-soso-1951">My dear Soso (1951)</a></li><li><a href="/film/al-sabr-gameel-1951">Al Sabr Gameel (1951)</a></li><li><a href="/film/waheiba-maleket-al-ghagar-1951">Waheiba Maleket Al-Ghagar (1951)</a></li><li><a href="/film/where-did-you-get-this-1952">Where Did You Get This (1952)</a></li><li><a href="/film/hamido-1953">Hamido (1953)</a></li><li><a href="/film/land-of-heroes-1953">Land of Heroes (1953)</a></li><li><a href="/film/taxi-of-love-1954">Taxi of Love (1954)</a></li><li><a href="/film/banat-hawaa-1954">Banat Hawaa (1954)</a></li><li><a href="/film/the-black-knight-1954">The black knight (1954)</a></li><li><a href="/film/the-thugs-of-el-husseiniya-1954">The Thugs of El-Husseiniya (1954)</a></li><li><a href="/film/a-glass-and-a-cigarette-1955">A Glass and a Cigarette (1955)</a></li><li><a href="/film/rassif-nemra-5-1956">Rassif Nemra 5 (1956)</a></li><li><a href="/film/awal-ghram-1956">Awal Ghram (1956)</a></li><li><a href="/film/the-sky-devils-1956">The Sky Devils (1956)</a></li><li><a href="/film/sageen-abu-za-abal-1957">Sageen Abu Za&#39;abal (1957)</a></li><li><a href="/film/ismail-yassine-as-tarzan-1958">Ismail Yassine as Tarzan (1958)</a></li><li><a href="/film/mid-night-driver-1958">Mid-night driver (1958)</a></li><li><a href="/film/love-of-my-life-1958">Love of my life (1958)</a></li><li><a href="/film/soultan-1958">Soultan (1958)</a></li><li><a href="/film/abo-hadeed-1958">Abo Hadeed (1958)</a></li><li><a href="/film/scandal-in-zamalek-1959">Scandal in Zamalek (1959)</a></li><li><a href="/film/samra-sinai-1959">Samra Sinai (1959)</a></li><li><a href="/film/the-secret-of-the-magic-hat-1959">The Secret of the Magic Hat (1959)</a></li><li><a href="/film/antar-invades-the-desert-1960">Antar Invades the Desert (1960)</a></li><li><a href="/film/liqimat-aleaysh-1960">Liqimat Aleaysh (1960)</a></li><li><a href="/film/the-impostor-1961">The Impostor (1961)</a></li><li><a href="/film/blood-on-the-nile-1961">Blood on the Nile (1961)</a></li><li><a href="/film/gouz-meraty-1961">Gouz Meraty (1961)</a></li><li><a href="/film/antar-the-black-prince-1961">Antar: The Black Prince (1961)</a></li><li><a href="/film/film-1962-7">أنا الهارب (1962)</a></li><li><a href="/film/akher-forsa-1962">Akher Forsa (1962)</a></li><li><a href="/film/rabea-al-adaweiah-1963">Rabea Al Adaweiah (1963)</a></li><li><a href="/film/princess-of-arabia-1963">Princess Of Arabia (1963)</a></li><li><a href="/film/the-bedouin-lover-1963">The Bedouin Lover (1963)</a></li><li><a href="/film/the-little-charmer-1963">The Little Charmer (1963)</a></li></ul></div></div>

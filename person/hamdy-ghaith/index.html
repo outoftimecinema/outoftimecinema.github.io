@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Hamdy Ghaith</bdi></h1><p>24 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/land-of-fear-2000">Land of Fear (2000)</a></li><li><a href="/film/round-trip-to-ismailia-1997">Round Trip to Ismailia (1997)</a></li><li><a href="/film/dawn-of-a-new-day-1964">Dawn of a New Day (1964)</a></li><li><a href="/film/the-devil-of-the-desert-1954">The Devil of the Desert (1954)</a></li><li><a href="/film/traces-in-the-sand-1954">Traces in the Sand (1954)</a></li><li><a href="/film/3-men-and-a-woman-1960">3 Men and a Woman (1960)</a></li><li><a href="/film/assassination-of-a-teacher-1988">Assassination of a Teacher (1988)</a></li><li><a href="/film/banat-al-lail-1955">Banat Al-Lail (1955)</a></li><li><a href="/film/el-madbah-1985">El Madbah (1985)</a></li><li><a href="/film/ghaltet-el-omr-1953">Ghaltet El Omr (1953)</a></li><li><a href="/film/looking-for-tutankhamun-1997">Looking for Tutankhamun (1997)</a></li><li><a href="/film/lovers-village-1954">Lovers Village (1954)</a></li><li><a href="/film/the-berry-and-the-cane-1986">The Berry and the Cane (1986)</a></li><li><a href="/film/a-house-in-the-air-1988">A House in the Air (1988)</a></li><li><a href="/film/borgwan-lane-1989">Borgwan Lane (1989)</a></li><li><a href="/film/love-also-dies-1988">Love also dies (1988)</a></li><li><a href="/film/nar-elshouq-1970">Nar Elshouq (1970)</a></li><li><a href="/film/samara-al-amir-1992">Samara Al-Amir (1992)</a></li><li><a href="/film/the-gypsies-1996">The Gypsies (1996)</a></li><li><a href="/film/the-intruder-1967">The Intruder (1967)</a></li><li><a href="/film/verdict-at-hearing-s-end-1985">Verdict at hearing&#39;s end (1985)</a></li><li><a href="/film/when-love-sings-1973">When Love Sings (1973)</a></li><li><a href="/film/film-1971-3">حياة خطرة (1971)</a></li><li><a href="/film/film-1981-3">صراع العشاق (1981)</a></li></ul></div></div>

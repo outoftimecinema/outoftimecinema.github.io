@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Mohamed Reda</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/searching-for-a-scandal-1973">Searching for a Scandal (1973)</a></li><li><a href="/film/the-bey-doorman-1987">The Bey Doorman (1987)</a></li><li><a href="/film/idol-of-the-masses-1967">Idol of the Masses (1967)</a></li><li><a href="/film/the-magical-lantern-1960">The Magical Lantern (1960)</a></li><li><a href="/film/24-hours-of-love-1974">24 Hours of Love (1974)</a></li><li><a href="/film/30-days-in-prison-1966">30 Days in Prison (1966)</a></li><li><a href="/film/a-husband-on-demand-1985">A Husband On Demand (1985)</a></li><li><a href="/film/forbidden-at-the-wedding-night-1975">Forbidden at the Wedding Night (1975)</a></li><li><a href="/film/market-of-the-fish-1986">Market of The Fish (1986)</a></li><li><a href="/film/mr-qeshta-1985">Mr. Qeshta (1985)</a></li><li><a href="/film/troublemaker-1980">Troublemaker (1980)</a></li><li><a href="/film/the-dancer-the-drummer-1984">The Dancer &amp; the Drummer (1984)</a></li><li><a href="/film/the-night-of-fatima-s-arrest-1984">The Night Of Fatima&#39;s Arrest (1984)</a></li><li><a href="/film/the-thug-1957">The Thug (1957)</a></li><li><a href="/film/alley-of-the-pestle-1963">Alley of The Pestle (1963)</a></li><li><a href="/film/three-thieves-1966">Three Thieves (1966)</a></li><li><a href="/film/a-girl-named-mahmoud-1975">A Girl Named Mahmoud (1975)</a></li><li><a href="/film/coward-in-love-1975">Coward in Love (1975)</a></li><li><a href="/film/fokaraa-lah-yatkholoona-al-gana-1984">Fokaraa Lah Yatkholoona Al Gana (1984)</a></li><li><a href="/film/marriage-on-the-modern-way-1968">Marriage on the Modern Way (1968)</a></li><li><a href="/film/omar-s-journey-1986">Omar&#39;s Journey (1986)</a></li><li><a href="/film/rassif-nemra-5-1956">Rassif Nemra 5 (1956)</a></li><li><a href="/film/the-bravest-man-in-the-world-1968">The Bravest Man in the World (1968)</a></li><li><a href="/film/the-laughing-crime-1963">The Laughing Crime (1963)</a></li><li><a href="/film/a-genius-on-a-paper-stamp-1987">A Genius on a Paper Stamp (1987)</a></li><li><a href="/film/al-modeer-al-fanni-1965">Al-modeer Al-Fanni (1965)</a></li><li><a href="/film/banat-hawaa-1954">Banat Hawaa (1954)</a></li><li><a href="/film/el-ataba-gazaz-1969">El Ataba Gazaz (1969)</a></li><li><a href="/film/human-care-association-1984">Human Care Association (1984)</a></li><li><a href="/film/soultan-1958">Soultan (1958)</a></li><li><a href="/film/streets-of-fire-1984">Streets of Fire (1984)</a></li><li><a href="/film/the-tale-of-three-girls-1968">The Tale of Three Girls (1968)</a></li><li><a href="/film/they-made-me-a-criminal-1954">They Made Me a Criminal (1954)</a></li><li><a href="/film/you-killed-my-father-1970">You killed my father (1970)</a></li><li><a href="/film/film-1971">البيوت اسرار (1971)</a></li><li><a href="/film/3-1973">3 فتيات مراهقات (1973)</a></li><li><a href="/film/a-horrible-grandpa-2020">A Horrible Grandpa (2020)</a></li><li><a href="/film/a-wife-is-needed-immediately-1964">A wife is needed immediately (1964)</a></li><li><a href="/film/a-woman-s-might-1984">A Woman&#39;s Might (1984)</a></li><li><a href="/film/abu-ahmad-1960">Abu Ahmad (1960)</a></li><li><a href="/film/abu-al-layl-1960">Abu Al-layl (1960)</a></li><li><a href="/film/adham-al-sharqawi-1964">Adham Al-Sharqawi (1964)</a></li><li><a href="/film/akher-shakawa-1964">Akher Shakawa (1964)</a></li><li><a href="/film/al-alwda-wa-al-asfour-1991">Al Alwda Wa Al Asfour (1991)</a></li><li><a href="/film/al-zouj-al-mohtaram-1977">Al Zouj Al Mohtaram (1977)</a></li><li><a href="/film/between-two-palaces-1964">Between Two Palaces (1964)</a></li><li><a href="/film/bride-and-two-grooms-1982">Bride and two grooms (1982)</a></li><li><a href="/film/case-68-1968">Case 68 (1968)</a></li><li><a href="/film/daqet-qalb-1976">Daqet Qalb (1976)</a></li><li><a href="/film/days-of-love-1968">Days Of Love (1968)</a></li><li><a href="/film/el-ragel-da-hayganeni-1967">El Ragel Da Hayganeni (1967)</a></li><li><a href="/film/for-my-love-1959">For My Love (1959)</a></li><li><a href="/film/giant-1960">Giant (1960)</a></li><li><a href="/film/group-of-teeneagers-1973">Group of Teeneagers (1973)</a></li><li><a href="/film/heya-wil-regal-1965">Heya Wil Regal (1965)</a></li><li><a href="/film/housing-crisis-1972">Housing crisis (1972)</a></li><li><a href="/film/i-am-justice-1961">I Am Justice (1961)</a></li><li><a href="/film/kholkhal-habibi-1960">Kholkhal habibi (1960)</a></li><li><a href="/film/night-train-1953">Night Train (1953)</a></li><li><a href="/film/samra-sinai-1959">Samra Sinai (1959)</a></li></ul></div></div>

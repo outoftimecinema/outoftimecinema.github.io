@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Olivia Thirlby</bdi></h1><p>18 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/juno-2007">Juno (2007)</a></li><li><a href="/film/dredd-2012">Dredd (2012)</a></li><li><a href="/film/no-strings-attached-2011">No Strings Attached (2011)</a></li><li><a href="/film/the-wedding-ringer-2015">The Wedding Ringer (2015)</a></li><li><a href="/film/the-darkest-hour-2011">The Darkest Hour (2011)</a></li><li><a href="/film/the-stanford-prison-experiment-2015">The Stanford Prison Experiment (2015)</a></li><li><a href="/film/new-york-i-love-you-2008">New York, I Love You (2008)</a></li><li><a href="/film/5-to-7-2014">5 to 7 (2014)</a></li><li><a href="/film/just-before-i-go-2015">Just Before I Go (2015)</a></li><li><a href="/film/the-wackness-2008">The Wackness (2008)</a></li><li><a href="/film/chappaquiddick-2018">Chappaquiddick (2018)</a></li><li><a href="/film/being-flynn-2012">Being Flynn (2012)</a></li><li><a href="/film/above-the-shadows-2019">Above the Shadows (2019)</a></li><li><a href="/film/the-answer-man-2009">The Answer Man (2009)</a></li><li><a href="/film/the-secret-2007">The Secret (2007)</a></li><li><a href="/film/damascus-cover-2017">Damascus Cover (2017)</a></li><li><a href="/film/nobody-walks-2012">Nobody Walks (2012)</a></li><li><a href="/film/ghost-soldier-2026">Ghost Soldier (2026)</a></li></ul></div></div>

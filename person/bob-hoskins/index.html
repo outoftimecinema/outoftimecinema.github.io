@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Bob Hoskins</bdi></h1><p>35 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/who-framed-roger-rabbit-1988">Who Framed Roger Rabbit (1988)</a></li><li><a href="/film/hook-1991">Hook (1991)</a></li><li><a href="/film/a-christmas-carol-2009">A Christmas Carol (2009)</a></li><li><a href="/film/enemy-at-the-gates-2001">Enemy at the Gates (2001)</a></li><li><a href="/film/brazil-1985">Brazil (1985)</a></li><li><a href="/film/unleashed-2005">Unleashed (2005)</a></li><li><a href="/film/balto-1995">Balto (1995)</a></li><li><a href="/film/pink-floyd-the-wall-1982">Pink Floyd: The Wall (1982)</a></li><li><a href="/film/stay-2005">Stay (2005)</a></li><li><a href="/film/super-mario-bros-1993">Super Mario Bros. (1993)</a></li><li><a href="/film/doomsday-2008">Doomsday (2008)</a></li><li><a href="/film/michael-1996">Michael (1996)</a></li><li><a href="/film/mermaids-1990">Mermaids (1990)</a></li><li><a href="/film/hollywoodland-2006">Hollywoodland (2006)</a></li><li><a href="/film/the-long-good-friday-1980">The Long Good Friday (1980)</a></li><li><a href="/film/the-cotton-club-1984">The Cotton Club (1984)</a></li><li><a href="/film/nixon-1995">Nixon (1995)</a></li><li><a href="/film/vanity-fair-2004">Vanity Fair (2004)</a></li><li><a href="/film/made-in-dagenham-2010">Made in Dagenham (2010)</a></li><li><a href="/film/mona-lisa-1986">Mona Lisa (1986)</a></li><li><a href="/film/shattered-1991">Shattered (1991)</a></li><li><a href="/film/mrs-henderson-presents-2005">Mrs. Henderson Presents (2005)</a></li><li><a href="/film/the-sleeping-dictionary-2003">The Sleeping Dictionary (2003)</a></li><li><a href="/film/beyond-the-sea-2004">Beyond the Sea (2004)</a></li><li><a href="/film/outlaw-2007">Outlaw (2007)</a></li><li><a href="/film/a-prayer-for-the-dying-1987">A Prayer for the Dying (1987)</a></li><li><a href="/film/felicia-s-journey-1999">Felicia&#39;s Journey (1999)</a></li><li><a href="/film/heart-condition-1990">Heart Condition (1990)</a></li><li><a href="/film/pinocchio-2009">Pinocchio (2009)</a></li><li><a href="/film/last-orders-2001">Last Orders (2001)</a></li><li><a href="/film/the-lost-world-2001">The Lost World (2001)</a></li><li><a href="/film/a-room-for-romeo-brass-2000">A Room for Romeo Brass (2000)</a></li><li><a href="/film/the-honorary-consul-1983">The Honorary Consul (1983)</a></li><li><a href="/film/will-2011">Will (2011)</a></li><li><a href="/film/go-go-tales-2008">Go Go Tales (2008)</a></li></ul></div></div>

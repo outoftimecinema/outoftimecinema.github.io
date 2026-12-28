@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Daniel Radcliffe</bdi></h1><p>33 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/harry-potter-and-the-philosopher-s-stone-2001">Harry Potter and the Philosopher&#39;s Stone (2001)</a></li><li><a href="/film/harry-potter-and-the-chamber-of-secrets-2002">Harry Potter and the Chamber of Secrets (2002)</a></li><li><a href="/film/harry-potter-and-the-prisoner-of-azkaban-2004">Harry Potter and the Prisoner of Azkaban (2004)</a></li><li><a href="/film/harry-potter-and-the-goblet-of-fire-2005">Harry Potter and the Goblet of Fire (2005)</a></li><li><a href="/film/harry-potter-and-the-deathly-hallows-part-2-2011">Harry Potter and the Deathly Hallows: Part 2 (2011)</a></li><li><a href="/film/harry-potter-and-the-order-of-the-phoenix-2007">Harry Potter and the Order of the Phoenix (2007)</a></li><li><a href="/film/harry-potter-and-the-half-blood-prince-2009">Harry Potter and the Half-Blood Prince (2009)</a></li><li><a href="/film/harry-potter-and-the-deathly-hallows-part-1-2010">Harry Potter and the Deathly Hallows: Part 1 (2010)</a></li><li><a href="/film/now-you-see-me-2-2016">Now You See Me 2 (2016)</a></li><li><a href="/film/the-lost-city-2022">The Lost City (2022)</a></li><li><a href="/film/swiss-army-man-2016">Swiss Army Man (2016)</a></li><li><a href="/film/the-woman-in-black-2012">The Woman in Black (2012)</a></li><li><a href="/film/harry-potter-20th-anniversary-return-to-hogwarts-2022">Harry Potter 20th Anniversary: Return to Hogwarts (2022)</a></li><li><a href="/film/guns-akimbo-2020">Guns Akimbo (2020)</a></li><li><a href="/film/horns-2013">Horns (2013)</a></li><li><a href="/film/jungle-2017">Jungle (2017)</a></li><li><a href="/film/victor-frankenstein-2015">Victor Frankenstein (2015)</a></li><li><a href="/film/what-if-2014">What If (2014)</a></li><li><a href="/film/escape-from-pretoria-2020">Escape from Pretoria (2020)</a></li><li><a href="/film/imperium-2016">Imperium (2016)</a></li><li><a href="/film/kill-your-darlings-2013">Kill Your Darlings (2013)</a></li><li><a href="/film/weird-the-al-yankovic-story-2022">Weird: The Al Yankovic Story (2022)</a></li><li><a href="/film/the-tailor-of-panama-2001">The Tailor of Panama (2001)</a></li><li><a href="/film/playmobil-the-movie-2019">Playmobil: The Movie (2019)</a></li><li><a href="/film/steps-2026">Steps (2026)</a></li><li><a href="/film/december-boys-2007">December Boys (2007)</a></li><li><a href="/film/unbreakable-kimmy-schmidt-kimmy-vs-the-reverend-2020">Unbreakable Kimmy Schmidt: Kimmy vs. the Reverend (2020)</a></li><li><a href="/film/lost-in-london-2017">Lost in London (2017)</a></li><li><a href="/film/50-greatest-harry-potter-moments-2011">50 Greatest Harry Potter Moments (2011)</a></li><li><a href="/film/beast-of-burden-2018">Beast of Burden (2018)</a></li><li><a href="/film/david-holmes-the-boy-who-lived-2023">David Holmes: The Boy Who Lived (2023)</a></li><li><a href="/film/the-gamechangers-2015">The Gamechangers (2015)</a></li><li><a href="/film/my-boy-jack-2007">My Boy Jack (2007)</a></li></ul></div></div>

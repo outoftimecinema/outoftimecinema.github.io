@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Giovanni Ribisi</bdi></h1><p>34 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/avatar-2009">Avatar (2009)</a></li><li><a href="/film/saving-private-ryan-1998">Saving Private Ryan (1998)</a></li><li><a href="/film/ted-2012">Ted (2012)</a></li><li><a href="/film/lost-in-translation-2003">Lost in Translation (2003)</a></li><li><a href="/film/ted-2-2015">Ted 2 (2015)</a></li><li><a href="/film/gone-in-sixty-seconds-2000">Gone in Sixty Seconds (2000)</a></li><li><a href="/film/a-million-ways-to-die-in-the-west-2014">A Million Ways to Die in the West (2014)</a></li><li><a href="/film/gangster-squad-2013">Gangster Squad (2013)</a></li><li><a href="/film/lost-highway-1997">Lost Highway (1997)</a></li><li><a href="/film/selma-2014">Selma (2014)</a></li><li><a href="/film/contraband-2012">Contraband (2012)</a></li><li><a href="/film/cold-mountain-2003">Cold Mountain (2003)</a></li><li><a href="/film/the-gift-2000">The Gift (2000)</a></li><li><a href="/film/sky-captain-and-the-world-of-tomorrow-2004">Sky Captain and the World of Tomorrow (2004)</a></li><li><a href="/film/the-rum-diary-2011">The Rum Diary (2011)</a></li><li><a href="/film/basic-2003">Basic (2003)</a></li><li><a href="/film/the-bad-batch-2017">The Bad Batch (2017)</a></li><li><a href="/film/perfect-stranger-2007">Perfect Stranger (2007)</a></li><li><a href="/film/flight-of-the-phoenix-2004">Flight of the Phoenix (2004)</a></li><li><a href="/film/boiler-room-2000">Boiler Room (2000)</a></li><li><a href="/film/middle-men-2009">Middle Men (2009)</a></li><li><a href="/film/the-big-white-2005">The Big White (2005)</a></li><li><a href="/film/heaven-2002">Heaven (2002)</a></li><li><a href="/film/columbus-circle-2012">Columbus Circle (2012)</a></li><li><a href="/film/results-2015">Results (2015)</a></li><li><a href="/film/the-other-sister-1999">The Other Sister (1999)</a></li><li><a href="/film/suburbia-1997">SubUrbia (1997)</a></li><li><a href="/film/the-mod-squad-1999">The Mod Squad (1999)</a></li><li><a href="/film/meadowland-2015">Meadowland (2015)</a></li><li><a href="/film/a-million-little-pieces-2019">A Million Little Pieces (2019)</a></li><li><a href="/film/10th-wolf-2006">10th &amp; Wolf (2006)</a></li><li><a href="/film/capturing-avatar-2010">Capturing Avatar (2010)</a></li><li><a href="/film/mind-ripper-1995">Mind Ripper (1995)</a></li><li><a href="/film/the-dog-problem-2006">The Dog Problem (2006)</a></li></ul></div></div>

@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Marcello Mastroianni</bdi></h1><p>50 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/812-1963">8½ (1963)</a></li><li><a href="/film/8-1963">8½ (1963)</a></li><li><a href="/film/la-dolce-vita-1960">La Dolce Vita (1960)</a></li><li><a href="/film/big-deal-on-madonna-street-1958">Big Deal on Madonna Street (1958)</a></li><li><a href="/film/a-special-day-1977">A Special Day (1977)</a></li><li><a href="/film/la-notte-1961">La Notte (1961)</a></li><li><a href="/film/la-grande-bouffe-1973">La Grande Bouffe (1973)</a></li><li><a href="/film/marriage-italian-style-1964">Marriage Italian Style (1964)</a></li><li><a href="/film/divorce-italian-style-1961">Divorce Italian Style (1961)</a></li><li><a href="/film/yesterday-today-and-tomorrow-1963">Yesterday, Today and Tomorrow (1963)</a></li><li><a href="/film/city-of-women-1980">City of Women (1980)</a></li><li><a href="/film/white-nights-1957">White Nights (1957)</a></li><li><a href="/film/the-10th-victim-1965">The 10th Victim (1965)</a></li><li><a href="/film/a-drama-of-jealousy-and-other-things-1970">A Drama of Jealousy (and other things) (1970)</a></li><li><a href="/film/pret-a-porter-1994">Prêt-à-Porter (1994)</a></li><li><a href="/film/one-way-or-another-1976">One Way or Another (1976)</a></li><li><a href="/film/sunflower-1970">Sunflower (1970)</a></li><li><a href="/film/everybody-s-fine-1990">Everybody&#39;s Fine (1990)</a></li><li><a href="/film/the-terrace-1980">The Terrace (1980)</a></li><li><a href="/film/what-time-is-it-1989">What Time Is It? (1989)</a></li><li><a href="/film/ginger-and-fred-1986">Ginger and Fred (1986)</a></li><li><a href="/film/what-1972">What? (1972)</a></li><li><a href="/film/the-organizer-1963">The Organizer (1963)</a></li><li><a href="/film/il-bell-antonio-1960">Il bell&#39;Antonio (1960)</a></li><li><a href="/film/dark-eyes-1987">Dark Eyes (1987)</a></li><li><a href="/film/the-stranger-1967">The Stranger (1967)</a></li><li><a href="/film/goodnight-ladies-and-gentlemen-1976">Goodnight, Ladies and Gentlemen (1976)</a></li><li><a href="/film/the-assassin-1961">The Assassin (1961)</a></li><li><a href="/film/pereira-declares-1995">Pereira Declares (1995)</a></li><li><a href="/film/the-sunday-woman-1975">The Sunday Woman (1975)</a></li><li><a href="/film/traffic-jam-1979">Traffic Jam (1979)</a></li><li><a href="/film/the-beekeeper-1986">The Beekeeper (1986)</a></li><li><a href="/film/a-slightly-pregnant-man-1973">A Slightly Pregnant Man (1973)</a></li><li><a href="/film/that-night-of-varennes-1982">That Night of Varennes (1982)</a></li><li><a href="/film/adua-and-her-friends-1960">Adua and Her Friends (1960)</a></li><li><a href="/film/too-bad-she-s-bad-1954">Too Bad She&#39;s Bad (1954)</a></li><li><a href="/film/ghosts-of-rome-1961">Ghosts of Rome (1961)</a></li><li><a href="/film/one-hundred-and-one-nights-1995">One Hundred and One Nights (1995)</a></li><li><a href="/film/the-suspended-step-of-the-stork-1991">The Suspended Step of the Stork (1991)</a></li><li><a href="/film/casanova-70-1965">Casanova &#39;70 (1965)</a></li><li><a href="/film/stay-as-you-are-1978">Stay as You Are (1978)</a></li><li><a href="/film/splendor-1989">Splendor (1989)</a></li><li><a href="/film/family-diary-1962">Family Diary (1962)</a></li><li><a href="/film/liza-1972">Liza (1972)</a></li><li><a href="/film/the-skin-1981">The Skin (1981)</a></li><li><a href="/film/bye-bye-monkey-1978">Bye Bye Monkey (1978)</a></li><li><a href="/film/the-law-1958">The Law (1958)</a></li><li><a href="/film/i-don-t-want-to-talk-about-it-1993">I Don&#39;t Want to Talk About It (1993)</a></li><li><a href="/film/sand-love-and-salt-1957">Sand, Love and Salt (1957)</a></li><li><a href="/film/a-propos-d-un-crime-1967">A Propos D&#39;Un Crime (1967)</a></li></ul></div></div>

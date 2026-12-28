@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Maria Bello</bdi></h1><p>40 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/prisoners-2013">Prisoners (2013)</a></li><li><a href="/film/grown-ups-2010">Grown Ups (2010)</a></li><li><a href="/film/the-5th-wave-2016">The 5th Wave (2016)</a></li><li><a href="/film/the-mummy-tomb-of-the-dragon-emperor-2008">The Mummy: Tomb of the Dragon Emperor (2008)</a></li><li><a href="/film/grown-ups-2-2013">Grown Ups 2 (2013)</a></li><li><a href="/film/lights-out-2016">Lights Out (2016)</a></li><li><a href="/film/secret-window-2004">Secret Window (2004)</a></li><li><a href="/film/a-history-of-violence-2005">A History of Violence (2005)</a></li><li><a href="/film/abduction-2011">Abduction (2011)</a></li><li><a href="/film/thank-you-for-smoking-2005">Thank You for Smoking (2005)</a></li><li><a href="/film/coyote-ugly-2000">Coyote Ugly (2000)</a></li><li><a href="/film/payback-1999">Payback (1999)</a></li><li><a href="/film/world-trade-center-2006">World Trade Center (2006)</a></li><li><a href="/film/assault-on-precinct-13-2005">Assault on Precinct 13 (2005)</a></li><li><a href="/film/mcfarland-usa-2015">McFarland, USA (2015)</a></li><li><a href="/film/max-steel-2016">Max Steel (2016)</a></li><li><a href="/film/the-company-men-2010">The Company Men (2010)</a></li><li><a href="/film/third-person-2014">Third Person (2014)</a></li><li><a href="/film/butterfly-on-a-wheel-2007">Butterfly on a Wheel (2007)</a></li><li><a href="/film/demonic-2015">Demonic (2015)</a></li><li><a href="/film/the-jane-austen-book-club-2007">The Jane Austen Book Club (2007)</a></li><li><a href="/film/the-cooler-2003">The Cooler (2003)</a></li><li><a href="/film/the-late-bloomer-2016">The Late Bloomer (2016)</a></li><li><a href="/film/giant-little-ones-2019">Giant Little Ones (2019)</a></li><li><a href="/film/flicka-2006">Flicka (2006)</a></li><li><a href="/film/bravetown-2015">Bravetown (2015)</a></li><li><a href="/film/the-dark-2005">The Dark (2005)</a></li><li><a href="/film/the-water-man-2020">The Water Man (2020)</a></li><li><a href="/film/big-driver-2014">Big Driver (2014)</a></li><li><a href="/film/the-private-lives-of-pippa-lee-2009">The Private Lives of Pippa Lee (2009)</a></li><li><a href="/film/auto-focus-2002">Auto Focus (2002)</a></li><li><a href="/film/the-confirmation-2016">The Confirmation (2016)</a></li><li><a href="/film/the-yellow-handkerchief-2009">The Yellow Handkerchief (2009)</a></li><li><a href="/film/duets-2000">Duets (2000)</a></li><li><a href="/film/towelhead-2008">Towelhead (2008)</a></li><li><a href="/film/permanent-midnight-1998">Permanent Midnight (1998)</a></li><li><a href="/film/beautiful-boy-2011">Beautiful Boy (2011)</a></li><li><a href="/film/carjacked-2011">Carjacked (2011)</a></li><li><a href="/film/downloading-nancy-2008">Downloading Nancy (2008)</a></li><li><a href="/film/silver-city-2004">Silver City (2004)</a></li></ul></div></div>

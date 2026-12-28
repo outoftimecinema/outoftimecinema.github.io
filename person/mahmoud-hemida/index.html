@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Mahmoud Hemida</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/scheherazade-tell-me-a-story-2009">Scheherazade, Tell Me a Story (2009)</a></li><li><a href="/film/i-love-cinema-2004">I Love Cinema (2004)</a></li><li><a href="/film/i-adore-you-2015">I Adore You (2015)</a></li><li><a href="/film/shehata-s-store-2009">Shehata&#39;s Store (2009)</a></li><li><a href="/film/photocopy-2017">Photocopy (2017)</a></li><li><a href="/film/the-knower-2021">The Knower (2021)</a></li><li><a href="/film/the-emigrant-1994">The Emigrant (1994)</a></li><li><a href="/film/nawara-2016">Nawara (2016)</a></li><li><a href="/film/shams-el-zanaty-1991">Shams El Zanaty (1991)</a></li><li><a href="/film/the-other-1999">The Other (1999)</a></li><li><a href="/film/alexandria-new-york-2004">Alexandria... New York (2004)</a></li><li><a href="/film/born-to-a-man-2016">Born to a Man (2016)</a></li><li><a href="/film/harley-2023">Harley (2023)</a></li><li><a href="/film/qet-and-far-2015">Qet And Far (2015)</a></li><li><a href="/film/fallen-angels-paradise-2000">Fallen Angels Paradise (2000)</a></li><li><a href="/film/poisonous-roses-2018">Poisonous Roses (2018)</a></li><li><a href="/film/the-baby-doll-night-2008">The Baby Doll Night (2008)</a></li><li><a href="/film/a-day-for-women-2016">A Day for Women (2016)</a></li><li><a href="/film/closed-doors-1999">Closed Doors (1999)</a></li><li><a href="/film/regatta-2015">Regatta (2015)</a></li><li><a href="/film/the-washing-machine-2020">The Washing Machine (2020)</a></li><li><a href="/film/a-whole-one-2011">A Whole One (2011)</a></li><li><a href="/film/double-faces-2006">Double Faces (2006)</a></li><li><a href="/film/ritsa-three-colors-of-love-2021">Ritsa: Three Colors of Love (2021)</a></li><li><a href="/film/the-asphalt-kings-1996">The Asphalt Kings (1996)</a></li><li><a href="/film/dantela-1998">Dantela (1998)</a></li><li><a href="/film/knight-of-the-city-1992">Knight of the City (1992)</a></li><li><a href="/film/the-emperor-1990">The Emperor (1990)</a></li><li><a href="/film/the-priest-2021">The Priest (2021)</a></li><li><a href="/film/a-woman-shook-the-throne-of-egypt-1995">A Woman Shook the Throne of Egypt (1995)</a></li><li><a href="/film/al-basha-1993">Al Basha (1993)</a></li><li><a href="/film/one-of-the-days-2017">One of the Days (2017)</a></li><li><a href="/film/the-atheist-2025">the Atheist (2025)</a></li><li><a href="/film/the-day-we-met-2009">The Day We Met (2009)</a></li><li><a href="/film/these-days-2010">These Days (2010)</a></li><li><a href="/film/untamed-desire-1991">Untamed Desire (1991)</a></li><li><a href="/film/very-hot-day-1995">Very Hot Day (1995)</a></li><li><a href="/film/assassination-1996">Assassination (1996)</a></li><li><a href="/film/complaint-no-713317-2025">Complaint No. 713317 (2025)</a></li><li><a href="/film/dilapidated-woman-1992">Dilapidated Woman (1992)</a></li><li><a href="/film/nasser-1998">Nasser (1998)</a></li><li><a href="/film/the-gate-of-satan-1993">The Gate of Satan (1993)</a></li><li><a href="/film/the-stoners-1991">The Stoners (1991)</a></li><li><a href="/film/wherever-you-go-2023">Wherever You Go (2023)</a></li><li><a href="/film/women-market-1994">Women Market (1994)</a></li><li><a href="/film/abou-zeid-of-his-time-1995">Abou Zeid of His Time (1995)</a></li><li><a href="/film/age-of-power-1991">Age of Power (1991)</a></li><li><a href="/film/al-awbash-1986">Al Awbash (1986)</a></li><li><a href="/film/alfurqat-12-1991">Alfurqat 12 (1991)</a></li><li><a href="/film/clash-of-wives-1992">Clash of wives (1992)</a></li><li><a href="/film/death-squad-2027">Death Squad (2027)</a></li><li><a href="/film/disco-disco-1994">Disco Disco (1994)</a></li><li><a href="/film/ihzaru-hazehi-al-maraa-1991">Ihzaru Hazehi Al-Maraa (1991)</a></li><li><a href="/film/lady-of-cairo-1990">Lady of Cairo (1990)</a></li><li><a href="/film/living-skin-2010">Living Skin (2010)</a></li><li><a href="/film/obedience-warning-1993">Obedience Warning (1993)</a></li><li><a href="/film/red-card-1994">Red card (1994)</a></li><li><a href="/film/samara-al-amir-1992">Samara Al-Amir (1992)</a></li><li><a href="/film/strawberry-war-1994">Strawberry War (1994)</a></li><li><a href="/film/the-foxes-1993">The Foxes (1993)</a></li></ul></div></div>

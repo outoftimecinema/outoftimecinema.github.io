@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Ted Levine</bdi></h1><p>28 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-silence-of-the-lambs-1991">The Silence of the Lambs (1991)</a></li><li><a href="/film/jurassic-world-fallen-kingdom-2018">Jurassic World: Fallen Kingdom (2018)</a></li><li><a href="/film/american-gangster-2007">American Gangster (2007)</a></li><li><a href="/film/wild-wild-west-1999">Wild Wild West (1999)</a></li><li><a href="/film/the-hills-have-eyes-2006">The Hills Have Eyes (2006)</a></li><li><a href="/film/flubber-1997">Flubber (1997)</a></li><li><a href="/film/evolution-2001">Evolution (2001)</a></li><li><a href="/film/big-game-2014">Big Game (2014)</a></li><li><a href="/film/the-report-2019">The Report (2019)</a></li><li><a href="/film/nowhere-to-run-1993">Nowhere to Run (1993)</a></li><li><a href="/film/bleed-for-this-2016">Bleed for This (2016)</a></li><li><a href="/film/little-boy-2015">Little Boy (2015)</a></li><li><a href="/film/mad-city-1997">Mad City (1997)</a></li><li><a href="/film/banshee-chapter-2013">Banshee Chapter (2013)</a></li><li><a href="/film/wonderland-2003">Wonderland (2003)</a></li><li><a href="/film/the-mangler-1995">The Mangler (1995)</a></li><li><a href="/film/a-single-shot-2013">A Single Shot (2013)</a></li><li><a href="/film/mr-monk-s-last-case-a-monk-movie-2023">Mr. Monk&#39;s Last Case: A Monk Movie (2023)</a></li><li><a href="/film/switchback-1997">Switchback (1997)</a></li><li><a href="/film/next-of-kin-1989">Next of Kin (1989)</a></li><li><a href="/film/the-truth-about-charlie-2002">The Truth About Charlie (2002)</a></li><li><a href="/film/betrayed-1988">Betrayed (1988)</a></li><li><a href="/film/bullet-1996">Bullet (1996)</a></li><li><a href="/film/bottom-of-the-world-2017">Bottom of the World (2017)</a></li><li><a href="/film/a-violent-separation-2019">A Violent Separation (2019)</a></li><li><a href="/film/death-train-1993">Death Train (1993)</a></li><li><a href="/film/the-last-outlaw-1993">The Last Outlaw (1993)</a></li><li><a href="/film/gutshot-straight-2014">Gutshot Straight (2014)</a></li></ul></div></div>

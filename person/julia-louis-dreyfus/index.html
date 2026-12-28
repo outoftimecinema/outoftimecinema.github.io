@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Julia Louis-Dreyfus</bdi></h1><p>17 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/a-bug-s-life-1998">A Bug&#39;s Life (1998)</a></li><li><a href="/film/black-panther-wakanda-forever-2022">Black Panther: Wakanda Forever (2022)</a></li><li><a href="/film/onward-2020">Onward (2020)</a></li><li><a href="/film/thunderbolts-2025">Thunderbolts* (2025)</a></li><li><a href="/film/the-sheep-detectives-2026">The Sheep Detectives (2026)</a></li><li><a href="/film/planes-2013">Planes (2013)</a></li><li><a href="/film/enough-said-2013">Enough Said (2013)</a></li><li><a href="/film/you-people-2023">You People (2023)</a></li><li><a href="/film/downhill-2020">Downhill (2020)</a></li><li><a href="/film/fathers-day-1997">Fathers&#39; Day (1997)</a></li><li><a href="/film/north-1994">North (1994)</a></li><li><a href="/film/troll-1986">Troll (1986)</a></li><li><a href="/film/you-hurt-my-feelings-2023">You Hurt My Feelings (2023)</a></li><li><a href="/film/animal-farm-1999">Animal Farm (1999)</a></li><li><a href="/film/naqoyqatsi-2002">Naqoyqatsi (2002)</a></li><li><a href="/film/tuesday-2024">Tuesday (2024)</a></li><li><a href="/film/jack-the-bear-1993">Jack the Bear (1993)</a></li></ul></div></div>

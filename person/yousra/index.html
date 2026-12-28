@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Yousra</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-yacoubian-building-2006">The Yacoubian Building (2006)</a></li><li><a href="/film/terrorism-and-kebab-1992">Terrorism and Kebab (1992)</a></li><li><a href="/film/a-cultural-film-2000">A Cultural Film (2000)</a></li><li><a href="/film/sons-of-rizk-2-return-of-the-lions-of-the-land-2019">Sons of Rizk 2: Return of the Lions of the Land (2019)</a></li><li><a href="/film/bobbos-2009">Bobbos (2009)</a></li><li><a href="/film/18-days-2011">18 Days (2011)</a></li><li><a href="/film/the-emigrant-1994">The Emigrant (1994)</a></li><li><a href="/film/the-blood-of-the-innocent-2005">The Blood of the Innocent (2005)</a></li><li><a href="/film/his-excellency-the-minister-2002">His Excellency the Minister (2002)</a></li><li><a href="/film/a-message-to-the-governor-1998">A Message to the Governor (1998)</a></li><li><a href="/film/alexandria-again-and-forever-1989">Alexandria Again and Forever (1989)</a></li><li><a href="/film/an-egyptian-story-1982">An Egyptian Story (1982)</a></li><li><a href="/film/the-devil-s-island-1990">The Devil&#39;s Island (1990)</a></li><li><a href="/film/at-the-minister-s-door-1982">At the Minister&#39;s Door (1982)</a></li><li><a href="/film/karakon-on-the-street-1986">Karakon On The Street (1986)</a></li><li><a href="/film/alexandria-new-york-2004">Alexandria... New York (2004)</a></li><li><a href="/film/game-over-2012">Game Over (2012)</a></li><li><a href="/film/the-beginning-1986">The Beginning (1986)</a></li><li><a href="/film/the-forgotten-1993">The Forgotten (1993)</a></li><li><a href="/film/the-fair-1989">The Fair (1989)</a></li><li><a href="/film/smart-but-stupid-1980">Smart but Stupid (1980)</a></li><li><a href="/film/mercedes-1993">Mercedes (1993)</a></li><li><a href="/film/shekko-2024">Shekko (2024)</a></li><li><a href="/film/the-city-1999">The City (1999)</a></li><li><a href="/film/the-shepherd-and-the-women-1991">The Shepherd and the Women (1991)</a></li><li><a href="/film/the-talisman-1987">The Talisman (1987)</a></li><li><a href="/film/we-only-live-once-1981">We Only Live Once (1981)</a></li><li><a href="/film/darweesh-2025">Darweesh (2025)</a></li><li><a href="/film/a-warm-winter-night-1981">A Warm Winter Night (1981)</a></li><li><a href="/film/the-secret-session-1986">The Secret Session (1986)</a></li><li><a href="/film/the-vagabonds-1985">The Vagabonds (1985)</a></li><li><a href="/film/talking-about-love-2004">Talking About Love (2004)</a></li><li><a href="/film/alley-of-love-1983">Alley of Love (1983)</a></li><li><a href="/film/dantela-1998">Dantela (1998)</a></li><li><a href="/film/don-t-ask-me-who-i-am-1984">Don&#39;t Ask Me Who I Am (1984)</a></li><li><a href="/film/the-storm-2001">The Storm (2001)</a></li><li><a href="/film/young-men-dancing-over-the-fire-1978">Young men dancing over the fire (1978)</a></li><li><a href="/film/laughter-joy-work-and-love-1993">Laughter, Joy, Work and Love (1993)</a></li><li><a href="/film/let-s-dance-2006">Let&#39;s Dance (2006)</a></li><li><a href="/film/the-eid-night-2024">The Eid Night (2024)</a></li><li><a href="/film/the-hunger-1986">The Hunger (1986)</a></li><li><a href="/film/a-castle-in-the-air-1978">A Castle in the Air (1978)</a></li><li><a href="/film/a-lifetime-of-joy-2020">A Lifetime of Joy (2020)</a></li><li><a href="/film/an-affair-1996">An Affair (1996)</a></li><li><a href="/film/before-the-farewell-1986">Before the farewell (1986)</a></li><li><a href="/film/circle-of-doubt-1980">Circle of doubt (1980)</a></li><li><a href="/film/dilapidated-woman-1992">Dilapidated Woman (1992)</a></li><li><a href="/film/luck-oh-world-1982">Luck oh World (1982)</a></li><li><a href="/film/nightmare-1989">Nightmare (1989)</a></li><li><a href="/film/one-smile-is-enough-1978">One Smile Is Enough (1978)</a></li><li><a href="/film/revenge-1982">Revenge (1982)</a></li><li><a href="/film/the-crew-2018">The Crew (2018)</a></li><li><a href="/film/the-iland-s-devil-1978">The Iland&#39;s Devil (1978)</a></li><li><a href="/film/the-mushroom-1997">The Mushroom (1997)</a></li><li><a href="/film/the-path-of-remorse-1987">The Path of Remorse (1987)</a></li><li><a href="/film/under-20-lovers-1979">Under 20 Lovers (1979)</a></li><li><a href="/film/a-woman-unfortunately-1988">A Woman, Unfortunately (1988)</a></li><li><a href="/film/allaeiba-1987">Allaeiba (1987)</a></li><li><a href="/film/blood-on-pink-dress-1981">Blood on Pink Dress (1981)</a></li><li><a href="/film/days-of-anger-1989">Days Of Anger (1989)</a></li></ul></div></div>

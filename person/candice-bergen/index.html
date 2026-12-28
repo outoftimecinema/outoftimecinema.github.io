@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Candice Bergen</bdi></h1><p>26 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/miss-congeniality-2000">Miss Congeniality (2000)</a></li><li><a href="/film/bride-wars-2009">Bride Wars (2009)</a></li><li><a href="/film/gandhi-1982">Gandhi (1982)</a></li><li><a href="/film/sex-and-the-city-2008">Sex and the City (2008)</a></li><li><a href="/film/sweet-home-alabama-2002">Sweet Home Alabama (2002)</a></li><li><a href="/film/the-meyerowitz-stories-new-and-selected-2017">The Meyerowitz Stories (New and Selected) (2017)</a></li><li><a href="/film/book-club-2018">Book Club (2018)</a></li><li><a href="/film/view-from-the-top-2003">View from the Top (2003)</a></li><li><a href="/film/rules-don-t-apply-2016">Rules Don&#39;t Apply (2016)</a></li><li><a href="/film/the-women-2008">The Women (2008)</a></li><li><a href="/film/the-in-laws-2003">The In-Laws (2003)</a></li><li><a href="/film/let-them-all-talk-2020">Let Them All Talk (2020)</a></li><li><a href="/film/the-sand-pebbles-1966">The Sand Pebbles (1966)</a></li><li><a href="/film/a-merry-friggin-christmas-2014">A Merry Friggin&#39; Christmas (2014)</a></li><li><a href="/film/carnal-knowledge-1971">Carnal Knowledge (1971)</a></li><li><a href="/film/soldier-blue-1970">Soldier Blue (1970)</a></li><li><a href="/film/book-club-the-next-chapter-2023">Book Club: The Next Chapter (2023)</a></li><li><a href="/film/the-wind-and-the-lion-1975">The Wind and the Lion (1975)</a></li><li><a href="/film/bite-the-bullet-1975">Bite the Bullet (1975)</a></li><li><a href="/film/inequality-for-all-2013">Inequality for All (2013)</a></li><li><a href="/film/the-domino-principle-1977">The Domino Principle (1977)</a></li><li><a href="/film/the-hunting-party-1971">The Hunting Party (1971)</a></li><li><a href="/film/starting-over-1979">Starting Over (1979)</a></li><li><a href="/film/beautiful-twisted-2015">Beautiful &amp; Twisted (2015)</a></li><li><a href="/film/as-they-made-us-2022">As They Made Us (2022)</a></li><li><a href="/film/stick-1985">Stick (1985)</a></li></ul></div></div>

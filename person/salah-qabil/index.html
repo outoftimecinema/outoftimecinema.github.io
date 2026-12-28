@@ -4,10 +4,12 @@
     <meta charset="utf-8">
     
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0B121B">
+    <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
          start. Warming the connection while the page is still parsing takes
          that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
 
@@ -30,15 +32,35 @@
     <script type="module" crossorigin src="/assets/app.js"></script>
     <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="stylesheet" href="/static-page.css">
+<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
          built, then it fades out. Inline and dependency-free so it appears
          before the bundle, and the service worker serves this same HTML for a
          navigation, so an installed app shows it offline too. -->
-    <div id="cb-splash" aria-hidden="true">
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
       <img src="/splash-mark.png" alt="" width="104" height="104">
     </div>
+    
     
     
     <div id="root"><div id="cb-facts" style="grid-template-columns:1fr"><h1><bdi>Salah Qabil</bdi></h1><p>60 films in the Out of Time Cinema catalogue.</p><h2>Films</h2><ul class="cb-plain"><li><a href="/film/the-nobody-1984">The Nobody (1984)</a></li><li><a href="/film/hero-of-paper-1988">Hero of Paper (1988)</a></li><li><a href="/film/the-sparrow-1972">The Sparrow (1972)</a></li><li><a href="/film/highly-dangerous-man-1991">Highly Dangerous Man (1991)</a></li><li><a href="/film/the-dancer-the-politician-1990">The Dancer &amp; the Politician (1990)</a></li><li><a href="/film/the-night-of-fatima-s-arrest-1984">The Night Of Fatima&#39;s Arrest (1984)</a></li><li><a href="/film/a-slam-dunk-1987">A Slam Dunk (1987)</a></li><li><a href="/film/alley-of-the-pestle-1963">Alley of The Pestle (1963)</a></li><li><a href="/film/we-re-all-thieves-my-dear-1989">We&#39;re All Thieves, My Dear (1989)</a></li><li><a href="/film/a-song-on-the-passage-1972">A Song on the Passage (1972)</a></li><li><a href="/film/nahr-al-khoof-1988">Nahr Al Khoof (1988)</a></li><li><a href="/film/al-alamein-1965">Al-Alamein (1965)</a></li><li><a href="/film/al-harafish-1986">Al-Harafish (1986)</a></li><li><a href="/film/the-yemen-revolution-1966">The Yemen Revolution (1966)</a></li><li><a href="/film/we-don-t-sow-the-thorns-1970">We Don&#39;t Sow the Thorns (1970)</a></li><li><a href="/film/13-lies-1977">13 lies (1977)</a></li><li><a href="/film/assassination-of-a-teacher-1988">Assassination of a Teacher (1988)</a></li><li><a href="/film/between-two-palaces-1964">Between Two Palaces (1964)</a></li><li><a href="/film/dilapidated-woman-1992">Dilapidated Woman (1992)</a></li><li><a href="/film/donia-abdul-gabbar-1992">Donia Abdul Gabbar (1992)</a></li><li><a href="/film/el-madbah-1985">El Madbah (1985)</a></li><li><a href="/film/harib-min-al-ayyam-1965">Harib min Al-Ayyam (1965)</a></li><li><a href="/film/heya-wil-regal-1965">Heya Wil Regal (1965)</a></li><li><a href="/film/the-iron-lady-1987">The Iron Lady (1987)</a></li><li><a href="/film/the-mountain-1965">The Mountain (1965)</a></li><li><a href="/film/the-scorpion-1990">The Scorpion (1990)</a></li><li><a href="/film/what-the-heart-wants-1996">What the Heart Wants (1996)</a></li><li><a href="/film/a-very-windy-day-1984">A Very Windy Day (1984)</a></li><li><a href="/film/a-woman-from-cairo-1973">A Woman from Cairo (1973)</a></li><li><a href="/film/al-aseel-1973">Al Aseel (1973)</a></li><li><a href="/film/al-lo-ba-al-qazera-1993">Al lo&#39;ba Al Qazera (1993)</a></li><li><a href="/film/al-shaytan-wal-kharif-1972">Al Shaytan wal Kharif (1972)</a></li><li><a href="/film/al-erhab-1989">Al-Erhab (1989)</a></li><li><a href="/film/al-mufsdoon-1991">Al-Mufsdoon (1991)</a></li><li><a href="/film/boy-girl-and-the-devil-1971">Boy, Girl And the Devil (1971)</a></li><li><a href="/film/crystal-1993">Crystal (1993)</a></li><li><a href="/film/dalal-al-masria-1970">Dalal Al-Masria (1970)</a></li><li><a href="/film/darb-al-bahlawan-1992">Darb al-Bahlawan (1992)</a></li><li><a href="/film/dhiaab-ealaa-altariq-1972">Dhiaab ealaa altariq (1972)</a></li><li><a href="/film/eimra-mutlaqa-1986">Eimra mutlaqa (1986)</a></li><li><a href="/film/el-agooz-wil-baltagi-1989">El Agooz Wil Baltagi (1989)</a></li><li><a href="/film/el-ghufran-1971">El Ghufran (1971)</a></li><li><a href="/film/eshtibah-1991">Eshtibah (1991)</a></li><li><a href="/film/forbidden-wife-1991">Forbidden Wife (1991)</a></li><li><a href="/film/laughter-play-and-music-1991">Laughter, Play and Music (1991)</a></li><li><a href="/film/license-to-kill-1991">License to Kill (1991)</a></li><li><a href="/film/nannousah-1992">Nannousah (1992)</a></li><li><a href="/film/nothing-matters-1975">Nothing Matters (1975)</a></li><li><a href="/film/oh-the-wonders-of-time-1974">Oh The wonders of time (1974)</a></li><li><a href="/film/one-last-night-of-love-1972">One last night of love (1972)</a></li><li><a href="/film/ossfour-laho-anyab-1987">Ossfour Laho Anyab (1987)</a></li><li><a href="/film/police-demons-1992">Police demons (1992)</a></li><li><a href="/film/samiha-badran-s-case-1990">Samiha Badran&#39;s Case (1990)</a></li><li><a href="/film/scorpions-hill-1985">Scorpions&#39; Hill (1985)</a></li><li><a href="/film/shahd-al-maleka-1985">Shahd Al-Maleka (1985)</a></li><li><a href="/film/snakes-passion-1988">Snakes Passion (1988)</a></li><li><a href="/film/the-accused-1992">The accused (1992)</a></li><li><a href="/film/the-circle-of-revenge-1976">The Circle of Revenge (1976)</a></li><li><a href="/film/the-dancer-and-the-jailer-1992">The Dancer and the Jailer (1992)</a></li><li><a href="/film/the-divorcees-1975">The Divorcees (1975)</a></li></ul></div></div>
