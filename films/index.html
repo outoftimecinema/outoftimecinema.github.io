@@ -1,20 +1,144 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Search · Out of Time Cinema</title>
-<!-- The catalogue page is gone. This stub exists so an old link or a bookmark to
-     /films lands on search instead of the 404 page: a meta refresh for anything
-     that does not run scripts, and a replace for anything that does, so the stub
-     never stays in the history. No app shell and no catalogue markup here. -->
-<link rel="canonical" href="https://outoftimecinema.github.io/search">
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <script>
+      (function(){try{
+        try{ if('cywaxpjbdmrjedccaqql' && localStorage.getItem('sb-cywaxpjbdmrjedccaqql-auth-token')) return; }catch(_){}
+        var c=["/assets/chunk-PublicCatalogue-CEpdzasZ.js","/assets/chunk-CardTap-CO0v1oqf.js","/assets/chunk-ShowsCatalogue-Bd0ey4im.js","/assets/chunk-use-shows-C-P2fmMg.js","/assets/chunk-next-episode-Ckhnrl83.js","/assets/chunk-FilmSocial-Dk0vYTSG.js","/assets/chunk-UserText-CV5P289I.js","/assets/chunk-Credits-BP9tNWN0.js","/assets/chunk-FilmGrid-BsPTdLIz.js","/assets/chunk-Portrait-C2B3iq6T.js","/assets/chunk-entity-slug-l0Y7wYTy.js","/assets/chunk-public-tiles-DCLXbgl6.js","/assets/chunk-poster-map-4_hAYytj.js","/assets/chunk-backdrops-CUV2cuPc.js","/assets/chunk-Directors-BIakMggx.js","/assets/chunk-title-order-CvuXTKvt.js"];
+        for(var i=0;i<c.length;i++){var l=document.createElement('link');l.rel='modulepreload';l.crossOrigin='';l.href=c[i];document.head.appendChild(l);}
+        var j=function(u){return fetch(u,{credentials:'omit'}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});};
+        window.__notesBoot={meta:j('/browse/meta.json'),shard0:j('/browse/title/0.json')};
+      }catch(_){}})();
+    </script>
+    <script>
+      // The document's own lang and dir are the default frame. This used to also
+      // delete notes.lang.cache to force it, which silently threw away the
+      // language a reader had chosen in settings - the key is the reader's, not
+      // the shell's, so it is only ever read here.
+      (function () {
+        try {
+          var e = document.documentElement;
+          e.lang = e.lang || 'en';
+          e.dir = e.dir || 'ltr';
+        } catch (_) {}
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#ffffff">
+    <!-- The first account request pays DNS, TLS and the API gateway's cold
+         start. Warming the connection while the page is still parsing takes
+         that off the sign-in path, which is where a cold load was slowest. -->
+    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
+    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
+
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Out of Time Cinema | Film catalogue</title>
+<meta name="description" content="Browse the Out of Time Cinema film catalogue. Search by title or director, and read about each film, its cast and its year.">
 <meta name="robots" content="noindex,follow">
-<meta http-equiv="refresh" content="0; url=/search">
-<script>location.replace('/search');</script>
-<style>html,body{margin:0;height:100%;background:#ffffff;color:#111111;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}body{display:grid;place-items:center}a{color:#2070C0}</style>
-<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
+<meta property="og:site_name" content="Out of Time Cinema">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Out of Time Cinema | Film catalogue">
+<meta property="og:description" content="Browse the Out of Time Cinema film catalogue. Search by title or director, and read about each film, its cast and its year.">
+<meta name="twitter:title" content="Out of Time Cinema | Film catalogue">
+<meta name="twitter:description" content="Browse the Out of Time Cinema film catalogue. Search by title or director, and read about each film, its cast and its year.">
+<link rel="canonical" href="https://outoftimecinema.github.io/films/">
+<meta property="og:url" content="https://outoftimecinema.github.io/films/">
+<meta property="og:image" content="https://outoftimecinema.github.io/share-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Out of Time Cinema | Film catalogue">
+<meta name="twitter:image" content="https://outoftimecinema.github.io/share-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"CollectionPage","name":"كتالوج الأفلام","url":"https://outoftimecinema.github.io/films/","description":"Browse the Out of Time Cinema film catalogue. Search by title or director, and read about each film, its cast and its year.","isPartOf":{"@type":"WebSite","name":"Out of Time Cinema","url":"https://outoftimecinema.github.io/"}}</script>
+
+    <style>html,body{margin:0;min-height:100%;background:#ffffff}
+#notes-boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#ffffff;color:#111;font-family:system-ui,sans-serif}
+#notes-boot strong{font-size:34px;line-height:1} #notes-boot strong i{color:#ff3b52;font-style:normal}
+#notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
+#notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
+    </style>
+    <link rel="modulepreload" crossorigin href="/assets/app.js">
+    <script type="module" crossorigin src="/assets/app.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app.css">
+  <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link rel="dns-prefetch" href="https://image.tmdb.org">
 </head>
-<body><p><a href="/search">Search the films</a></p></body>
+  <body>
+    <!-- Launch screen: the brand mark over the app while the first paint is
+         built, then it fades out. Inline and dependency-free so it appears
+         before the bundle, and the service worker serves this same HTML for a
+         navigation, so an installed app shows it offline too. -->
+    <!-- The header a crawler and a no-JS reader get. It is the same markup and
+         the same classes the app's own public header uses, so it inherits the
+         same look, and it is a sibling of #root so React never touches it. The
+         rule in style.css hides it the instant the app's .cb-app exists, which is
+         the same style recalculation that paints the app's own header - so it
+         never shows twice and never moves. -->
+    <header class="cb-auth-header cb-static-header" style="min-height:68px">
+      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
+      <nav class="cb-pub-nav" aria-label="Site links">
+        <a class="cb-pub-link" href="/">Home</a>
+        <a class="cb-pub-link" href="/films/">Films</a>
+        <a class="cb-pub-link" href="/shows/">Series</a>
+        <a class="cb-pub-link" href="/search/">Search</a>
+        <a class="cb-pub-link" href="/directors/">Directors</a>
+        <a class="cb-pub-link" href="/about/">About</a>
+      </nav>
+    </header>
+    <div id="cb-splash" aria-hidden="true" hidden>
+      <img src="/splash-mark.png" alt="" width="104" height="104">
+    </div>
+    <style>
+      #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
+      #cb-splash.is-done{opacity:0;pointer-events:none}
+      #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
+      /* With scripts off nothing ever removes the splash, so a no-JS reader got
+         a 104px mark sitting above the page for good. */
+      .cb-static-header{position:sticky;top:0;z-index:40}
+    </style>
+    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
+    <script>
+      (function () {
+        // Shown only if scripts run: with JavaScript off the splash would never
+        // be taken away, so it must not be there in the first place.
+        var sp = document.getElementById('cb-splash');
+        if (sp) sp.hidden = false;
+        window.__cbSplashDone = function () {
+          var s = document.getElementById('cb-splash');
+          if (!s || s.className.indexOf('is-done') !== -1) return;
+          s.className += ' is-done';
+          setTimeout(function () { if (s && s.parentNode) s.parentNode.removeChild(s); }, 400);
+        };
+        setTimeout(window.__cbSplashDone, 4000);
+      })();
+    </script>
+    <div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
+    <script>
+      // A confirmation link lands on this site with the result in the address
+      // hash, and the app's auth client consumes that hash as soon as it loads.
+      // Keep a copy first so the site can say what happened - confirmed, or the
+      // link was already used - instead of silently dropping the person into a
+      // page with no explanation.
+      (function () {
+        try {
+          var h = location.hash;
+          if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
+        } catch (e) { /* private mode */ }
+      })();
+    </script>
+    <!-- Boot guard: a classic script, not a module, so it runs even when the
+         bundle never does. See public/boot-guard.js. -->
+    <script src="/boot-guard.js?v=1" defer></script>
+  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><section><h1>Film catalogue</h1><ul><li><a href="/film/the-godfather-1972"><bdi>The Godfather (1972)</bdi></a></li><li><a href="/film/the-godfather-part-ii-1974"><bdi>The Godfather Part II (1974)</bdi></a></li><li><a href="/film/the-godfather-part-iii-1990"><bdi>The Godfather Part III (1990)</bdi></a></li><li><a href="/film/apocalypse-now-1979"><bdi>Apocalypse Now (1979)</bdi></a></li><li><a href="/film/the-conversation-1974"><bdi>The Conversation (1974)</bdi></a></li><li><a href="/film/taxi-driver-1976"><bdi>Taxi Driver (1976)</bdi></a></li><li><a href="/film/alexandria-new-york-2004"><bdi>Alexandria... New York (2004)</bdi></a></li><li><a href="/film/bobbos-2009"><bdi>Bobbos (2009)</bdi></a></li><li><a href="/film/asmaa-2011"><bdi>Asmaa (2011)</bdi></a></li><li><a href="/film/3000-nights-2015"><bdi>3000 Nights (2015)</bdi></a></li><li><a href="/film/bye-bye-tiberias-2023"><bdi>Bye Bye Tiberias (2023)</bdi></a></li><li><a href="/film/chronicle-of-a-disappearance-1996"><bdi>Chronicle of a Disappearance (1996)</bdi></a></li><li><a href="/film/eyes-of-a-thief-2014"><bdi>Eyes of a Thief (2014)</bdi></a></li><li><a href="/film/raging-bull-1980"><bdi>Raging Bull (1980)</bdi></a></li><li><a href="/film/goodfellas-1990"><bdi>Goodfellas (1990)</bdi></a></li><li><a href="/film/the-irishman-2019"><bdi>The Irishman (2019)</bdi></a></li><li><a href="/film/mean-streets-1973"><bdi>Mean Streets (1973)</bdi></a></li><li><a href="/film/the-departed-2006"><bdi>The Departed (2006)</bdi></a></li><li><a href="/film/the-wolf-of-wall-street-2013"><bdi>The Wolf of Wall Street (2013)</bdi></a></li><li><a href="/film/hugo-2011"><bdi>Hugo (2011)</bdi></a></li><li><a href="/film/silence-2016"><bdi>Silence (2016)</bdi></a></li><li><a href="/film/pulp-fiction-1994"><bdi>Pulp Fiction (1994)</bdi></a></li><li><a href="/film/reservoir-dogs-1992"><bdi>Reservoir Dogs (1992)</bdi></a></li><li><a href="/film/jackie-brown-1997"><bdi>Jackie Brown (1997)</bdi></a></li><li><a href="/film/kill-bill-volume-1-2003"><bdi>Kill Bill: Volume 1 (2003)</bdi></a></li><li><a href="/film/inglourious-basterds-2009"><bdi>Inglourious Basterds (2009)</bdi></a></li><li><a href="/film/django-unchained-2012"><bdi>Django Unchained (2012)</bdi></a></li><li><a href="/film/once-upon-a-time-in-hollywood-2019"><bdi>Once Upon a Time in Hollywood (2019)</bdi></a></li><li><a href="/film/death-proof-2007"><bdi>Death Proof (2007)</bdi></a></li><li><a href="/film/the-hateful-eight-2015"><bdi>The Hateful Eight (2015)</bdi></a></li><li><a href="/film/2001-a-space-odyssey-1968"><bdi>2001: A Space Odyssey (1968)</bdi></a></li><li><a href="/film/a-clockwork-orange-1971"><bdi>A Clockwork Orange (1971)</bdi></a></li><li><a href="/film/the-shining-1980"><bdi>The Shining (1980)</bdi></a></li><li><a href="/film/full-metal-jacket-1987"><bdi>Full Metal Jacket (1987)</bdi></a></li><li><a href="/film/eyes-wide-shut-1999"><bdi>Eyes Wide Shut (1999)</bdi></a></li><li><a href="/film/barry-lyndon-1975"><bdi>Barry Lyndon (1975)</bdi></a></li><li><a href="/film/paths-of-glory-1957"><bdi>Paths of Glory (1957)</bdi></a></li><li><a href="/film/dr-strangelove-1964"><bdi>Dr. Strangelove (1964)</bdi></a></li><li><a href="/film/lolita-1962"><bdi>Lolita (1962)</bdi></a></li><li><a href="/film/the-killing-1956"><bdi>The Killing (1956)</bdi></a></li><li><a href="/film/alien-1979"><bdi>Alien (1979)</bdi></a></li><li><a href="/film/aliens-1986"><bdi>Aliens (1986)</bdi></a></li><li><a href="/film/blade-runner-1982"><bdi>Blade Runner (1982)</bdi></a></li><li><a href="/film/blade-runner-2049-2017"><bdi>Blade Runner 2049 (2017)</bdi></a></li><li><a href="/film/gladiator-2000"><bdi>Gladiator (2000)</bdi></a></li><li><a href="/film/the-martian-2015"><bdi>The Martian (2015)</bdi></a></li><li><a href="/film/kingdom-of-heaven-2005"><bdi>Kingdom of Heaven (2005)</bdi></a></li><li><a href="/film/black-hawk-down-2001"><bdi>Black Hawk Down (2001)</bdi></a></li><li><a href="/film/prometheus-2012"><bdi>Prometheus (2012)</bdi></a></li><li><a href="/film/thelma-louise-1991"><bdi>Thelma &amp; Louise (1991)</bdi></a></li><li><a href="/film/jaws-1975"><bdi>Jaws (1975)</bdi></a></li><li><a href="/film/close-encounters-of-the-third-kind-1977"><bdi>Close Encounters of the Third Kind (1977)</bdi></a></li><li><a href="/film/e-t-the-extra-terrestrial-1982"><bdi>E.T. the Extra-Terrestrial (1982)</bdi></a></li><li><a href="/film/raiders-of-the-lost-ark-1981"><bdi>Raiders of the Lost Ark (1981)</bdi></a></li><li><a href="/film/jurassic-park-1993"><bdi>Jurassic Park (1993)</bdi></a></li><li><a href="/film/schindler-s-list-1993"><bdi>Schindler&#39;s List (1993)</bdi></a></li><li><a href="/film/saving-private-ryan-1998"><bdi>Saving Private Ryan (1998)</bdi></a></li><li><a href="/film/munich-2005"><bdi>Munich (2005)</bdi></a></li><li><a href="/film/lincoln-2012"><bdi>Lincoln (2012)</bdi></a></li><li><a href="/film/catch-me-if-you-can-2002"><bdi>Catch Me If You Can (2002)</bdi></a></li></ul></section></noscript>
+</body>
 </html>
