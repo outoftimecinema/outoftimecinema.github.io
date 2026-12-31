@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,8 +10,7 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <script>
+    </script><script>
       // Reduce motion, before the first paint. The preference lives in the diary
       // storage the app keeps in localStorage, and the bundle is not running yet,
       // so it is read here - otherwise a cold load shows a page that moves and
@@ -36,41 +31,7 @@
           if (off) document.documentElement.classList.add('motion-off');
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Out of Time Cinema | your film diary</title>
-<meta name="description" content="Out of Time Cinema, your film diary: discover films, log what you watch, and keep your ratings and reviews.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Out of Time Cinema | your film diary">
-<meta property="og:description" content="Out of Time Cinema, your film diary: discover films, log what you watch, and keep your ratings and reviews.">
-<meta name="twitter:title" content="Out of Time Cinema | your film diary">
-<meta name="twitter:description" content="Out of Time Cinema, your film diary: discover films, log what you watch, and keep your ratings and reviews.">
-<link rel="canonical" href="https://outoftimecinema.github.io/">
-<meta property="og:url" content="https://outoftimecinema.github.io/">
-<meta property="og:image" content="https://outoftimecinema.github.io/share-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Out of Time Cinema | your film diary">
-<meta name="twitter:image" content="https://outoftimecinema.github.io/share-image.png">
-<meta name="twitter:card" content="summary_large_image">
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Out of Time Cinema | your film diary</title><meta name="description" content="Out of Time Cinema, your film diary: discover films, log what you watch, and keep your ratings and reviews."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="website"><meta property="og:title" content="Out of Time Cinema | your film diary"><meta property="og:description" content="Out of Time Cinema, your film diary: discover films, log what you watch, and keep your ratings and reviews."><meta name="twitter:title" content="Out of Time Cinema | your film diary"><meta name="twitter:description" content="Out of Time Cinema, your film diary: discover films, log what you watch, and keep your ratings and reviews."><link rel="canonical" href="https://outoftimecinema.github.io/"><meta property="og:url" content="https://outoftimecinema.github.io/"><meta property="og:image" content="https://outoftimecinema.github.io/share-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Out of Time Cinema | your film diary"><meta name="twitter:image" content="https://outoftimecinema.github.io/share-image.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"WebSite","name":"Out of Time Cinema","url":"https://outoftimecinema.github.io/","description":"Out of Time Cinema, your film diary: discover films, log what you watch, and keep your ratings and reviews.","inLanguage":["ar","en"]}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -79,49 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app-CIZPe7b4.js">
-    <script type="module" crossorigin src="/assets/app-CIZPe7b4.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app-DWonulz3.css">
-  <link rel="preload" as="image" href="/assets/welcome-cover.jpg" fetchpriority="high">
-<link rel="preconnect" href="https://image.tmdb.org" crossorigin>
-<link rel="dns-prefetch" href="https://image.tmdb.org">
-</head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app-CIZPe7b4.js"><script type="module" crossorigin src="/assets/app-CIZPe7b4.js"></script><link rel="stylesheet" crossorigin href="/assets/app-DWonulz3.css"><link rel="preload" as="image" href="/assets/welcome-cover.jpg" fetchpriority="high"><link rel="preconnect" href="https://image.tmdb.org" crossorigin></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -135,14 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="root"><div id="cb-static" class="cb-static-home">
-<h1>Out of Time Cinema</h1>
-<p>Track films you've watched. Save those you want to see. Tell your friends what is good.</p>
-<section><h2>Films</h2><ul><li><a href="/film/avengers-doomsday-2026/"><img src="https://image.tmdb.org/t/p/w185/jzPwsojjFStf5lR5Nm07w2hH56G.jpg" alt="Avengers: Doomsday" width="92" height="138" loading="lazy"><bdi>Avengers: Doomsday</bdi></a></li><li><a href="/film/dune-part-three-2026/"><img src="https://image.tmdb.org/t/p/w185/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg" alt="Dune: Part Three" width="92" height="138" loading="lazy"><bdi>Dune: Part Three</bdi></a></li><li><a href="/film/the-hunger-games-sunrise-on-the-reaping-2026/"><img src="https://image.tmdb.org/t/p/w185/5ffVOGY3x3Sn3jovzvycJeizpks.jpg" alt="The Hunger Games: Sunrise on the Reaping" width="92" height="138" loading="lazy"><bdi>The Hunger Games: Sunrise on the Reaping</bdi></a></li><li><a href="/film/digger-2026/"><img src="https://image.tmdb.org/t/p/w185/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg" alt="Digger" width="92" height="138" loading="lazy"><bdi>Digger</bdi></a></li><li><a href="/film/ebenezer-2026/"><img src="https://image.tmdb.org/t/p/w185/qkaHqrtTois7OdnBDQ79q1aqeml.jpg" alt="Ebenezer" width="92" height="138" loading="lazy"><bdi>Ebenezer</bdi></a></li><li><a href="/film/the-further-mis-adventures-of-cliff-booth-2026/"><img src="https://image.tmdb.org/t/p/w185/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg" alt="The Further Mis-Adventures of Cliff Booth" width="92" height="138" loading="lazy"><bdi>The Further Mis-Adventures of Cliff Booth</bdi></a></li><li><a href="/film/the-odyssey-2026/"><img src="https://image.tmdb.org/t/p/w185/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg" alt="The Odyssey" width="92" height="138" loading="lazy"><bdi>The Odyssey</bdi></a></li><li><a href="/film/spider-man-brand-new-day-2026/"><img src="https://image.tmdb.org/t/p/w185/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg" alt="Spider-Man: Brand New Day" width="92" height="138" loading="lazy"><bdi>Spider-Man: Brand New Day</bdi></a></li><li><a href="/film/ghost-soldier-2026/"><img src="https://image.tmdb.org/t/p/w185/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg" alt="Ghost Soldier" width="92" height="138" loading="lazy"><bdi>Ghost Soldier</bdi></a></li><li><a href="/film/focker-in-law-2026/"><img src="https://image.tmdb.org/t/p/w185/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg" alt="Focker In-Law" width="92" height="138" loading="lazy"><bdi>Focker In-Law</bdi></a></li><li><a href="/film/ray-gunn-2026/"><img src="https://image.tmdb.org/t/p/w185/pyb6DQQvjLvHPd7IgSFATYJYlcv.jpg" alt="Ray Gunn" width="92" height="138" loading="lazy"><bdi>Ray Gunn</bdi></a></li><li><a href="/film/club-kid-2026/"><img src="https://image.tmdb.org/t/p/w185/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg" alt="Club Kid" width="92" height="138" loading="lazy"><bdi>Club Kid</bdi></a></li></ul></section><section><h2>FilmOfDay</h2><ul><li><a href="/film/interstellar-2014/"><img src="https://image.tmdb.org/t/p/w185/1pnigkWWy8W032o9TKDneBa3eVK.jpg" alt="Interstellar" width="92" height="138" loading="lazy"><bdi>Interstellar</bdi></a></li><li><a href="/film/star-trek-into-darkness-2013/"><img src="https://image.tmdb.org/t/p/w185/Aim3kVNh1MPIxPEFeJrl9e9Uf1a.jpg" alt="Star Trek Into Darkness" width="92" height="138" loading="lazy"><bdi>Star Trek Into Darkness</bdi></a></li><li><a href="/film/ender-s-game-2013/"><img src="https://image.tmdb.org/t/p/w185/pVcRI5YKnkkgaAD876jBeKb189d.jpg" alt="Ender's Game" width="92" height="138" loading="lazy"><bdi>Ender's Game</bdi></a></li><li><a href="/film/dirty-grandpa-2016/"><img src="https://image.tmdb.org/t/p/w185/k0Lz1TfSlbcQthQKYGwE7blDfwN.jpg" alt="Dirty Grandpa" width="92" height="138" loading="lazy"><bdi>Dirty Grandpa</bdi></a></li><li><a href="/film/big-eyes-2014/"><img src="https://image.tmdb.org/t/p/w185/203HAjJcLMl7xThcTqZx4zmEGcV.jpg" alt="Big Eyes" width="92" height="138" loading="lazy"><bdi>Big Eyes</bdi></a></li><li><a href="/film/the-darkest-minds-2018/"><img src="https://image.tmdb.org/t/p/w185/8NdQneXBYVbBKt81bFhXiyThe0h.jpg" alt="The Darkest Minds" width="92" height="138" loading="lazy"><bdi>The Darkest Minds</bdi></a></li><li><a href="/film/spy-kids-2-the-island-of-lost-dreams-2002/"><img src="https://image.tmdb.org/t/p/w185/z8pfWCk6SlxxDLXXQdUHdxF5dwJ.jpg" alt="Spy Kids 2: The Island of Lost Dreams" width="92" height="138" loading="lazy"><bdi>Spy Kids 2: The Island of Lost Dreams</bdi></a></li><li><a href="/film/the-worst-person-in-the-world-2021/"><img src="https://image.tmdb.org/t/p/w185/1NxGNQchGBTHXJ6RShLY1IlZqWn.jpg" alt="The Worst Person in the World" width="92" height="138" loading="lazy"><bdi>The Worst Person in the World</bdi></a></li><li><a href="/film/clear-and-present-danger-1994/"><img src="https://image.tmdb.org/t/p/w185/6xTM8FPxrLRYwz6I3fqtwh7xybs.jpg" alt="Clear and Present Danger" width="92" height="138" loading="lazy"><bdi>Clear and Present Danger</bdi></a></li><li><a href="/film/westworld-1973/"><img src="https://image.tmdb.org/t/p/w185/qNt29HzxwZ4jGTgSRxdA34ino9Q.jpg" alt="Westworld" width="92" height="138" loading="lazy"><bdi>Westworld</bdi></a></li><li><a href="/film/karate-kid-legends-2025/"><img src="https://image.tmdb.org/t/p/w185/c90Lt7OQGsOmhv6x4JoFdoHzw5l.jpg" alt="Karate Kid: Legends" width="92" height="138" loading="lazy"><bdi>Karate Kid: Legends</bdi></a></li><li><a href="/film/secret-obsession-2019/"><img src="https://image.tmdb.org/t/p/w185/iKMeE6oYzBVzhA6xLGb8PPWEruF.jpg" alt="Secret Obsession" width="92" height="138" loading="lazy"><bdi>Secret Obsession</bdi></a></li></ul></section><section><h2>Series</h2><ul><li><a href="/show/dexter-resurrection-2025/"><img src="https://image.tmdb.org/t/p/w185/o2Oyi3boT100bY5kCP4MBiTeetO.jpg" alt="Dexter: Resurrection" width="92" height="138" loading="lazy"><bdi>Dexter: Resurrection</bdi></a></li><li><a href="/show/eshref-tek-2026/"><img src="https://image.tmdb.org/t/p/w185/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg" alt="Eshref Tek" width="92" height="138" loading="lazy"><bdi>Eshref Tek</bdi></a></li><li><a href="/show/signal-2016/"><img src="https://image.tmdb.org/t/p/w185/9icDiP3TCTade5zGO6BizxaIp1o.jpg" alt="Signal" width="92" height="138" loading="lazy"><bdi>Signal</bdi></a></li><li><a href="/show/emily-in-paris-2020/"><img src="https://image.tmdb.org/t/p/w185/c0bkO416OU7YGdOFktk45H8REgL.jpg" alt="Emily in Paris" width="92" height="138" loading="lazy"><bdi>Emily in Paris</bdi></a></li><li><a href="/show/stick-2025/"><img src="https://image.tmdb.org/t/p/w185/3zkHz1s4PpukMJRs3npzbGK10iV.jpg" alt="Stick" width="92" height="138" loading="lazy"><bdi>Stick</bdi></a></li><li><a href="/show/12-12-12-2026/"><img src="https://image.tmdb.org/t/p/w185/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg" alt="12 12 12" width="92" height="138" loading="lazy"><bdi>12 12 12</bdi></a></li><li><a href="/show/nocturne-2026/"><img src="https://image.tmdb.org/t/p/w185/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg" alt="Nocturne" width="92" height="138" loading="lazy"><bdi>Nocturne</bdi></a></li><li><a href="/show/black-clover-2017/"><img src="https://image.tmdb.org/t/p/w185/uZUtoVChBGhNj9OfrM2LYpwBm8E.jpg" alt="Black Clover" width="92" height="138" loading="lazy"><bdi>Black Clover</bdi></a></li><li><a href="/show/the-are-murders-2025/"><img src="https://image.tmdb.org/t/p/w185/9hUh2yK71us4uO3cKeDq9ONu69.jpg" alt="The Åre Murders" width="92" height="138" loading="lazy"><bdi>The Åre Murders</bdi></a></li><li><a href="/show/the-simpsons-1989/"><img src="https://image.tmdb.org/t/p/w185/tf0CUEynk6GfmrlHIQKQ5mfFP5P.jpg" alt="The Simpsons" width="92" height="138" loading="lazy"><bdi>The Simpsons</bdi></a></li><li><a href="/show/from-2022/"><img src="https://image.tmdb.org/t/p/w185/pRtJagIxpfODzzb0T0NAvZSzErC.jpg" alt="FROM" width="92" height="138" loading="lazy"><bdi>FROM</bdi></a></li><li><a href="/show/the-lord-of-the-rings-the-rings-of-power-2022/"><img src="https://image.tmdb.org/t/p/w185/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg" alt="The Lord of the Rings: The Rings of Power" width="92" height="138" loading="lazy"><bdi>The Lord of the Rings: The Rings of Power</bdi></a></li></ul></section>
-<p><a href="/films/">Browse the film catalogue</a> · <a href="/shows/">Series</a> · <a href="/collection/">Collections</a></p>
-</div></div>
-    <script>
+    </script><div id="root"><div id="cb-static" class="cb-static-home"><h1>Out of Time Cinema</h1><p>Track films you've watched. Save those you want to see. Tell your friends what is good.</p><section><h2>Films</h2><ul><li><a href="/film/avengers-doomsday-2026/"><img src="https://image.tmdb.org/t/p/w185/jzPwsojjFStf5lR5Nm07w2hH56G.jpg" alt="Avengers: Doomsday" width="92" height="138" loading="lazy"><bdi>Avengers: Doomsday</bdi></a></li><li><a href="/film/dune-part-three-2026/"><img src="https://image.tmdb.org/t/p/w185/d43fvHQsIMa4kpyhKXw0haEJIvI.jpg" alt="Dune: Part Three" width="92" height="138" loading="lazy"><bdi>Dune: Part Three</bdi></a></li><li><a href="/film/the-hunger-games-sunrise-on-the-reaping-2026/"><img src="https://image.tmdb.org/t/p/w185/5ffVOGY3x3Sn3jovzvycJeizpks.jpg" alt="The Hunger Games: Sunrise on the Reaping" width="92" height="138" loading="lazy"><bdi>The Hunger Games: Sunrise on the Reaping</bdi></a></li><li><a href="/film/digger-2026/"><img src="https://image.tmdb.org/t/p/w185/1ATXKrIPJyKNwnJ6lcG088Sa6zi.jpg" alt="Digger" width="92" height="138" loading="lazy"><bdi>Digger</bdi></a></li><li><a href="/film/ebenezer-2026/"><img src="https://image.tmdb.org/t/p/w185/qkaHqrtTois7OdnBDQ79q1aqeml.jpg" alt="Ebenezer" width="92" height="138" loading="lazy"><bdi>Ebenezer</bdi></a></li><li><a href="/film/the-further-mis-adventures-of-cliff-booth-2026/"><img src="https://image.tmdb.org/t/p/w185/thX8Rs7nfgmPHfCgjoFuRovy49l.jpg" alt="The Further Mis-Adventures of Cliff Booth" width="92" height="138" loading="lazy"><bdi>The Further Mis-Adventures of Cliff Booth</bdi></a></li><li><a href="/film/the-odyssey-2026/"><img src="https://image.tmdb.org/t/p/w185/5rhTDKUhPYvpdQIijFIs5VoWsON.jpg" alt="The Odyssey" width="92" height="138" loading="lazy"><bdi>The Odyssey</bdi></a></li><li><a href="/film/spider-man-brand-new-day-2026/"><img src="https://image.tmdb.org/t/p/w185/bjiS5ipwxb9JFy3XRRN4OAilSeX.jpg" alt="Spider-Man: Brand New Day" width="92" height="138" loading="lazy"><bdi>Spider-Man: Brand New Day</bdi></a></li><li><a href="/film/ghost-soldier-2026/"><img src="https://image.tmdb.org/t/p/w185/8Y4oJ5iUs3hgPcDB3SIEmsNYjZk.jpg" alt="Ghost Soldier" width="92" height="138" loading="lazy"><bdi>Ghost Soldier</bdi></a></li><li><a href="/film/focker-in-law-2026/"><img src="https://image.tmdb.org/t/p/w185/bZhYdECsSuCrmbfYhKAc2bgsNz.jpg" alt="Focker In-Law" width="92" height="138" loading="lazy"><bdi>Focker In-Law</bdi></a></li><li><a href="/film/ray-gunn-2026/"><img src="https://image.tmdb.org/t/p/w185/pyb6DQQvjLvHPd7IgSFATYJYlcv.jpg" alt="Ray Gunn" width="92" height="138" loading="lazy"><bdi>Ray Gunn</bdi></a></li><li><a href="/film/club-kid-2026/"><img src="https://image.tmdb.org/t/p/w185/o1qMU0ZB5XDX8IXJFFu3AkhOqjh.jpg" alt="Club Kid" width="92" height="138" loading="lazy"><bdi>Club Kid</bdi></a></li></ul></section><section><h2>FilmOfDay</h2><ul><li><a href="/film/interstellar-2014/"><img src="https://image.tmdb.org/t/p/w185/1pnigkWWy8W032o9TKDneBa3eVK.jpg" alt="Interstellar" width="92" height="138" loading="lazy"><bdi>Interstellar</bdi></a></li><li><a href="/film/star-trek-into-darkness-2013/"><img src="https://image.tmdb.org/t/p/w185/Aim3kVNh1MPIxPEFeJrl9e9Uf1a.jpg" alt="Star Trek Into Darkness" width="92" height="138" loading="lazy"><bdi>Star Trek Into Darkness</bdi></a></li><li><a href="/film/ender-s-game-2013/"><img src="https://image.tmdb.org/t/p/w185/pVcRI5YKnkkgaAD876jBeKb189d.jpg" alt="Ender's Game" width="92" height="138" loading="lazy"><bdi>Ender's Game</bdi></a></li><li><a href="/film/dirty-grandpa-2016/"><img src="https://image.tmdb.org/t/p/w185/k0Lz1TfSlbcQthQKYGwE7blDfwN.jpg" alt="Dirty Grandpa" width="92" height="138" loading="lazy"><bdi>Dirty Grandpa</bdi></a></li><li><a href="/film/big-eyes-2014/"><img src="https://image.tmdb.org/t/p/w185/203HAjJcLMl7xThcTqZx4zmEGcV.jpg" alt="Big Eyes" width="92" height="138" loading="lazy"><bdi>Big Eyes</bdi></a></li><li><a href="/film/the-darkest-minds-2018/"><img src="https://image.tmdb.org/t/p/w185/8NdQneXBYVbBKt81bFhXiyThe0h.jpg" alt="The Darkest Minds" width="92" height="138" loading="lazy"><bdi>The Darkest Minds</bdi></a></li><li><a href="/film/spy-kids-2-the-island-of-lost-dreams-2002/"><img src="https://image.tmdb.org/t/p/w185/z8pfWCk6SlxxDLXXQdUHdxF5dwJ.jpg" alt="Spy Kids 2: The Island of Lost Dreams" width="92" height="138" loading="lazy"><bdi>Spy Kids 2: The Island of Lost Dreams</bdi></a></li><li><a href="/film/the-worst-person-in-the-world-2021/"><img src="https://image.tmdb.org/t/p/w185/1NxGNQchGBTHXJ6RShLY1IlZqWn.jpg" alt="The Worst Person in the World" width="92" height="138" loading="lazy"><bdi>The Worst Person in the World</bdi></a></li><li><a href="/film/clear-and-present-danger-1994/"><img src="https://image.tmdb.org/t/p/w185/6xTM8FPxrLRYwz6I3fqtwh7xybs.jpg" alt="Clear and Present Danger" width="92" height="138" loading="lazy"><bdi>Clear and Present Danger</bdi></a></li><li><a href="/film/westworld-1973/"><img src="https://image.tmdb.org/t/p/w185/qNt29HzxwZ4jGTgSRxdA34ino9Q.jpg" alt="Westworld" width="92" height="138" loading="lazy"><bdi>Westworld</bdi></a></li><li><a href="/film/karate-kid-legends-2025/"><img src="https://image.tmdb.org/t/p/w185/c90Lt7OQGsOmhv6x4JoFdoHzw5l.jpg" alt="Karate Kid: Legends" width="92" height="138" loading="lazy"><bdi>Karate Kid: Legends</bdi></a></li><li><a href="/film/secret-obsession-2019/"><img src="https://image.tmdb.org/t/p/w185/iKMeE6oYzBVzhA6xLGb8PPWEruF.jpg" alt="Secret Obsession" width="92" height="138" loading="lazy"><bdi>Secret Obsession</bdi></a></li></ul></section><section><h2>Series</h2><ul><li><a href="/show/dexter-resurrection-2025/"><img src="https://image.tmdb.org/t/p/w185/o2Oyi3boT100bY5kCP4MBiTeetO.jpg" alt="Dexter: Resurrection" width="92" height="138" loading="lazy"><bdi>Dexter: Resurrection</bdi></a></li><li><a href="/show/eshref-tek-2026/"><img src="https://image.tmdb.org/t/p/w185/g7HLi8pEZR43E7wEXrJiAk8QzHx.jpg" alt="Eshref Tek" width="92" height="138" loading="lazy"><bdi>Eshref Tek</bdi></a></li><li><a href="/show/signal-2016/"><img src="https://image.tmdb.org/t/p/w185/9icDiP3TCTade5zGO6BizxaIp1o.jpg" alt="Signal" width="92" height="138" loading="lazy"><bdi>Signal</bdi></a></li><li><a href="/show/emily-in-paris-2020/"><img src="https://image.tmdb.org/t/p/w185/c0bkO416OU7YGdOFktk45H8REgL.jpg" alt="Emily in Paris" width="92" height="138" loading="lazy"><bdi>Emily in Paris</bdi></a></li><li><a href="/show/stick-2025/"><img src="https://image.tmdb.org/t/p/w185/3zkHz1s4PpukMJRs3npzbGK10iV.jpg" alt="Stick" width="92" height="138" loading="lazy"><bdi>Stick</bdi></a></li><li><a href="/show/12-12-12-2026/"><img src="https://image.tmdb.org/t/p/w185/8q6BvFQuKM1Rud4E9NQDaMGy9EL.jpg" alt="12 12 12" width="92" height="138" loading="lazy"><bdi>12 12 12</bdi></a></li><li><a href="/show/nocturne-2026/"><img src="https://image.tmdb.org/t/p/w185/nyvXVcPnHEwVmqCdzjjCsu1jqhm.jpg" alt="Nocturne" width="92" height="138" loading="lazy"><bdi>Nocturne</bdi></a></li><li><a href="/show/black-clover-2017/"><img src="https://image.tmdb.org/t/p/w185/uZUtoVChBGhNj9OfrM2LYpwBm8E.jpg" alt="Black Clover" width="92" height="138" loading="lazy"><bdi>Black Clover</bdi></a></li><li><a href="/show/the-are-murders-2025/"><img src="https://image.tmdb.org/t/p/w185/9hUh2yK71us4uO3cKeDq9ONu69.jpg" alt="The Åre Murders" width="92" height="138" loading="lazy"><bdi>The Åre Murders</bdi></a></li><li><a href="/show/the-simpsons-1989/"><img src="https://image.tmdb.org/t/p/w185/tf0CUEynk6GfmrlHIQKQ5mfFP5P.jpg" alt="The Simpsons" width="92" height="138" loading="lazy"><bdi>The Simpsons</bdi></a></li><li><a href="/show/from-2022/"><img src="https://image.tmdb.org/t/p/w185/pRtJagIxpfODzzb0T0NAvZSzErC.jpg" alt="FROM" width="92" height="138" loading="lazy"><bdi>FROM</bdi></a></li><li><a href="/show/the-lord-of-the-rings-the-rings-of-power-2022/"><img src="https://image.tmdb.org/t/p/w185/bMXWXKM9ydUmMTNvDnYo9QtCBRt.jpg" alt="The Lord of the Rings: The Rings of Power" width="92" height="138" loading="lazy"><bdi>The Lord of the Rings: The Rings of Power</bdi></a></li></ul></section><p><a href="/films/">Browse the film catalogue</a> · <a href="/shows/">Series</a> · <a href="/collection/">Collections</a></p></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -154,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><section><h1 lang="en" dir="ltr">Track films you've watched. Save those you want to see. Tell your friends what's good.</h1><p><a href="/sign-up">Get started — it's free!</a></p><p><a href="/films">Browse the film catalogue</a></p></section></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><section><h1 lang="en" dir="ltr">Track films you've watched. Save those you want to see. Tell your friends what's good.</h1><p><a href="/sign-up">Get started — it's free!</a></p><p><a href="/films">Browse the film catalogue</a></p></section></noscript></body></html>
