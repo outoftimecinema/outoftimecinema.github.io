@@ -15,6 +15,28 @@
         } catch (_) {}
       })();
     </script>
+    <script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
@@ -58,13 +80,13 @@
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
     </style>
-    <link rel="modulepreload" crossorigin href="/assets/app-CZRgo8Zf.js">
-    <script type="module" crossorigin src="/assets/app-CZRgo8Zf.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app-G4fTusCz.css">
+    <link rel="modulepreload" crossorigin href="/assets/app.js">
+    <script type="module" crossorigin src="/assets/app.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="preload" as="image" href="/assets/welcome-cover.jpg" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Out of Time Cinema","alternateName":"@notes","url":"https://outoftimecinema.github.io/u/notes/"}}</script>
 <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link rel="dns-prefetch" href="https://image.tmdb.org">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Out of Time Cinema","alternateName":"@notes","url":"https://outoftimecinema.github.io/u/notes/"}}</script>
 <link rel="preload" as="image" href="https://image.tmdb.org/t/p/w185/3Tf8vXykYhzHdT0BtsYTp570JGQ.jpg" fetchpriority="high">
 </head>
   <body>
@@ -116,18 +138,25 @@
         setTimeout(window.__cbSplashDone, 4000);
       })();
     </script>
-    <div id="root"><div id="cb-static" class="cb-static-profile">
-<header><h1><bdi>Out of Time Cinema</bdi></h1>
-<p dir="ltr">@notes</p>
-<p>Member since December 2026</p>
-<p><bdi>0</bdi> followers · <bdi>0</bdi> following</p>
-<p><bdi>الحساب الرسمي للموقع.
-The site's own account.</bdi></p>
+    <div id="root"><div id="cb-static" class="cb-app"><div class="cb-page cb-soc-profile">
+<section class="cb-soc-cover"><div class="cb-soc-cover-default" aria-hidden="true"></div></section>
+<header class="cb-soc-id">
+<div class="cb-soc-avatar"><span style="background:hsl(193 34% 30%)">O</span></div>
+<div class="cb-soc-idtext">
+<div class="cb-soc-name"><h1 class="cb-page-title" dir="auto"><bdi>Out of Time Cinema</bdi></h1></div>
+<p class="cb-soc-handle" dir="ltr">@notes</p>
+<p class="cb-muted-sm">Member since <bdi>December 2026</bdi></p>
+<p class="cb-soc-counts"><span class="cb-soc-count"><bdi class="cb-soc-stat-n">0</bdi><span class="cb-soc-stat-l">followers</span></span><span class="cb-soc-count"><bdi class="cb-soc-stat-n">0</bdi><span class="cb-soc-stat-l">following</span></span><span class="cb-soc-count"><bdi class="cb-soc-stat-n">2</bdi><span class="cb-soc-stat-l">Watched</span></span></p>
+</div>
 </header>
-<section aria-label="Stats"><ul><li>Films <bdi>2</bdi></li><li>Diary <bdi>2</bdi></li><li>Reviews <bdi>0</bdi></li><li>Watchlist <bdi>0</bdi></li><li>Lists <bdi>0</bdi></li><li>Films liked <bdi>0</bdi></li></ul></section>
-<section><h2>Top 4</h2><ul><li><a href="/film/the-godfather-1972/"><img src="https://image.tmdb.org/t/p/w185/3Tf8vXykYhzHdT0BtsYTp570JGQ.jpg" alt="the-godfather-1972" width="92" height="138" loading="lazy"><bdi>The Godfather</bdi></a></li></ul></section>
-<p>This person shares their diary, so what is above is what they are sharing.</p>
-</div></div>
+<div class="cb-soc-actions"><a class="cb-btn cb-follow-btn" href="/sign-in">Follow</a></div>
+<div class="cb-soc-tabs" role="tablist" aria-label="Profile sections"><span class="cb-soc-tab is-on">Posts</span><span class="cb-soc-tab">Reposts</span></div>
+<div class="cb-soc-posters"><div class="cb-soc-slot"><a href="/film/the-godfather-1972/"><img src="https://image.tmdb.org/t/p/w185/3Tf8vXykYhzHdT0BtsYTp570JGQ.jpg" alt="The Godfather" width="92" height="138" loading="lazy"></a></div></div>
+<section class="cb-soc-row" aria-label="Stats"><ul><li>Films <bdi>2</bdi></li><li>Diary <bdi>2</bdi></li><li>Reviews <bdi>0</bdi></li><li>Watchlist <bdi>0</bdi></li><li>Lists <bdi>0</bdi></li><li>Films liked <bdi>0</bdi></li></ul></section>
+<p class="cb-soc-bio"><bdi>الحساب الرسمي للموقع.
+The site's own account.</bdi></p>
+<p class="cb-muted-sm">This person shares their diary, so what is above is what they are sharing.</p>
+</div></div></div>
     <script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.

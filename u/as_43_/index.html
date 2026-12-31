@@ -15,6 +15,28 @@
         } catch (_) {}
       })();
     </script>
+    <script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#ffffff">
     <!-- The first account request pays DNS, TLS and the API gateway's cold
@@ -33,12 +55,12 @@
     <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <title>Out of Time Cinema | me (@as_43_)</title>
-<meta name="description" content="me on Out of Time Cinema: 7 films, 8 diary entries, 1 on the watchlist.">
+<meta name="description" content="me on Out of Time Cinema: 9 films, 10 diary entries, 1 on the watchlist.">
 <meta name="robots" content="index,follow">
 <meta property="og:site_name" content="Out of Time Cinema">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Out of Time Cinema | me (@as_43_)">
-<meta property="og:description" content="me on Out of Time Cinema: 7 films, 8 diary entries, 1 on the watchlist.">
+<meta property="og:description" content="me on Out of Time Cinema: 9 films, 10 diary entries, 1 on the watchlist.">
 <meta name="twitter:title" content="Out of Time Cinema | your film diary">
 <meta name="twitter:description" content="Out of Time Cinema, your film diary: discover films, log what you watch, and keep your ratings and reviews.">
 <link rel="canonical" href="https://outoftimecinema.github.io/u/as_43_/">
@@ -58,14 +80,14 @@
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
     </style>
-    <link rel="modulepreload" crossorigin href="/assets/app-CZRgo8Zf.js">
-    <script type="module" crossorigin src="/assets/app-CZRgo8Zf.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app-G4fTusCz.css">
+    <link rel="modulepreload" crossorigin href="/assets/app.js">
+    <script type="module" crossorigin src="/assets/app.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/app.css">
   <link rel="preload" as="image" href="/assets/welcome-cover.jpg" fetchpriority="high">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"me","alternateName":"@as_43_","url":"https://outoftimecinema.github.io/u/as_43_/"}}</script>
 <link rel="preconnect" href="https://image.tmdb.org" crossorigin>
 <link rel="dns-prefetch" href="https://image.tmdb.org">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"me","alternateName":"@as_43_","url":"https://outoftimecinema.github.io/u/as_43_/"}}</script>
-<link rel="preload" as="image" href="https://image.tmdb.org/t/p/w185/z6QlfbbORwQ2lnaCqbdEZOg3dRx.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="https://image.tmdb.org/t/p/w185/3Tf8vXykYhzHdT0BtsYTp570JGQ.jpg" fetchpriority="high">
 </head>
   <body>
     <!-- Launch screen: the brand mark over the app while the first paint is
@@ -116,17 +138,24 @@
         setTimeout(window.__cbSplashDone, 4000);
       })();
     </script>
-    <div id="root"><div id="cb-static" class="cb-static-profile">
-<header><h1><bdi>me</bdi></h1>
-<p dir="ltr">@as_43_</p>
-<p>Member since December 2026</p>
-<p><bdi>0</bdi> followers · <bdi>0</bdi> following</p>
-
+    <div id="root"><div id="cb-static" class="cb-app"><div class="cb-page cb-soc-profile">
+<section class="cb-soc-cover"><div class="cb-soc-cover-default" aria-hidden="true"></div></section>
+<header class="cb-soc-id">
+<div class="cb-soc-avatar"><span style="background:hsl(145 34% 30%)">M</span></div>
+<div class="cb-soc-idtext">
+<div class="cb-soc-name"><h1 class="cb-page-title" dir="auto"><bdi>me</bdi></h1></div>
+<p class="cb-soc-handle" dir="ltr">@as_43_</p>
+<p class="cb-muted-sm">Member since <bdi>December 2026</bdi></p>
+<p class="cb-soc-counts"><span class="cb-soc-count"><bdi class="cb-soc-stat-n">0</bdi><span class="cb-soc-stat-l">followers</span></span><span class="cb-soc-count"><bdi class="cb-soc-stat-n">0</bdi><span class="cb-soc-stat-l">following</span></span><span class="cb-soc-count"><bdi class="cb-soc-stat-n">9</bdi><span class="cb-soc-stat-l">Watched</span></span></p>
+</div>
 </header>
-<section aria-label="Stats"><ul><li>Films <bdi>7</bdi></li><li>Diary <bdi>8</bdi></li><li>Reviews <bdi>0</bdi></li><li>Watchlist <bdi>1</bdi></li><li>Lists <bdi>0</bdi></li><li>Films liked <bdi>3</bdi></li></ul></section>
-<section><h2>Top 4</h2><ul><li><a href="/film/the-apartment-1960/"><img src="https://image.tmdb.org/t/p/w185/z6QlfbbORwQ2lnaCqbdEZOg3dRx.jpg" alt="the-apartment-1960" width="92" height="138" loading="lazy"><bdi>The Apartment</bdi></a></li><li><a href="/film/amelie-2001/"><img src="https://image.tmdb.org/t/p/w185/tdXtLG6L1QMwrv0MNdW6B9IwC8B.jpg" alt="amelie-2001" width="92" height="138" loading="lazy"><bdi>Amélie</bdi></a></li><li><a href="/film/the-400-blows-1959/"><img src="https://image.tmdb.org/t/p/w185/xmpyOt8qK6eU1KgSHZbfElxB4QE.jpg" alt="the-400-blows-1959" width="92" height="138" loading="lazy"><bdi>The 400 Blows</bdi></a></li><li><a href="/film/singin-in-the-rain-1952/"><img src="https://image.tmdb.org/t/p/w185/zjrpWniKbzu0zFR5sUI1Ptdfl9y.jpg" alt="singin-in-the-rain-1952" width="92" height="138" loading="lazy"><bdi>Singin' in the Rain</bdi></a></li></ul></section>
-<p>This person shares their diary, so what is above is what they are sharing.</p>
-</div></div>
+<div class="cb-soc-actions"><a class="cb-btn cb-follow-btn" href="/sign-in">Follow</a></div>
+<div class="cb-soc-tabs" role="tablist" aria-label="Profile sections"><span class="cb-soc-tab is-on">Posts</span><span class="cb-soc-tab">Reposts</span></div>
+<div class="cb-soc-posters"><div class="cb-soc-slot"><a href="/film/the-godfather-1972/"><img src="https://image.tmdb.org/t/p/w185/3Tf8vXykYhzHdT0BtsYTp570JGQ.jpg" alt="The Godfather" width="92" height="138" loading="lazy"></a></div><div class="cb-soc-slot"><a href="/film/singin-in-the-rain-1952/"><img src="https://image.tmdb.org/t/p/w185/zjrpWniKbzu0zFR5sUI1Ptdfl9y.jpg" alt="Singin' in the Rain" width="92" height="138" loading="lazy"></a></div><div class="cb-soc-slot"><a href="/film/apocalypse-now-1979/"><img src="https://image.tmdb.org/t/p/w185/scaiAT7I2KZ2GAeMvoU6Ro1515J.jpg" alt="Apocalypse Now" width="92" height="138" loading="lazy"></a></div><div class="cb-soc-slot"><a href="/film/arrival-2016/"><img src="https://image.tmdb.org/t/p/w185/mSgYBWMybY9Ug4ZnCGsttPIjUx7.jpg" alt="Arrival" width="92" height="138" loading="lazy"></a></div></div>
+<section class="cb-soc-row" aria-label="Stats"><ul><li>Films <bdi>9</bdi></li><li>Diary <bdi>10</bdi></li><li>Reviews <bdi>1</bdi></li><li>Watchlist <bdi>1</bdi></li><li>Lists <bdi>0</bdi></li><li>Films liked <bdi>3</bdi></li></ul></section>
+
+<p class="cb-muted-sm">This person shares their diary, so what is above is what they are sharing.</p>
+</div></div></div>
     <script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
@@ -144,6 +173,6 @@
          bundle never does. See public/boot-guard.js. -->
     <script src="/boot-guard.js?v=1" defer></script>
   <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><section><h1 lang="en" dir="ltr">Track films you've watched. Save those you want to see. Tell your friends what's good.</h1><p><a href="/sign-up">Get started — it's free!</a></p><p><a href="/films">Browse the film catalogue</a></p></section></noscript>
-<script type="application/json" id="cb-profile-seed">{"user_id":"d62de1ef-7a74-4d7c-9fcb-0a223dc89e75","username":"as_43_","display_name":"me","avatar_path":"d62de1ef-7a74-4d7c-9fcb-0a223dc89e75/avatar-1797186476011.jpg","bio":null,"created_at":"2026-12-13T18:26:40.049812+00:00","followers":0,"following":0,"show_activity":true,"verified":false,"official":false,"favorites":["the-apartment-1960","amelie-2001","the-400-blows-1959","singin-in-the-rain-1952"]}</script>
+<script type="application/json" id="cb-profile-seed">{"user_id":"d62de1ef-7a74-4d7c-9fcb-0a223dc89e75","username":"as_43_","display_name":"me","avatar_path":"d62de1ef-7a74-4d7c-9fcb-0a223dc89e75/avatar-1797186476011.jpg","bio":null,"created_at":"2026-12-13T18:26:40.049812+00:00","followers":0,"following":0,"show_activity":true,"verified":false,"official":false,"favorites":["the-godfather-1972","singin-in-the-rain-1952","apocalypse-now-1979","arrival-2016"]}</script>
 </body>
 </html>
