@@ -16,16 +16,19 @@
       // so it is read here - otherwise a cold load shows a page that moves and
       // then stops, which is the one thing a reduce-motion setting is for.
       (function () {
+        // Measured in a signed-in browser, not assumed: the store is the single
+        // key notes.offline.v1, the preference sits at
+        // diary.values["notes.prefs.v1"].motion, and motion === true means
+        // reduce motion is on. The first version of this script guessed the key,
+        // the nesting and the sign, and got all three wrong in a way that
+        // happened to do something.
         try {
           var off = false;
-          for (var i = 0; i < localStorage.length; i += 1) {
-            var k = localStorage.key(i);
-            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
-            var raw = localStorage.getItem(k);
-            if (!raw) continue;
+          var raw = localStorage.getItem('notes.offline.v1');
+          if (raw) {
             var store = JSON.parse(raw);
-            var prefs = store && store['notes.prefs.v1'];
-            if (prefs && prefs.motion === false) { off = true; break; }
+            var prefs = store && store.diary && store.diary.values && store.diary.values['notes.prefs.v1'];
+            if (prefs && prefs.motion === true) off = true;
           }
           if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
           if (off) document.documentElement.classList.add('motion-off');
