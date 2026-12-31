@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Perpetual Grace LTD (2019) | Out of Time Cinema</title>
-<meta name="description" content="James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Perpetual Grace LTD (2019) | Out of Time Cinema">
-<meta property="og:description" content="James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears.">
-<meta name="twitter:title" content="Perpetual Grace LTD (2019) | Out of Time Cinema">
-<meta name="twitter:description" content="James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/perpetual-grace-ltd-2019/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/perpetual-grace-ltd-2019/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/xHwhr4eq7Be4rDEpo3t8rsItjlW.jpg">
-<meta property="og:image:alt" content="Perpetual Grace LTD (2019) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/xHwhr4eq7Be4rDEpo3t8rsItjlW.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Perpetual Grace LTD (2019) | Out of Time Cinema</title><meta name="description" content="James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Perpetual Grace LTD (2019) | Out of Time Cinema"><meta property="og:description" content="James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears."><meta name="twitter:title" content="Perpetual Grace LTD (2019) | Out of Time Cinema"><meta name="twitter:description" content="James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears."><link rel="canonical" href="https://outoftimecinema.github.io/show/perpetual-grace-ltd-2019/"><meta property="og:url" content="https://outoftimecinema.github.io/show/perpetual-grace-ltd-2019/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/xHwhr4eq7Be4rDEpo3t8rsItjlW.jpg"><meta property="og:image:alt" content="Perpetual Grace LTD (2019) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/xHwhr4eq7Be4rDEpo3t8rsItjlW.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Perpetual Grace LTD","startDate":"2019","image":"https://image.tmdb.org/t/p/w500/xHwhr4eq7Be4rDEpo3t8rsItjlW.jpg","description":"James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/xHwhr4eq7Be4rDEpo3t8rsItjlW.jpg" alt="Poster for Perpetual Grace LTD" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Perpetual Grace LTD</bdi></h1><p class="cb-show-meta"><span>2019</span><span>1 season</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/ben-kingsley/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vQtBqpF2HDdzbfXHDzR4u37i1Ac.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ben Kingsley</bdi></p><p class="cb-cast-role"><bdi>Pastor Byron &#39;Pa&#39; Brown</bdi></p></a><a class="cb-cast-figure" href="/person/jimmi-simpson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gerE8VqXfFyAs3QhbUlwEuZllKq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jimmi Simpson</bdi></p><p class="cb-cast-role"><bdi>James Schaeler</bdi></p></a><a class="cb-cast-figure" href="/person/luis-guzman/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kSdxUckOJj9R5VKrLUnRy14YhNV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Luis Guzmán</bdi></p><p class="cb-cast-role"><bdi>Hector Contreras</bdi></p></a><a class="cb-cast-figure" href="/person/damon-herriman/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hzh9i0BlAEQDAhJxEgkEcBxMlJv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Damon Herriman</bdi></p><p class="cb-cast-role"><bdi>Paul Allen Brown</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bT3imD3L01okntIJRM1SiHt6gTG.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Chris Conrad</bdi></p><p class="cb-cast-role"><bdi>New Leaf</bdi></p></span><a class="cb-cast-figure" href="/person/jacki-weaver/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zalCqZnNQMKseFmwQwOlLrl3w2P.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jacki Weaver</bdi></p><p class="cb-cast-role"><bdi>Lillian &#39;Ma&#39; Brown</bdi></p></a><a class="cb-cast-figure" href="/person/terry-o-quinn/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kSweOGPprLe1vDvu38wJQaWIih7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Terry O&#39;Quinn</bdi></p><p class="cb-cast-role"><bdi>Wesley Walker</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kODRu5mzCH7vQyzBBtXYEQgDyq4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dash Williams</bdi></p><p class="cb-cast-role"><bdi>Glenn Pirdoo</bdi></p></span><a class="cb-cast-figure" href="/person/veronica-falcon/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uanObSCuuyirFuncV7pBrja2qWT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Veronica Falcón</bdi></p><p class="cb-cast-role"><bdi>Clara</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yAKXctWljENIBB7inkfFoTLoqfy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jim Becker</bdi></p><p class="cb-cast-role"><bdi>Sheriff Dolittle</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">E</span><p class="cb-cast-name"><bdi>Eliana Alexander</bdi></p><p class="cb-cast-role"><bdi>Marisol Contreras</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/d8qsgHSSSO93Ho2UnSuC5c2fFqS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Calvin Benuto</bdi></p><p class="cb-cast-role"><bdi>Matthias Contreras</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">F</span><p class="cb-cast-name"><bdi>Frida Mercury</bdi></p><p class="cb-cast-role"><bdi>Eva</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/AvuROIHUWz3oAVWCQxAnN7KHWkW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alonso Alvarez</bdi></p><p class="cb-cast-role"><bdi>Emile Contreras</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/4REWvVr67KoblBPB4VVnFrkZ9AW.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/zU2U3J5h8FzSuGJPGFPxKqkRRQu.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/nuuUhZhNITQeAON8V7wqPUDP7rD.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ctPfWcBGmsd7PZsf8JHYvg9fUEn.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/xHwhr4eq7Be4rDEpo3t8rsItjlW.jpg" alt="Poster for Perpetual Grace LTD" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Perpetual Grace LTD</bdi></h1><p class="cb-show-meta"><span>2019</span><span>1 season</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/ben-kingsley/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vQtBqpF2HDdzbfXHDzR4u37i1Ac.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ben Kingsley</bdi></p><p class="cb-cast-role"><bdi>Pastor Byron &#39;Pa&#39; Brown</bdi></p></a><a class="cb-cast-figure" href="/person/jimmi-simpson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gerE8VqXfFyAs3QhbUlwEuZllKq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jimmi Simpson</bdi></p><p class="cb-cast-role"><bdi>James Schaeler</bdi></p></a><a class="cb-cast-figure" href="/person/luis-guzman/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kSdxUckOJj9R5VKrLUnRy14YhNV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Luis Guzmán</bdi></p><p class="cb-cast-role"><bdi>Hector Contreras</bdi></p></a><a class="cb-cast-figure" href="/person/damon-herriman/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hzh9i0BlAEQDAhJxEgkEcBxMlJv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Damon Herriman</bdi></p><p class="cb-cast-role"><bdi>Paul Allen Brown</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bT3imD3L01okntIJRM1SiHt6gTG.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Chris Conrad</bdi></p><p class="cb-cast-role"><bdi>New Leaf</bdi></p></span><a class="cb-cast-figure" href="/person/jacki-weaver/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zalCqZnNQMKseFmwQwOlLrl3w2P.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jacki Weaver</bdi></p><p class="cb-cast-role"><bdi>Lillian &#39;Ma&#39; Brown</bdi></p></a><a class="cb-cast-figure" href="/person/terry-o-quinn/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kSweOGPprLe1vDvu38wJQaWIih7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Terry O&#39;Quinn</bdi></p><p class="cb-cast-role"><bdi>Wesley Walker</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kODRu5mzCH7vQyzBBtXYEQgDyq4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dash Williams</bdi></p><p class="cb-cast-role"><bdi>Glenn Pirdoo</bdi></p></span><a class="cb-cast-figure" href="/person/veronica-falcon/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uanObSCuuyirFuncV7pBrja2qWT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Veronica Falcón</bdi></p><p class="cb-cast-role"><bdi>Clara</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yAKXctWljENIBB7inkfFoTLoqfy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jim Becker</bdi></p><p class="cb-cast-role"><bdi>Sheriff Dolittle</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">E</span><p class="cb-cast-name"><bdi>Eliana Alexander</bdi></p><p class="cb-cast-role"><bdi>Marisol Contreras</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/d8qsgHSSSO93Ho2UnSuC5c2fFqS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Calvin Benuto</bdi></p><p class="cb-cast-role"><bdi>Matthias Contreras</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">F</span><p class="cb-cast-name"><bdi>Frida Mercury</bdi></p><p class="cb-cast-role"><bdi>Eva</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/AvuROIHUWz3oAVWCQxAnN7KHWkW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alonso Alvarez</bdi></p><p class="cb-cast-role"><bdi>Emile Contreras</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/4REWvVr67KoblBPB4VVnFrkZ9AW.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/zU2U3J5h8FzSuGJPGFPxKqkRRQu.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/nuuUhZhNITQeAON8V7wqPUDP7rD.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ctPfWcBGmsd7PZsf8JHYvg9fUEn.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Perpetual Grace LTD</bdi></h1><p>2019</p><p>1 season</p><p dir="auto">James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Perpetual Grace LTD</bdi></h1><p>2019</p><p>1 season</p><p dir="auto">James, a disgraced firefighter turned grifter, seizes a chance, illicit opportunity to reverse his life’s worsening course as he attempts to prey upon Pastor Byron Brown, who turns out to be far more dangerous than he appears.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

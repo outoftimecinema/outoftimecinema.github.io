@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Breaking Bad (2008) | Out of Time Cinema</title>
-<meta name="description" content="Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drug">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Breaking Bad (2008) | Out of Time Cinema">
-<meta property="og:description" content="Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drug">
-<meta name="twitter:title" content="Breaking Bad (2008) | Out of Time Cinema">
-<meta name="twitter:description" content="Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drug">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/breaking-bad-2008/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/breaking-bad-2008/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg">
-<meta property="og:image:alt" content="Breaking Bad (2008) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Breaking Bad (2008) | Out of Time Cinema</title><meta name="description" content="Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drug"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Breaking Bad (2008) | Out of Time Cinema"><meta property="og:description" content="Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drug"><meta name="twitter:title" content="Breaking Bad (2008) | Out of Time Cinema"><meta name="twitter:description" content="Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drug"><link rel="canonical" href="https://outoftimecinema.github.io/show/breaking-bad-2008/"><meta property="og:url" content="https://outoftimecinema.github.io/show/breaking-bad-2008/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg"><meta property="og:image:alt" content="Breaking Bad (2008) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Breaking Bad","startDate":"2008","image":"https://image.tmdb.org/t/p/w500/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg","description":"Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family's financial future at any cost as he enters the dangerous world of drug"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg" alt="Poster for Breaking Bad" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Breaking Bad</bdi></h1><p class="cb-show-meta"><span>2008</span><span>5 seasons</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drugs and crime.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/bryan-cranston/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kNyTXGkiSP8W4Gs60hF7UoxZnWN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bryan Cranston</bdi></p><p class="cb-cast-role"><bdi>Walter White</bdi></p></a><a class="cb-cast-figure" href="/person/aaron-paul/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8Ac9uuoYwZoYVAIJfRLzzLsGGJn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Aaron Paul</bdi></p><p class="cb-cast-role"><bdi>Jesse Pinkman</bdi></p></a><a class="cb-cast-figure" href="/person/anna-gunn/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hpLIVwBH8VpxWBBCImHspVae9yP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Anna Gunn</bdi></p><p class="cb-cast-role"><bdi>Skyler White</bdi></p></a><a class="cb-cast-figure" href="/person/rj-mitte/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sNPA92ZrssYhlaB1UA2pWcLD9db.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>RJ Mitte</bdi></p><p class="cb-cast-role"><bdi>Walter White Jr.</bdi></p></a><a class="cb-cast-figure" href="/person/dean-norris/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mKRrEbsxAX3ro700HsViFArRM7l.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dean Norris</bdi></p><p class="cb-cast-role"><bdi>Hank Schrader</bdi></p></a><a class="cb-cast-figure" href="/person/betsy-brandt/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xAnuzyjdMbQq9L1c4JNwXL52Wm4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Betsy Brandt</bdi></p><p class="cb-cast-role"><bdi>Marie Schrader</bdi></p></a><a class="cb-cast-figure" href="/person/bob-odenkirk/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rF0Lb6SBhGSTvjRffmlKRSeI3jE.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bob Odenkirk</bdi></p><p class="cb-cast-role"><bdi>Saul Goodman</bdi></p></a><a class="cb-cast-figure" href="/person/jonathan-banks/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bswk26L13PvY4iMTwUTAsepXCLv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jonathan Banks</bdi></p><p class="cb-cast-role"><bdi>Mike Ehrmantraut</bdi></p></a><a class="cb-cast-figure" href="/person/steven-michael-quezada/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pVYrDkwI6GWvCNL2kJhpDJfBFyd.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Steven Michael Quezada</bdi></p><p class="cb-cast-role"><bdi>Steven Gomez</bdi></p></a><a class="cb-cast-figure" href="/person/giancarlo-esposito/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/MJOo4QZgMAb3y8QzOUDVFQusQZ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Giancarlo Esposito</bdi></p><p class="cb-cast-role"><bdi>Gustavo Fring</bdi></p></a><a class="cb-cast-figure" href="/person/charles-baker/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/l2plWtvYRcLX4CXf8azXIyANq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Charles Baker</bdi></p><p class="cb-cast-role"><bdi>Skinny Pete</bdi></p></a><a class="cb-cast-figure" href="/person/christopher-cousins/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9fmoeZLGbJfiYU6mIbrUkjF9wsR.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Christopher Cousins</bdi></p><p class="cb-cast-role"><bdi>Ted Beneke</bdi></p></a><a class="cb-cast-figure" href="/person/matt-jones/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/x13vFDaJHY1CxNvSPWujYe12bMc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Matt Jones</bdi></p><p class="cb-cast-role"><bdi>Badger</bdi></p></a><a class="cb-cast-figure" href="/person/michael-shamus-wiles/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qfCBvbCac2LO8ayIY2pre0eIMkv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Michael Shamus Wiles</bdi></p><p class="cb-cast-role"><bdi>ASAC George Merkert</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/hwIAR9FDsKULo8efoOUuxsFtO2u.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/sp1RSDvoVsbvDouQx1A75ebU35e.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/84XPpjGvxNyExjSuLQe0SzioErt.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/anFx9aTOOYqgS3v7x3R84Kz67ly.jpg" alt="Poster for Breaking Bad" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Breaking Bad</bdi></h1><p class="cb-show-meta"><span>2008</span><span>5 seasons</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drugs and crime.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/bryan-cranston/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kNyTXGkiSP8W4Gs60hF7UoxZnWN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bryan Cranston</bdi></p><p class="cb-cast-role"><bdi>Walter White</bdi></p></a><a class="cb-cast-figure" href="/person/aaron-paul/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8Ac9uuoYwZoYVAIJfRLzzLsGGJn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Aaron Paul</bdi></p><p class="cb-cast-role"><bdi>Jesse Pinkman</bdi></p></a><a class="cb-cast-figure" href="/person/anna-gunn/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hpLIVwBH8VpxWBBCImHspVae9yP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Anna Gunn</bdi></p><p class="cb-cast-role"><bdi>Skyler White</bdi></p></a><a class="cb-cast-figure" href="/person/rj-mitte/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sNPA92ZrssYhlaB1UA2pWcLD9db.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>RJ Mitte</bdi></p><p class="cb-cast-role"><bdi>Walter White Jr.</bdi></p></a><a class="cb-cast-figure" href="/person/dean-norris/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mKRrEbsxAX3ro700HsViFArRM7l.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dean Norris</bdi></p><p class="cb-cast-role"><bdi>Hank Schrader</bdi></p></a><a class="cb-cast-figure" href="/person/betsy-brandt/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xAnuzyjdMbQq9L1c4JNwXL52Wm4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Betsy Brandt</bdi></p><p class="cb-cast-role"><bdi>Marie Schrader</bdi></p></a><a class="cb-cast-figure" href="/person/bob-odenkirk/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rF0Lb6SBhGSTvjRffmlKRSeI3jE.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bob Odenkirk</bdi></p><p class="cb-cast-role"><bdi>Saul Goodman</bdi></p></a><a class="cb-cast-figure" href="/person/jonathan-banks/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bswk26L13PvY4iMTwUTAsepXCLv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jonathan Banks</bdi></p><p class="cb-cast-role"><bdi>Mike Ehrmantraut</bdi></p></a><a class="cb-cast-figure" href="/person/steven-michael-quezada/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pVYrDkwI6GWvCNL2kJhpDJfBFyd.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Steven Michael Quezada</bdi></p><p class="cb-cast-role"><bdi>Steven Gomez</bdi></p></a><a class="cb-cast-figure" href="/person/giancarlo-esposito/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/MJOo4QZgMAb3y8QzOUDVFQusQZ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Giancarlo Esposito</bdi></p><p class="cb-cast-role"><bdi>Gustavo Fring</bdi></p></a><a class="cb-cast-figure" href="/person/charles-baker/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/l2plWtvYRcLX4CXf8azXIyANq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Charles Baker</bdi></p><p class="cb-cast-role"><bdi>Skinny Pete</bdi></p></a><a class="cb-cast-figure" href="/person/christopher-cousins/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9fmoeZLGbJfiYU6mIbrUkjF9wsR.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Christopher Cousins</bdi></p><p class="cb-cast-role"><bdi>Ted Beneke</bdi></p></a><a class="cb-cast-figure" href="/person/matt-jones/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/x13vFDaJHY1CxNvSPWujYe12bMc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Matt Jones</bdi></p><p class="cb-cast-role"><bdi>Badger</bdi></p></a><a class="cb-cast-figure" href="/person/michael-shamus-wiles/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qfCBvbCac2LO8ayIY2pre0eIMkv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Michael Shamus Wiles</bdi></p><p class="cb-cast-role"><bdi>ASAC George Merkert</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/tsRy63Mu5cu8etL1X7ZLyf7UP1M.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/hwIAR9FDsKULo8efoOUuxsFtO2u.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/sp1RSDvoVsbvDouQx1A75ebU35e.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/84XPpjGvxNyExjSuLQe0SzioErt.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Breaking Bad</bdi></h1><p>2008</p><p>5 seasons</p><p dir="auto">Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drugs and crime.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Breaking Bad</bdi></h1><p>2008</p><p>5 seasons</p><p dir="auto">Walter White, a New Mexico chemistry teacher, is diagnosed with Stage III cancer and given a prognosis of only two years left to live. He becomes filled with a sense of fearlessness and an unrelenting desire to secure his family&#39;s financial future at any cost as he enters the dangerous world of drugs and crime.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

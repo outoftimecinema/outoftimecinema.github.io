@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Pulang Araw (2024) | Out of Time Cinema</title>
-<meta name="description" content="Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Pulang Araw (2024) | Out of Time Cinema">
-<meta property="og:description" content="Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines.">
-<meta name="twitter:title" content="Pulang Araw (2024) | Out of Time Cinema">
-<meta name="twitter:description" content="Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/pulang-araw-2024/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/pulang-araw-2024/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/2zbaRzgieKiHYkTGztQUzrAYbgb.jpg">
-<meta property="og:image:alt" content="Pulang Araw (2024) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/2zbaRzgieKiHYkTGztQUzrAYbgb.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Pulang Araw (2024) | Out of Time Cinema</title><meta name="description" content="Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Pulang Araw (2024) | Out of Time Cinema"><meta property="og:description" content="Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines."><meta name="twitter:title" content="Pulang Araw (2024) | Out of Time Cinema"><meta name="twitter:description" content="Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines."><link rel="canonical" href="https://outoftimecinema.github.io/show/pulang-araw-2024/"><meta property="og:url" content="https://outoftimecinema.github.io/show/pulang-araw-2024/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/2zbaRzgieKiHYkTGztQUzrAYbgb.jpg"><meta property="og:image:alt" content="Pulang Araw (2024) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/2zbaRzgieKiHYkTGztQUzrAYbgb.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Pulang Araw","startDate":"2024","image":"https://image.tmdb.org/t/p/w500/2zbaRzgieKiHYkTGztQUzrAYbgb.jpg","description":"Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/2zbaRzgieKiHYkTGztQUzrAYbgb.jpg" alt="Poster for Pulang Araw" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Pulang Araw</bdi></h1><p class="cb-show-meta"><span>2024</span><span>1 season</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">War</span><span class="cb-show-tag">Family</span></p></div></header><p class="cb-show-overview" dir="auto">Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eVFs4O9RSNedTSouIHG262644lu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alden Richards</bdi></p><p class="cb-cast-role"><bdi>Eduardo dela Cruz</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fTVkMYqj5fAmSr6KdZkcOSwXNWj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sanya Lopez</bdi></p><p class="cb-cast-role"><bdi>Teresita &#39;Morena&#39; Borromeo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dXkr4xsasaoiSdtFH8vt55oFt3l.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Barbie Forteza</bdi></p><p class="cb-cast-role"><bdi>Adelina &#39;Chinita&#39; dela Cruz</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tx7AFzKWhqt5OqP9XdWMGW3yPQQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Licauco</bdi></p><p class="cb-cast-role"><bdi>Hiroshi Tanaka</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eB0re4fSCt3h19fjp0dchJCQYuF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dennis Trillo</bdi></p><p class="cb-cast-role"><bdi>Yuta Saito</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/c9Xdm6se0nI50CssOeKLvHAj8LD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Angelu de Leon</bdi></p><p class="cb-cast-role"><bdi>Carmela Borromeo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7eS7NWjtkAuOEjZexdAaJhVYEV7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Epy Quizon</bdi></p><p class="cb-cast-role"><bdi>Julio Borromeo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mozL5WuFx4532bE0ImhVKDHQInJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rochelle Pangilinan</bdi></p><p class="cb-cast-role"><bdi>Amalia Dimalanta-Torres</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">R</span><p class="cb-cast-name"><bdi>Robert Seña</bdi></p><p class="cb-cast-role"><bdi>&quot;Tatay&quot; Johnny</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/l1YSX2Y5pRpP9VOAO8REKyjKlU0.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Neil Ryan Sese</bdi></p><p class="cb-cast-role"><bdi>Lauro Torres</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dMznNbnZ6LaiMKaVrFXd3yADRdy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ashley Ortega</bdi></p><p class="cb-cast-role"><bdi>Manuela Apolonio</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">M</span><p class="cb-cast-name"><bdi>Mikoy Morales</bdi></p><p class="cb-cast-role"><bdi>Tasyo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iPd4eJ83P4E2doRAshBIsZeJXZY.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sef Cadayona</bdi></p><p class="cb-cast-role"><bdi>Luis</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5GY2U7Nhl6ELzBHgtvUhna2XNsk.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jay Arcilla</bdi></p><p class="cb-cast-role"><bdi>Dado</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/sx3N4xsZDv0zAGfImtruZLYirhs.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/hBZPWUad4OErObVclOFDIbSjHPw.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/2zbaRzgieKiHYkTGztQUzrAYbgb.jpg" alt="Poster for Pulang Araw" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Pulang Araw</bdi></h1><p class="cb-show-meta"><span>2024</span><span>1 season</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">War</span><span class="cb-show-tag">Family</span></p></div></header><p class="cb-show-overview" dir="auto">Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eVFs4O9RSNedTSouIHG262644lu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alden Richards</bdi></p><p class="cb-cast-role"><bdi>Eduardo dela Cruz</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fTVkMYqj5fAmSr6KdZkcOSwXNWj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sanya Lopez</bdi></p><p class="cb-cast-role"><bdi>Teresita &#39;Morena&#39; Borromeo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dXkr4xsasaoiSdtFH8vt55oFt3l.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Barbie Forteza</bdi></p><p class="cb-cast-role"><bdi>Adelina &#39;Chinita&#39; dela Cruz</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tx7AFzKWhqt5OqP9XdWMGW3yPQQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Licauco</bdi></p><p class="cb-cast-role"><bdi>Hiroshi Tanaka</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eB0re4fSCt3h19fjp0dchJCQYuF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dennis Trillo</bdi></p><p class="cb-cast-role"><bdi>Yuta Saito</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/c9Xdm6se0nI50CssOeKLvHAj8LD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Angelu de Leon</bdi></p><p class="cb-cast-role"><bdi>Carmela Borromeo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7eS7NWjtkAuOEjZexdAaJhVYEV7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Epy Quizon</bdi></p><p class="cb-cast-role"><bdi>Julio Borromeo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mozL5WuFx4532bE0ImhVKDHQInJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rochelle Pangilinan</bdi></p><p class="cb-cast-role"><bdi>Amalia Dimalanta-Torres</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">R</span><p class="cb-cast-name"><bdi>Robert Seña</bdi></p><p class="cb-cast-role"><bdi>&quot;Tatay&quot; Johnny</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/l1YSX2Y5pRpP9VOAO8REKyjKlU0.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Neil Ryan Sese</bdi></p><p class="cb-cast-role"><bdi>Lauro Torres</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dMznNbnZ6LaiMKaVrFXd3yADRdy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ashley Ortega</bdi></p><p class="cb-cast-role"><bdi>Manuela Apolonio</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">M</span><p class="cb-cast-name"><bdi>Mikoy Morales</bdi></p><p class="cb-cast-role"><bdi>Tasyo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iPd4eJ83P4E2doRAshBIsZeJXZY.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sef Cadayona</bdi></p><p class="cb-cast-role"><bdi>Luis</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5GY2U7Nhl6ELzBHgtvUhna2XNsk.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jay Arcilla</bdi></p><p class="cb-cast-role"><bdi>Dado</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/sx3N4xsZDv0zAGfImtruZLYirhs.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/hBZPWUad4OErObVclOFDIbSjHPw.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Pulang Araw</bdi></h1><p>2024</p><p>1 season</p><p dir="auto">Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Pulang Araw</bdi></h1><p>2024</p><p>1 season</p><p dir="auto">Red Sun is a family drama that tells stories of courage, sacrifice, and hardships that every Filipino family has. These stories were inspired by the tales of the unsung heroes who defied the odds of World War II and the Japanese occupation of the Philippines.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

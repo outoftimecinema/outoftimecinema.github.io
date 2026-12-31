@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Aoashi (2022) | Out of Time Cinema</title>
-<meta name="description" content="Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he ">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Aoashi (2022) | Out of Time Cinema">
-<meta property="og:description" content="Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he ">
-<meta name="twitter:title" content="Aoashi (2022) | Out of Time Cinema">
-<meta name="twitter:description" content="Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he ">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/aoashi-2022/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/aoashi-2022/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/wykCBfq1FPElWxW1FR5FhLrA5JQ.jpg">
-<meta property="og:image:alt" content="Aoashi (2022) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/wykCBfq1FPElWxW1FR5FhLrA5JQ.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Aoashi (2022) | Out of Time Cinema</title><meta name="description" content="Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he "><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Aoashi (2022) | Out of Time Cinema"><meta property="og:description" content="Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he "><meta name="twitter:title" content="Aoashi (2022) | Out of Time Cinema"><meta name="twitter:description" content="Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he "><link rel="canonical" href="https://outoftimecinema.github.io/show/aoashi-2022/"><meta property="og:url" content="https://outoftimecinema.github.io/show/aoashi-2022/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/wykCBfq1FPElWxW1FR5FhLrA5JQ.jpg"><meta property="og:image:alt" content="Aoashi (2022) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/wykCBfq1FPElWxW1FR5FhLrA5JQ.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Aoashi","startDate":"2022","image":"https://image.tmdb.org/t/p/w500/wykCBfq1FPElWxW1FR5FhLrA5JQ.jpg","description":"Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he "}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/wykCBfq1FPElWxW1FR5FhLrA5JQ.jpg" alt="Poster for Aoashi" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Aoashi</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>أواشي</bdi></p><p class="cb-show-meta"><span>2022</span><span>2 seasons</span><span class="cb-show-tag">Animation</span></p></div></header><p class="cb-show-overview" dir="auto">Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he catches the eye of someone important who happened to be visiting from Tokyo. How will things turn out for Ashito?</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/999LucUsQrPAnsABM1skmoFvOGP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kouki Osuzu</bdi></p><p class="cb-cast-role"><bdi>Ashito Aoi (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eShhW1W22SQuUwRaONnpzEZ5w6E.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tatsumaru Tachibana</bdi></p><p class="cb-cast-role"><bdi>Eisaku Ohtomo (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eVdB6myaNJ4h38UU9hHHlsaCWHn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Taku Yashiro</bdi></p><p class="cb-cast-role"><bdi>Keiji Togashi (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dD0xdWLQubyRKAnI3rWpeV35XxD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Chikahiro Kobayashi</bdi></p><p class="cb-cast-role"><bdi>Tatsuya Fukuda (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zym6WY3rxL4FdbHoLzG2CnqnR7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Seiichiro Yamashita</bdi></p><p class="cb-cast-role"><bdi>Soichiro Tachibana (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/reina-ueda/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2WV61uVU7y6XGYqNHLMpP0sApdu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Reina Ueda</bdi></p><p class="cb-cast-role"><bdi>Anri Kaido (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3LgHKyXM33oOtBzmYTDesftIzY0.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Maki Kawase</bdi></p><p class="cb-cast-role"><bdi>Hana Ichijo (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3LrTNwhBS02fTr9nPGmrPKBeBhf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shoumaru Zouza</bdi></p><p class="cb-cast-role"><bdi>Osieck Mino (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/hiroki-yasumoto/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vNIGLl0wFmdhdnulMssQ1qyNeBs.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiroki Yasumoto</bdi></p><p class="cb-cast-role"><bdi>Nozomi Date (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7PUe94Ju0klZfEutSSbdOJyaV0y.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Wataru Katoh</bdi></p><p class="cb-cast-role"><bdi>Jun Asari-Marches (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/1OFi5ofRX0B2ldTPF8ThzLI2wKa.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shun Horie</bdi></p><p class="cb-cast-role"><bdi>Kanpei Kuroda (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6fhWdRzlDtzOrxhffLyaoUun8Gy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiromichi Tezuka</bdi></p><p class="cb-cast-role"><bdi>Itsuki Nagano (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/junya-enoki/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vBnNL3Jqy0zkS3ZgsXZmvDM9Dfz.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Junya Enoki</bdi></p><p class="cb-cast-role"><bdi>Yuma Motoki (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5aeG0SZ46XukmNJDOSTp2MfKvIc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Takaaki Torashima</bdi></p><p class="cb-cast-role"><bdi>Kunitaka Matsunaga (voice)</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/87IQdOn34p1z2KTdM4IZ1N8bWaH.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/5dm8N58DfURi8o3lhD3rsXnDHrQ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/sVH2Uv8VCC0JnkJOHPDL92dy60V.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/zUBirruq7kIYeSRpYWxDlPaoa3D.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/wykCBfq1FPElWxW1FR5FhLrA5JQ.jpg" alt="Poster for Aoashi" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Aoashi</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>أواشي</bdi></p><p class="cb-show-meta"><span>2022</span><span>2 seasons</span><span class="cb-show-tag">Animation</span></p></div></header><p class="cb-show-overview" dir="auto">Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he catches the eye of someone important who happened to be visiting from Tokyo. How will things turn out for Ashito?</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/999LucUsQrPAnsABM1skmoFvOGP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kouki Osuzu</bdi></p><p class="cb-cast-role"><bdi>Ashito Aoi (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eShhW1W22SQuUwRaONnpzEZ5w6E.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tatsumaru Tachibana</bdi></p><p class="cb-cast-role"><bdi>Eisaku Ohtomo (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eVdB6myaNJ4h38UU9hHHlsaCWHn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Taku Yashiro</bdi></p><p class="cb-cast-role"><bdi>Keiji Togashi (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dD0xdWLQubyRKAnI3rWpeV35XxD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Chikahiro Kobayashi</bdi></p><p class="cb-cast-role"><bdi>Tatsuya Fukuda (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zym6WY3rxL4FdbHoLzG2CnqnR7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Seiichiro Yamashita</bdi></p><p class="cb-cast-role"><bdi>Soichiro Tachibana (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/reina-ueda/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2WV61uVU7y6XGYqNHLMpP0sApdu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Reina Ueda</bdi></p><p class="cb-cast-role"><bdi>Anri Kaido (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3LgHKyXM33oOtBzmYTDesftIzY0.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Maki Kawase</bdi></p><p class="cb-cast-role"><bdi>Hana Ichijo (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3LrTNwhBS02fTr9nPGmrPKBeBhf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shoumaru Zouza</bdi></p><p class="cb-cast-role"><bdi>Osieck Mino (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/hiroki-yasumoto/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vNIGLl0wFmdhdnulMssQ1qyNeBs.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiroki Yasumoto</bdi></p><p class="cb-cast-role"><bdi>Nozomi Date (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7PUe94Ju0klZfEutSSbdOJyaV0y.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Wataru Katoh</bdi></p><p class="cb-cast-role"><bdi>Jun Asari-Marches (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/1OFi5ofRX0B2ldTPF8ThzLI2wKa.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shun Horie</bdi></p><p class="cb-cast-role"><bdi>Kanpei Kuroda (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6fhWdRzlDtzOrxhffLyaoUun8Gy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiromichi Tezuka</bdi></p><p class="cb-cast-role"><bdi>Itsuki Nagano (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/junya-enoki/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vBnNL3Jqy0zkS3ZgsXZmvDM9Dfz.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Junya Enoki</bdi></p><p class="cb-cast-role"><bdi>Yuma Motoki (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5aeG0SZ46XukmNJDOSTp2MfKvIc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Takaaki Torashima</bdi></p><p class="cb-cast-role"><bdi>Kunitaka Matsunaga (voice)</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/87IQdOn34p1z2KTdM4IZ1N8bWaH.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/5dm8N58DfURi8o3lhD3rsXnDHrQ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/sVH2Uv8VCC0JnkJOHPDL92dy60V.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/zUBirruq7kIYeSRpYWxDlPaoa3D.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Aoashi</bdi></h1><p><bdi>أواشي</bdi></p><p>2022</p><p>2 seasons</p><p dir="auto">Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he catches the eye of someone important who happened to be visiting from Tokyo. How will things turn out for Ashito?</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Aoashi</bdi></h1><p><bdi>أواشي</bdi></p><p>2022</p><p>2 seasons</p><p dir="auto">Ashito Aoi is a young, aspiring soccer player from a backwater town in Japan. His hopes of getting into a high school with a good soccer club are dashed when he causes an incident during a critical match for his team, which results in their loss and elimination from the tournament. Nevertheless, he catches the eye of someone important who happened to be visiting from Tokyo. How will things turn out for Ashito?</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

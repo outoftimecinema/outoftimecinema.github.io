@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Trinity (2026) | Out of Time Cinema</title>
-<meta name="description" content="A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Trinity (2026) | Out of Time Cinema">
-<meta property="og:description" content="A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat.">
-<meta name="twitter:title" content="Trinity (2026) | Out of Time Cinema">
-<meta name="twitter:description" content="A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/trinity-2026/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/trinity-2026/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg">
-<meta property="og:image:alt" content="Trinity (2026) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Trinity (2026) | Out of Time Cinema</title><meta name="description" content="A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Trinity (2026) | Out of Time Cinema"><meta property="og:description" content="A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat."><meta name="twitter:title" content="Trinity (2026) | Out of Time Cinema"><meta name="twitter:description" content="A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat."><link rel="canonical" href="https://outoftimecinema.github.io/show/trinity-2026/"><meta property="og:url" content="https://outoftimecinema.github.io/show/trinity-2026/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg"><meta property="og:image:alt" content="Trinity (2026) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Trinity","startDate":"2026","image":"https://image.tmdb.org/t/p/w500/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg","description":"A heroic naval officer's newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg" alt="Poster for Trinity" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Trinity</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>مشروع ترينيتي</bdi></p><p class="cb-show-meta"><span>2026</span><span>1 season</span><span class="cb-show-tag">War</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/gugu-mbatha-raw/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sHAnv0kw5JHzWBOP7gAezwqgl8J.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gugu Mbatha-Raw</bdi></p><p class="cb-cast-role"><bdi>Commander Katherine Decker</bdi></p></a><a class="cb-cast-figure" href="/person/richard-madden/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9QQFfVZ6PLe3WVmOL56wGNOnbGL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Richard Madden</bdi></p><p class="cb-cast-role"><bdi>Secretary of Defense Webb Preston</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3Bzmg7ll98UukgSdRjWOamqJv9H.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>J. D. Pardo</bdi></p><p class="cb-cast-role"><bdi>Tom Reyes</bdi></p></span><a class="cb-cast-figure" href="/person/marcia-gay-harden/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5vxcHIHABJxqhweAsTiXVOhT4SE.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Marcia Gay Harden</bdi></p><p class="cb-cast-role"><bdi>Margaret Vandenburg</bdi></p></a><a class="cb-cast-figure" href="/person/robert-wisdom/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5fd8CwnL2YpWyq2G9WooejgnKiX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Robert Wisdom</bdi></p><p class="cb-cast-role"><bdi>Admiral Griff Tatum</bdi></p></a><a class="cb-cast-figure" href="/person/brian-markinson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/26fa857UrEU4aCMHVQbpvNOGuKv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Brian Markinson</bdi></p><p class="cb-cast-role"><bdi>Aaron Feldman</bdi></p></a><a class="cb-cast-figure" href="/person/kirk-acevedo/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jFUHECwo7L3KOZ0HxCQytl90qed.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kirk Acevedo</bdi></p><p class="cb-cast-role"><bdi>Captain Jock Campbell</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nSYY0tu5tg2jOTwVcwzzXWiRZue.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Wern Lee</bdi></p><p class="cb-cast-role"><bdi>Lee Jones</bdi></p></span><a class="cb-cast-figure" href="/person/mike-dopud/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yOYOX3TnIaBrLdkAMznSK6SLY38.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mike Dopud</bdi></p><p class="cb-cast-role"><bdi>Waylon Kelly</bdi></p></a><a class="cb-cast-figure" href="/person/ben-cotton/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gn8KZSkxZs0c95ARpjXvxBtwwlX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ben Cotton</bdi></p><p class="cb-cast-role"><bdi>Special Agent Jake Ryan</bdi></p></a><a class="cb-cast-figure" href="/person/anthony-konechny/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hDnhD4QL3hxzO6aUT4KhJlFP0tV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Anthony Konechny</bdi></p><p class="cb-cast-role"><bdi>Pete Rafferty</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/69YI4Lo5P6GR5zp1c8ynFqW4lrh.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Giacomo Baessato</bdi></p><p class="cb-cast-role"><bdi>Riley Fletcher</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7QAibP6GBzaoixmeLDp6BjJ2hhm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kyle Rideout</bdi></p><p class="cb-cast-role"><bdi>Richard Colfax</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uOuRAYLRxDR7A5JKcPrhb6Z1R4O.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Moheb Jindran</bdi></p><p class="cb-cast-role"><bdi>Nayim Malik</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/mlOTB1YfrXxDBxlZLwJWF5CG1GM.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/abMj0IapWQkwcmIEN8EVAZkqNYJ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/d6t09reR7JH0EUQfACa2846REo8.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/k2wfgfa1pAfegSnbGObFuibLIZH.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/d5n8wccPZ9UVr4Qx8SpYvXCER4R.jpg" alt="Poster for Trinity" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Trinity</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>مشروع ترينيتي</bdi></p><p class="cb-show-meta"><span>2026</span><span>1 season</span><span class="cb-show-tag">War</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/gugu-mbatha-raw/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sHAnv0kw5JHzWBOP7gAezwqgl8J.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gugu Mbatha-Raw</bdi></p><p class="cb-cast-role"><bdi>Commander Katherine Decker</bdi></p></a><a class="cb-cast-figure" href="/person/richard-madden/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9QQFfVZ6PLe3WVmOL56wGNOnbGL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Richard Madden</bdi></p><p class="cb-cast-role"><bdi>Secretary of Defense Webb Preston</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3Bzmg7ll98UukgSdRjWOamqJv9H.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>J. D. Pardo</bdi></p><p class="cb-cast-role"><bdi>Tom Reyes</bdi></p></span><a class="cb-cast-figure" href="/person/marcia-gay-harden/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5vxcHIHABJxqhweAsTiXVOhT4SE.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Marcia Gay Harden</bdi></p><p class="cb-cast-role"><bdi>Margaret Vandenburg</bdi></p></a><a class="cb-cast-figure" href="/person/robert-wisdom/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5fd8CwnL2YpWyq2G9WooejgnKiX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Robert Wisdom</bdi></p><p class="cb-cast-role"><bdi>Admiral Griff Tatum</bdi></p></a><a class="cb-cast-figure" href="/person/brian-markinson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/26fa857UrEU4aCMHVQbpvNOGuKv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Brian Markinson</bdi></p><p class="cb-cast-role"><bdi>Aaron Feldman</bdi></p></a><a class="cb-cast-figure" href="/person/kirk-acevedo/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jFUHECwo7L3KOZ0HxCQytl90qed.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kirk Acevedo</bdi></p><p class="cb-cast-role"><bdi>Captain Jock Campbell</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nSYY0tu5tg2jOTwVcwzzXWiRZue.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Wern Lee</bdi></p><p class="cb-cast-role"><bdi>Lee Jones</bdi></p></span><a class="cb-cast-figure" href="/person/mike-dopud/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yOYOX3TnIaBrLdkAMznSK6SLY38.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mike Dopud</bdi></p><p class="cb-cast-role"><bdi>Waylon Kelly</bdi></p></a><a class="cb-cast-figure" href="/person/ben-cotton/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gn8KZSkxZs0c95ARpjXvxBtwwlX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ben Cotton</bdi></p><p class="cb-cast-role"><bdi>Special Agent Jake Ryan</bdi></p></a><a class="cb-cast-figure" href="/person/anthony-konechny/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hDnhD4QL3hxzO6aUT4KhJlFP0tV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Anthony Konechny</bdi></p><p class="cb-cast-role"><bdi>Pete Rafferty</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/69YI4Lo5P6GR5zp1c8ynFqW4lrh.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Giacomo Baessato</bdi></p><p class="cb-cast-role"><bdi>Riley Fletcher</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7QAibP6GBzaoixmeLDp6BjJ2hhm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kyle Rideout</bdi></p><p class="cb-cast-role"><bdi>Richard Colfax</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uOuRAYLRxDR7A5JKcPrhb6Z1R4O.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Moheb Jindran</bdi></p><p class="cb-cast-role"><bdi>Nayim Malik</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/mlOTB1YfrXxDBxlZLwJWF5CG1GM.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/abMj0IapWQkwcmIEN8EVAZkqNYJ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/d6t09reR7JH0EUQfACa2846REo8.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/k2wfgfa1pAfegSnbGObFuibLIZH.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Trinity</bdi></h1><p><bdi>مشروع ترينيتي</bdi></p><p>2026</p><p>1 season</p><p dir="auto">A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Trinity</bdi></h1><p><bdi>مشروع ترينيتي</bdi></p><p>2026</p><p>1 season</p><p dir="auto">A heroic naval officer&#39;s newfound connection to the secretary of defense leads her to uncover a trail of secrets that may tie him to a global threat.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

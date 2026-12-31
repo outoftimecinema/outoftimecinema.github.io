@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Kamen Rider (1971) | Out of Time Cinema</title>
-<meta name="description" content="Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world fr">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Kamen Rider (1971) | Out of Time Cinema">
-<meta property="og:description" content="Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world fr">
-<meta name="twitter:title" content="Kamen Rider (1971) | Out of Time Cinema">
-<meta name="twitter:description" content="Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world fr">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/kamen-rider-1971/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/kamen-rider-1971/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg">
-<meta property="og:image:alt" content="Kamen Rider (1971) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Kamen Rider (1971) | Out of Time Cinema</title><meta name="description" content="Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world fr"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Kamen Rider (1971) | Out of Time Cinema"><meta property="og:description" content="Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world fr"><meta name="twitter:title" content="Kamen Rider (1971) | Out of Time Cinema"><meta name="twitter:description" content="Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world fr"><link rel="canonical" href="https://outoftimecinema.github.io/show/kamen-rider-1971/"><meta property="og:url" content="https://outoftimecinema.github.io/show/kamen-rider-1971/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg"><meta property="og:image:alt" content="Kamen Rider (1971) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Kamen Rider","startDate":"1971","image":"https://image.tmdb.org/t/p/w500/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg","description":"Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world fr"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg" alt="Poster for Kamen Rider" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Kamen Rider</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>الدراج المقنع</bdi></p><p class="cb-show-meta"><span>1971</span><span>37 seasons</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world from the inhuman monsters.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5pmOQI85X4ktgOjDUxt2H32wo6o.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shinji Nakae</bdi></p><p class="cb-cast-role"><bdi>Narrator (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/akiji-kobayashi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yW9v9sIDGmox7RfF7wFqqrlIKDU.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Akiji Kobayashi</bdi></p><p class="cb-cast-role"><bdi>Tobei Tachibana</bdi></p></a><a class="cb-cast-figure" href="/person/goro-naya/"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">G</span><p class="cb-cast-name"><bdi>Gorō Naya</bdi></p><p class="cb-cast-role"><bdi>Great Leader of Shocker (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gaWLLDxsUisBfH4tjky80V1iFyV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Takeshi Sasaki</bdi></p><p class="cb-cast-role"><bdi>Hayato Ichimonji / Kamen Rider #2</bdi></p></span><a class="cb-cast-figure" href="/person/masaki-terasoma/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eol7Ul4buAam9SmJDuFIWln0Cd3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Masaki Terasoma</bdi></p><p class="cb-cast-role"><bdi>Kintaros (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nI1HftP1byNGKU0KRhyH3eVPXeQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiroshi Fujioka</bdi></p><p class="cb-cast-role"><bdi>Takeshi Hongo / Kamen Rider #1</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nvQUB3DG9kdsSvqKU5oIExHWZwQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nobuo Tsukamoto</bdi></p><p class="cb-cast-role"><bdi>Genjiro Tani</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/z56gOiQPgsDPQba3xszmmVCmaCy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rina Akiyama</bdi></p><p class="cb-cast-role"><bdi>Mana Kazaya</bdi></p></span><a class="cb-cast-figure" href="/person/nobuyuki-hiyama/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yxAzBPZGSzec9rtulmORY84ijzT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nobuyuki Hiyama</bdi></p><p class="cb-cast-role"><bdi>Steam Liner (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/hideyo-amamoto/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dm05awEUcVagWAiwj83RVtjFjPG.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hideyo Amamoto</bdi></p><p class="cb-cast-role"><bdi>Doctor Shinigami</bdi></p></a><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">E</span><p class="cb-cast-name"><bdi>Eiichiro Suzuki</bdi></p><p class="cb-cast-role"><bdi>Narrator (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/q3fOzyRZzV4a1gYDUOkiRmmPxy1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Matasaburô Niwa</bdi></p><p class="cb-cast-role"><bdi>General Black</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wYncI1dyUTBywueIwSVzOfDxq8a.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kenji Matsuda</bdi></p><p class="cb-cast-role"><bdi>Zanki</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kzy8GRLceARHXqyVariAZYXEKBb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tetsuo Kurata</bdi></p><p class="cb-cast-role"><bdi>Kohtaro Minami / Kamen Rider Black</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/usLRh1bcbL0Q9X8zf6rL4OV1qrA.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/oZ5k3AhFQ20WGwFDqiGHIYlm5x7.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/odyDRr4633d84l3SO31utVrQgSp.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/y3HiKEo8k6SSXrtRyo5dMF3ipdv.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/lv3OlrXyTNg4Dz0JrtopOmMziNs.jpg" alt="Poster for Kamen Rider" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Kamen Rider</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>الدراج المقنع</bdi></p><p class="cb-show-meta"><span>1971</span><span>37 seasons</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world from the inhuman monsters.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5pmOQI85X4ktgOjDUxt2H32wo6o.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shinji Nakae</bdi></p><p class="cb-cast-role"><bdi>Narrator (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/akiji-kobayashi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yW9v9sIDGmox7RfF7wFqqrlIKDU.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Akiji Kobayashi</bdi></p><p class="cb-cast-role"><bdi>Tobei Tachibana</bdi></p></a><a class="cb-cast-figure" href="/person/goro-naya/"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">G</span><p class="cb-cast-name"><bdi>Gorō Naya</bdi></p><p class="cb-cast-role"><bdi>Great Leader of Shocker (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gaWLLDxsUisBfH4tjky80V1iFyV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Takeshi Sasaki</bdi></p><p class="cb-cast-role"><bdi>Hayato Ichimonji / Kamen Rider #2</bdi></p></span><a class="cb-cast-figure" href="/person/masaki-terasoma/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eol7Ul4buAam9SmJDuFIWln0Cd3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Masaki Terasoma</bdi></p><p class="cb-cast-role"><bdi>Kintaros (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nI1HftP1byNGKU0KRhyH3eVPXeQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiroshi Fujioka</bdi></p><p class="cb-cast-role"><bdi>Takeshi Hongo / Kamen Rider #1</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nvQUB3DG9kdsSvqKU5oIExHWZwQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nobuo Tsukamoto</bdi></p><p class="cb-cast-role"><bdi>Genjiro Tani</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/z56gOiQPgsDPQba3xszmmVCmaCy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rina Akiyama</bdi></p><p class="cb-cast-role"><bdi>Mana Kazaya</bdi></p></span><a class="cb-cast-figure" href="/person/nobuyuki-hiyama/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yxAzBPZGSzec9rtulmORY84ijzT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nobuyuki Hiyama</bdi></p><p class="cb-cast-role"><bdi>Steam Liner (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/hideyo-amamoto/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dm05awEUcVagWAiwj83RVtjFjPG.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hideyo Amamoto</bdi></p><p class="cb-cast-role"><bdi>Doctor Shinigami</bdi></p></a><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">E</span><p class="cb-cast-name"><bdi>Eiichiro Suzuki</bdi></p><p class="cb-cast-role"><bdi>Narrator (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/q3fOzyRZzV4a1gYDUOkiRmmPxy1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Matasaburô Niwa</bdi></p><p class="cb-cast-role"><bdi>General Black</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wYncI1dyUTBywueIwSVzOfDxq8a.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kenji Matsuda</bdi></p><p class="cb-cast-role"><bdi>Zanki</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kzy8GRLceARHXqyVariAZYXEKBb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tetsuo Kurata</bdi></p><p class="cb-cast-role"><bdi>Kohtaro Minami / Kamen Rider Black</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/usLRh1bcbL0Q9X8zf6rL4OV1qrA.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/oZ5k3AhFQ20WGwFDqiGHIYlm5x7.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/odyDRr4633d84l3SO31utVrQgSp.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/y3HiKEo8k6SSXrtRyo5dMF3ipdv.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Kamen Rider</bdi></h1><p><bdi>الدراج المقنع</bdi></p><p>1971</p><p>37 seasons</p><p dir="auto">Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world from the inhuman monsters.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Kamen Rider</bdi></h1><p><bdi>الدراج المقنع</bdi></p><p>1971</p><p>37 seasons</p><p dir="auto">Takeshi Hongo is a promising young man with a passion for motorcycle racing. However, his dreams are suddenly ruined when he gets kidnapped by Shocker, the evil secret organization planning to dominate the world. After being remodeled into a cyborg, Takeshi escapes and swears to protect the world from the inhuman monsters.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

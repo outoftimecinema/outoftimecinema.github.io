@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>See You in My 19th Life (2023) | Out of Time Cinema</title>
-<meta name="description" content="Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="See You in My 19th Life (2023) | Out of Time Cinema">
-<meta property="og:description" content="Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love.">
-<meta name="twitter:title" content="See You in My 19th Life (2023) | Out of Time Cinema">
-<meta name="twitter:description" content="Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/see-you-in-my-19th-life-2023/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/see-you-in-my-19th-life-2023/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/zbP6wPbdFCTFnzuZoVXMw9q5Hno.jpg">
-<meta property="og:image:alt" content="See You in My 19th Life (2023) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/zbP6wPbdFCTFnzuZoVXMw9q5Hno.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>See You in My 19th Life (2023) | Out of Time Cinema</title><meta name="description" content="Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="See You in My 19th Life (2023) | Out of Time Cinema"><meta property="og:description" content="Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love."><meta name="twitter:title" content="See You in My 19th Life (2023) | Out of Time Cinema"><meta name="twitter:description" content="Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love."><link rel="canonical" href="https://outoftimecinema.github.io/show/see-you-in-my-19th-life-2023/"><meta property="og:url" content="https://outoftimecinema.github.io/show/see-you-in-my-19th-life-2023/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/zbP6wPbdFCTFnzuZoVXMw9q5Hno.jpg"><meta property="og:image:alt" content="See You in My 19th Life (2023) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/zbP6wPbdFCTFnzuZoVXMw9q5Hno.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"See You in My 19th Life","startDate":"2023","image":"https://image.tmdb.org/t/p/w500/zbP6wPbdFCTFnzuZoVXMw9q5Hno.jpg","description":"Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/zbP6wPbdFCTFnzuZoVXMw9q5Hno.jpg" alt="Poster for See You in My 19th Life" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>See You in My 19th Life</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>أراك في حياتي التاسعة عشرة</bdi></p><p class="cb-show-meta"><span>2023</span><span>1 season</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/shin-hae-sun/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cuCFjBn3SpWyhIfBy9TupzvTrmp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shin Hae-sun</bdi></p><p class="cb-cast-role"><bdi>Ban Ji-eum</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2pNNCnjI1TwxjyP3Y4cJln1wOKE.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ahn Bo-hyun</bdi></p><p class="cb-cast-role"><bdi>Mun Seo-ha</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/855aD0tnj8rOJRdVfeu26eXdFO3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ha Yoon-kyung</bdi></p><p class="cb-cast-role"><bdi>Yoon Cho-won</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rjQhK8KvpbFKkYHbyfb2KR7XWvN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ahn Dong-gu</bdi></p><p class="cb-cast-role"><bdi>Ha Do-yun</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fbIujzRO7dBvO93WmDsF3kzzOTI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryu Hae-jun</bdi></p><p class="cb-cast-role"><bdi>Lee Ji-seok</bdi></p></span><a class="cb-cast-figure" href="/person/kim-sia/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4xNracGIzNRRLNbIO5cWigbPpCA.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Sia</bdi></p><p class="cb-cast-role"><bdi>Yoon Ju-won</bdi></p></a><a class="cb-cast-figure" href="/person/choi-jin-ho/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pl5qsHEGH9beFQwNUXMLYGgn17J.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Choi Jin-ho</bdi></p><p class="cb-cast-role"><bdi>Mun Jeong-hun</bdi></p></a><a class="cb-cast-figure" href="/person/park-so-i/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7ZxLsQjvqMyuahnfjjuD6NRLCx4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Park So-i</bdi></p><p class="cb-cast-role"><bdi>Ban Ji-eum (young)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vZadA6ip6V2kh0VZW9RwnLcYFgW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jung Hyeon-jun</bdi></p><p class="cb-cast-role"><bdi>Mun Seo-ha (young)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/h9a5JSuaMpvckOxwIISZ9Of2NOJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gi So-you</bdi></p><p class="cb-cast-role"><bdi>Yoon Cho-won (young)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/glTQksczMwEHUYFaKkLnwMRuVr3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Cha Chung-hwa</bdi></p><p class="cb-cast-role"><bdi>Kim Ae-gyeong</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vBo7wtq50qpOgJOdQiS7UwXaqN8.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kang Myeong-ju</bdi></p><p class="cb-cast-role"><bdi>Cho Yu-seon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jvBYQNKI31wre5AjD2m25bNsMzn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Moon Dong-hyeok</bdi></p><p class="cb-cast-role"><bdi>Ban Dong-u</bdi></p></span><a class="cb-cast-figure" href="/person/lee-hae-young/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pN1iaIOP2MBhIhqli6u08Gehuut.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lee Hae-young</bdi></p><p class="cb-cast-role"><bdi>Lee Sang-hyuck</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/jChgOjgYN7Vhkc5OpBbIYG4uSTG.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/s2KfCTh8yifvoZXlTvui1m4dxnQ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/lGzE0sQLEslqGyKcxKRYkMhNZO7.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/6U7sFv09EifMcNnc3DqtdgMKuVY.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/zbP6wPbdFCTFnzuZoVXMw9q5Hno.jpg" alt="Poster for See You in My 19th Life" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>See You in My 19th Life</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>أراك في حياتي التاسعة عشرة</bdi></p><p class="cb-show-meta"><span>2023</span><span>1 season</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/shin-hae-sun/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cuCFjBn3SpWyhIfBy9TupzvTrmp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shin Hae-sun</bdi></p><p class="cb-cast-role"><bdi>Ban Ji-eum</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2pNNCnjI1TwxjyP3Y4cJln1wOKE.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ahn Bo-hyun</bdi></p><p class="cb-cast-role"><bdi>Mun Seo-ha</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/855aD0tnj8rOJRdVfeu26eXdFO3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ha Yoon-kyung</bdi></p><p class="cb-cast-role"><bdi>Yoon Cho-won</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rjQhK8KvpbFKkYHbyfb2KR7XWvN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ahn Dong-gu</bdi></p><p class="cb-cast-role"><bdi>Ha Do-yun</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fbIujzRO7dBvO93WmDsF3kzzOTI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryu Hae-jun</bdi></p><p class="cb-cast-role"><bdi>Lee Ji-seok</bdi></p></span><a class="cb-cast-figure" href="/person/kim-sia/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4xNracGIzNRRLNbIO5cWigbPpCA.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Sia</bdi></p><p class="cb-cast-role"><bdi>Yoon Ju-won</bdi></p></a><a class="cb-cast-figure" href="/person/choi-jin-ho/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pl5qsHEGH9beFQwNUXMLYGgn17J.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Choi Jin-ho</bdi></p><p class="cb-cast-role"><bdi>Mun Jeong-hun</bdi></p></a><a class="cb-cast-figure" href="/person/park-so-i/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7ZxLsQjvqMyuahnfjjuD6NRLCx4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Park So-i</bdi></p><p class="cb-cast-role"><bdi>Ban Ji-eum (young)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vZadA6ip6V2kh0VZW9RwnLcYFgW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jung Hyeon-jun</bdi></p><p class="cb-cast-role"><bdi>Mun Seo-ha (young)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/h9a5JSuaMpvckOxwIISZ9Of2NOJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gi So-you</bdi></p><p class="cb-cast-role"><bdi>Yoon Cho-won (young)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/glTQksczMwEHUYFaKkLnwMRuVr3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Cha Chung-hwa</bdi></p><p class="cb-cast-role"><bdi>Kim Ae-gyeong</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vBo7wtq50qpOgJOdQiS7UwXaqN8.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kang Myeong-ju</bdi></p><p class="cb-cast-role"><bdi>Cho Yu-seon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jvBYQNKI31wre5AjD2m25bNsMzn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Moon Dong-hyeok</bdi></p><p class="cb-cast-role"><bdi>Ban Dong-u</bdi></p></span><a class="cb-cast-figure" href="/person/lee-hae-young/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pN1iaIOP2MBhIhqli6u08Gehuut.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lee Hae-young</bdi></p><p class="cb-cast-role"><bdi>Lee Sang-hyuck</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/jChgOjgYN7Vhkc5OpBbIYG4uSTG.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/s2KfCTh8yifvoZXlTvui1m4dxnQ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/lGzE0sQLEslqGyKcxKRYkMhNZO7.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/6U7sFv09EifMcNnc3DqtdgMKuVY.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>See You in My 19th Life</bdi></h1><p><bdi>أراك في حياتي التاسعة عشرة</bdi></p><p>2023</p><p>1 season</p><p dir="auto">Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>See You in My 19th Life</bdi></h1><p><bdi>أراك في حياتي التاسعة عشرة</bdi></p><p>2023</p><p>1 season</p><p dir="auto">Ban Ji-eum can endlessly reincarnate. But when her 18th life gets cut short, she dedicates the next one to finding her now grown-up childhood love.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Informer (2018) | Out of Time Cinema</title>
-<meta name="description" content="Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Informer (2018) | Out of Time Cinema">
-<meta property="og:description" content="Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing.">
-<meta name="twitter:title" content="Informer (2018) | Out of Time Cinema">
-<meta name="twitter:description" content="Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/informer-2018/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/informer-2018/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/aTRB6WPUOCKQ3Lv5jAeHx5TgmcU.jpg">
-<meta property="og:image:alt" content="Informer (2018) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/aTRB6WPUOCKQ3Lv5jAeHx5TgmcU.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Informer (2018) | Out of Time Cinema</title><meta name="description" content="Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Informer (2018) | Out of Time Cinema"><meta property="og:description" content="Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing."><meta name="twitter:title" content="Informer (2018) | Out of Time Cinema"><meta name="twitter:description" content="Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing."><link rel="canonical" href="https://outoftimecinema.github.io/show/informer-2018/"><meta property="og:url" content="https://outoftimecinema.github.io/show/informer-2018/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/aTRB6WPUOCKQ3Lv5jAeHx5TgmcU.jpg"><meta property="og:image:alt" content="Informer (2018) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/aTRB6WPUOCKQ3Lv5jAeHx5TgmcU.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Informer","startDate":"2018","image":"https://image.tmdb.org/t/p/w500/aTRB6WPUOCKQ3Lv5jAeHx5TgmcU.jpg","description":"Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/aTRB6WPUOCKQ3Lv5jAeHx5TgmcU.jpg" alt="Poster for Informer" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Informer</bdi></h1><p class="cb-show-meta"><span>2018</span><span>1 season</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/nabhaan-rizwan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ljDpNmRnx9Mxe6DZbOMVZlGVXAN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nabhaan Rizwan</bdi></p><p class="cb-cast-role"><bdi>Raza Shar</bdi></p></a><a class="cb-cast-figure" href="/person/bel-powley/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6u8u1eWJ0hZSNFIaPp0QfzMKgL1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bel Powley</bdi></p><p class="cb-cast-role"><bdi>Holly Morten</bdi></p></a><a class="cb-cast-figure" href="/person/paddy-considine/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yFDFSlF4J1m9P0kVwBTKIHB8LYk.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paddy Considine</bdi></p><p class="cb-cast-role"><bdi>Gabe Waters</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mzgtoyaSK2N8Xl4BKb3rjzsnr8D.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Roger Jean Nsengiyumva</bdi></p><p class="cb-cast-role"><bdi>Dadir Hassan</bdi></p></span><a class="cb-cast-figure" href="/person/jessica-raine/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ocUr2sWmQ8Q0qAj3ogLxmnKjprK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jessica Raine</bdi></p><p class="cb-cast-role"><bdi>Emily Waters</bdi></p></a><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">R</span><p class="cb-cast-name"><bdi>Reiss Jeram</bdi></p><p class="cb-cast-role"><bdi>Nasir Shar</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lNpDOJn9wMkMg8XLqTvdwxDcztL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Fehinti Balogun</bdi></p><p class="cb-cast-role"><bdi>Officer Cooper</bdi></p></span><a class="cb-cast-figure" href="/person/arinze-kene/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bD8kUAc3ZEkz08dWszWnqcAQify.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Arinzé Kene</bdi></p><p class="cb-cast-role"><bdi>Sal Brahimi</bdi></p></a><a class="cb-cast-figure" href="/person/paul-tylak/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fa60rnV49DACuStH9QlZhIi7Q4p.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paul Tylak</bdi></p><p class="cb-cast-role"><bdi>Hanif Shar</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/n5BzSo4qwwtXorXfW23Osvc1HwL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Robert Whitelock</bdi></p><p class="cb-cast-role"><bdi>Officer Worrall</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lF0LL4aPoaqzKKt6UJn34dk3f3Z.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sunetra Sarker</bdi></p><p class="cb-cast-role"><bdi>Sadia Shar</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/z9CcvEWCgmVBeQtz2KvxcMfNh6U.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sharon D. Clarke</bdi></p><p class="cb-cast-role"><bdi>Rose Asante</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fvXW9cSPdWGsmJITTalEWSqnrN3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rachel Tucker</bdi></p><p class="cb-cast-role"><bdi>Sharon Collins</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/z0vhxawM8UysFKFuzpDSXzOHv2T.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rachel Sophia-Anthony</bdi></p><p class="cb-cast-role"><bdi>Nurse</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/tbxdFYVh3VtxxOuDR5VMO0upRjQ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/q73Ef9t3Gtdk2mw2IuYtUHDQ9qY.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/s9gninJAmCxR1UVYkLdbQzwq9A.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/yU6DuBZtoWwNCoQ9jYdiMggyVes.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/aTRB6WPUOCKQ3Lv5jAeHx5TgmcU.jpg" alt="Poster for Informer" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Informer</bdi></h1><p class="cb-show-meta"><span>2018</span><span>1 season</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/nabhaan-rizwan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ljDpNmRnx9Mxe6DZbOMVZlGVXAN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nabhaan Rizwan</bdi></p><p class="cb-cast-role"><bdi>Raza Shar</bdi></p></a><a class="cb-cast-figure" href="/person/bel-powley/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6u8u1eWJ0hZSNFIaPp0QfzMKgL1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bel Powley</bdi></p><p class="cb-cast-role"><bdi>Holly Morten</bdi></p></a><a class="cb-cast-figure" href="/person/paddy-considine/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yFDFSlF4J1m9P0kVwBTKIHB8LYk.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paddy Considine</bdi></p><p class="cb-cast-role"><bdi>Gabe Waters</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mzgtoyaSK2N8Xl4BKb3rjzsnr8D.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Roger Jean Nsengiyumva</bdi></p><p class="cb-cast-role"><bdi>Dadir Hassan</bdi></p></span><a class="cb-cast-figure" href="/person/jessica-raine/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ocUr2sWmQ8Q0qAj3ogLxmnKjprK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jessica Raine</bdi></p><p class="cb-cast-role"><bdi>Emily Waters</bdi></p></a><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">R</span><p class="cb-cast-name"><bdi>Reiss Jeram</bdi></p><p class="cb-cast-role"><bdi>Nasir Shar</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lNpDOJn9wMkMg8XLqTvdwxDcztL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Fehinti Balogun</bdi></p><p class="cb-cast-role"><bdi>Officer Cooper</bdi></p></span><a class="cb-cast-figure" href="/person/arinze-kene/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bD8kUAc3ZEkz08dWszWnqcAQify.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Arinzé Kene</bdi></p><p class="cb-cast-role"><bdi>Sal Brahimi</bdi></p></a><a class="cb-cast-figure" href="/person/paul-tylak/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fa60rnV49DACuStH9QlZhIi7Q4p.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paul Tylak</bdi></p><p class="cb-cast-role"><bdi>Hanif Shar</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/n5BzSo4qwwtXorXfW23Osvc1HwL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Robert Whitelock</bdi></p><p class="cb-cast-role"><bdi>Officer Worrall</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lF0LL4aPoaqzKKt6UJn34dk3f3Z.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sunetra Sarker</bdi></p><p class="cb-cast-role"><bdi>Sadia Shar</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/z9CcvEWCgmVBeQtz2KvxcMfNh6U.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sharon D. Clarke</bdi></p><p class="cb-cast-role"><bdi>Rose Asante</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fvXW9cSPdWGsmJITTalEWSqnrN3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rachel Tucker</bdi></p><p class="cb-cast-role"><bdi>Sharon Collins</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/z0vhxawM8UysFKFuzpDSXzOHv2T.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rachel Sophia-Anthony</bdi></p><p class="cb-cast-role"><bdi>Nurse</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/tbxdFYVh3VtxxOuDR5VMO0upRjQ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/q73Ef9t3Gtdk2mw2IuYtUHDQ9qY.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/s9gninJAmCxR1UVYkLdbQzwq9A.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/yU6DuBZtoWwNCoQ9jYdiMggyVes.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Informer</bdi></h1><p>2018</p><p>1 season</p><p dir="auto">Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Informer</bdi></h1><p>2018</p><p>1 season</p><p dir="auto">Raza, a young second-generation British-Pakistani man from London is coerced by Gabe, a counterterrorism officer, into informing.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

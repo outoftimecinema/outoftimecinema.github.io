@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Cassandra (2025) | Out of Time Cinema</title>
-<meta name="description" content="A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Cassandra (2025) | Out of Time Cinema">
-<meta property="og:description" content="A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there.">
-<meta name="twitter:title" content="Cassandra (2025) | Out of Time Cinema">
-<meta name="twitter:description" content="A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/cassandra-2025/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/cassandra-2025/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/62TJdt6GlzdRbyWY9RYWjljgg3b.jpg">
-<meta property="og:image:alt" content="Cassandra (2025) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/62TJdt6GlzdRbyWY9RYWjljgg3b.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Cassandra (2025) | Out of Time Cinema</title><meta name="description" content="A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Cassandra (2025) | Out of Time Cinema"><meta property="og:description" content="A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there."><meta name="twitter:title" content="Cassandra (2025) | Out of Time Cinema"><meta name="twitter:description" content="A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there."><link rel="canonical" href="https://outoftimecinema.github.io/show/cassandra-2025/"><meta property="og:url" content="https://outoftimecinema.github.io/show/cassandra-2025/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/62TJdt6GlzdRbyWY9RYWjljgg3b.jpg"><meta property="og:image:alt" content="Cassandra (2025) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/62TJdt6GlzdRbyWY9RYWjljgg3b.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Cassandra","startDate":"2025","image":"https://image.tmdb.org/t/p/w500/62TJdt6GlzdRbyWY9RYWjljgg3b.jpg","description":"A family moves into a vintage smart home and discovers that it's under the control of a virtual assistant — who will stop at nothing to keep them there."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/62TJdt6GlzdRbyWY9RYWjljgg3b.jpg" alt="Poster for Cassandra" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Cassandra</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>كساندرا</bdi></p><p class="cb-show-meta"><span>2025</span><span>1 season</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span></p></div></header><p class="cb-show-overview" dir="auto">A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/io2rNsj3J90xhRO0KqEt0t5tuMe.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lavinia Wilson</bdi></p><p class="cb-cast-role"><bdi>Cassandra</bdi></p></span><a class="cb-cast-figure" href="/person/mina-tander/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tt4qCEs4cih62LpYtbpaLB7mX1e.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mina Tander</bdi></p><p class="cb-cast-role"><bdi>Samira</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/u47AlkNpQm0AMr9zY1DnFqXQJxW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Michael Klammer</bdi></p><p class="cb-cast-role"><bdi>David</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yn2HMlBwaUicrC0PSGzCeeSVnmI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joshua Kantara</bdi></p><p class="cb-cast-role"><bdi>Fynn</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/x1sAXpEBTRVFq0yc6xkWuX166Lc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Franz Hartwig</bdi></p><p class="cb-cast-role"><bdi>Horst</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fnwsThjVdCXPCPxxsHy4Tp4CF2T.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Filip Schnack</bdi></p><p class="cb-cast-role"><bdi>Steve</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qrObcukB6V96uvtjDqWm6SBb07X.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Elias Grünthal</bdi></p><p class="cb-cast-role"><bdi>Peter 16/17</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4Dwq9sw3UWvekoQtaIkTWrJ87SI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mary Tölle</bdi></p><p class="cb-cast-role"><bdi>Junoe</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">L</span><p class="cb-cast-name"><bdi>Loredana Linglauf</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ynWQKVKY7U5Zuayv5K8kdGpwZED.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ava Petsch</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/foxCHoejCzYen4rMh37i83z0C6x.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alexandra Finder</bdi></p><p class="cb-cast-role"><bdi>Kerstin</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dLyulYkNxzDdeo7L0QvGg1IOxAf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nicole Johannhanwahr</bdi></p><p class="cb-cast-role"><bdi>Schwester Miriam</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/itM0OQgCp4EtzEFXmaosE1KnuVQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Pina Kühr</bdi></p><p class="cb-cast-role"><bdi>Birgit</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nxWvUF1ELvW6gdbikwSutVJbFrb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ruzica Hajdari</bdi></p><p class="cb-cast-role"><bdi>Frau Mehlis</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/4GAmr9BWRfVjZ3GAntm7yjVf82i.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/s94IMhiTkdJUnlsjA9U8o6CrH09.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/1opMU9Qcv4bf1mGzvfW1bnACyJF.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ul89S529oVTAUNNHXRqTvVTdQFc.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/62TJdt6GlzdRbyWY9RYWjljgg3b.jpg" alt="Poster for Cassandra" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Cassandra</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>كساندرا</bdi></p><p class="cb-show-meta"><span>2025</span><span>1 season</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span></p></div></header><p class="cb-show-overview" dir="auto">A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/io2rNsj3J90xhRO0KqEt0t5tuMe.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lavinia Wilson</bdi></p><p class="cb-cast-role"><bdi>Cassandra</bdi></p></span><a class="cb-cast-figure" href="/person/mina-tander/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tt4qCEs4cih62LpYtbpaLB7mX1e.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mina Tander</bdi></p><p class="cb-cast-role"><bdi>Samira</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/u47AlkNpQm0AMr9zY1DnFqXQJxW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Michael Klammer</bdi></p><p class="cb-cast-role"><bdi>David</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yn2HMlBwaUicrC0PSGzCeeSVnmI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joshua Kantara</bdi></p><p class="cb-cast-role"><bdi>Fynn</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/x1sAXpEBTRVFq0yc6xkWuX166Lc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Franz Hartwig</bdi></p><p class="cb-cast-role"><bdi>Horst</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fnwsThjVdCXPCPxxsHy4Tp4CF2T.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Filip Schnack</bdi></p><p class="cb-cast-role"><bdi>Steve</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qrObcukB6V96uvtjDqWm6SBb07X.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Elias Grünthal</bdi></p><p class="cb-cast-role"><bdi>Peter 16/17</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4Dwq9sw3UWvekoQtaIkTWrJ87SI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mary Tölle</bdi></p><p class="cb-cast-role"><bdi>Junoe</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">L</span><p class="cb-cast-name"><bdi>Loredana Linglauf</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ynWQKVKY7U5Zuayv5K8kdGpwZED.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ava Petsch</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/foxCHoejCzYen4rMh37i83z0C6x.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alexandra Finder</bdi></p><p class="cb-cast-role"><bdi>Kerstin</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dLyulYkNxzDdeo7L0QvGg1IOxAf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nicole Johannhanwahr</bdi></p><p class="cb-cast-role"><bdi>Schwester Miriam</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/itM0OQgCp4EtzEFXmaosE1KnuVQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Pina Kühr</bdi></p><p class="cb-cast-role"><bdi>Birgit</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nxWvUF1ELvW6gdbikwSutVJbFrb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ruzica Hajdari</bdi></p><p class="cb-cast-role"><bdi>Frau Mehlis</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/4GAmr9BWRfVjZ3GAntm7yjVf82i.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/s94IMhiTkdJUnlsjA9U8o6CrH09.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/1opMU9Qcv4bf1mGzvfW1bnACyJF.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ul89S529oVTAUNNHXRqTvVTdQFc.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Cassandra</bdi></h1><p><bdi>كساندرا</bdi></p><p>2025</p><p>1 season</p><p dir="auto">A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Cassandra</bdi></h1><p><bdi>كساندرا</bdi></p><p>2025</p><p>1 season</p><p dir="auto">A family moves into a vintage smart home and discovers that it&#39;s under the control of a virtual assistant — who will stop at nothing to keep them there.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

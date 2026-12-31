@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Gulliver&#39;s Travels (1996) | Out of Time Cinema</title>
-<meta name="description" content="Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Gulliver&#39;s Travels (1996) | Out of Time Cinema">
-<meta property="og:description" content="Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels.">
-<meta name="twitter:title" content="Gulliver&#39;s Travels (1996) | Out of Time Cinema">
-<meta name="twitter:description" content="Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/gulliver-s-travels-1996/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/gulliver-s-travels-1996/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/fBwZWaxVlAXovH3dhv3BtIjtu2O.jpg">
-<meta property="og:image:alt" content="Gulliver&#39;s Travels (1996) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/fBwZWaxVlAXovH3dhv3BtIjtu2O.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Gulliver&#39;s Travels (1996) | Out of Time Cinema</title><meta name="description" content="Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Gulliver&#39;s Travels (1996) | Out of Time Cinema"><meta property="og:description" content="Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels."><meta name="twitter:title" content="Gulliver&#39;s Travels (1996) | Out of Time Cinema"><meta name="twitter:description" content="Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels."><link rel="canonical" href="https://outoftimecinema.github.io/show/gulliver-s-travels-1996/"><meta property="og:url" content="https://outoftimecinema.github.io/show/gulliver-s-travels-1996/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/fBwZWaxVlAXovH3dhv3BtIjtu2O.jpg"><meta property="og:image:alt" content="Gulliver&#39;s Travels (1996) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/fBwZWaxVlAXovH3dhv3BtIjtu2O.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Gulliver's Travels","startDate":"1996","image":"https://image.tmdb.org/t/p/w500/fBwZWaxVlAXovH3dhv3BtIjtu2O.jpg","description":"Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/fBwZWaxVlAXovH3dhv3BtIjtu2O.jpg" alt="Poster for Gulliver&#39;s Travels" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Gulliver&#39;s Travels</bdi></h1><p class="cb-show-meta"><span>1996</span><span>1 season</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/peter-o-toole/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fElkV2pyiPfmvyhLUllKpyhG7L3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Peter O&#39;Toole</bdi></p><p class="cb-cast-role"><bdi>King of Lilliput</bdi></p></a><a class="cb-cast-figure" href="/person/ted-danson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2QUEYVhrKbOkRKeFEUnc5sJby6a.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ted Danson</bdi></p><p class="cb-cast-role"><bdi>Lemuel Gulliver</bdi></p></a><a class="cb-cast-figure" href="/person/james-fox/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fO11c8zUNNgNhYu4aLxgYiBoo6R.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>James Fox</bdi></p><p class="cb-cast-role"><bdi>Dr. Bates</bdi></p></a><a class="cb-cast-figure" href="/person/john-gielgud/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rSyG2ypOnMVOuGtDJMYt5VV1bMr.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Gielgud</bdi></p><p class="cb-cast-role"><bdi>Professor of Light</bdi></p></a><a class="cb-cast-figure" href="/person/omar-sharif/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pnDxqehpEwmJhXdS3SMxKCfDuHD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Omar Sharif</bdi></p><p class="cb-cast-role"><bdi>Sorcerer</bdi></p></a><a class="cb-cast-figure" href="/person/kristin-scott-thomas/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/axksw0vAjBPSW02ZqpcC0V8rPD7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kristin Scott Thomas</bdi></p><p class="cb-cast-role"><bdi>Immortal Gatekeeper</bdi></p></a><a class="cb-cast-figure" href="/person/alfre-woodard/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/erXesg092Pi7SHKEK2UHeimPPKf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alfre Woodard</bdi></p><p class="cb-cast-role"><bdi>Queen of Brobdingnag</bdi></p></a><a class="cb-cast-figure" href="/person/robert-hardy/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5FK7rDWRsbNwAMsHHpkpeGafFtu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Robert Hardy</bdi></p><p class="cb-cast-role"><bdi>Dr. Parnell</bdi></p></a><a class="cb-cast-figure" href="/person/geraldine-chaplin/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/teiPgoY0Fgyw4Xs07IGDsJmcsjL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Geraldine Chaplin</bdi></p><p class="cb-cast-role"><bdi>Empress Munodi</bdi></p></a><a class="cb-cast-figure" href="/person/edward-fox/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pEDs4mSeYRaZ1ky57I06Ek4b3k6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Edward Fox</bdi></p><p class="cb-cast-role"><bdi>General Limtoc</bdi></p></a><a class="cb-cast-figure" href="/person/ned-beatty/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rUNNq9CYLkyOwnyGd8QA0LzhmJf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ned Beatty</bdi></p><p class="cb-cast-role"><bdi>Farmer Grultrad</bdi></p></a><a class="cb-cast-figure" href="/person/edward-woodward/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rCaRJ1iQeKlxW316Cq3u50u0njf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Edward Woodward</bdi></p><p class="cb-cast-role"><bdi>Drunlo</bdi></p></a><a class="cb-cast-figure" href="/person/mary-steenburgen/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yJhfuqS3yXW7kLSyvRU6n3b35mq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mary Steenburgen</bdi></p><p class="cb-cast-role"><bdi>Mary Gulliver</bdi></p></a><a class="cb-cast-figure" href="/person/jonny-coyne/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6PSW0qaoY3KSnWUUv6f54NOuPC0.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jonny Coyne</bdi></p><p class="cb-cast-role"><bdi>Yahoo</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/kA2NAZ4bW6vESaIjCiWJxPsKEdM.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/fBwZWaxVlAXovH3dhv3BtIjtu2O.jpg" alt="Poster for Gulliver&#39;s Travels" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Gulliver&#39;s Travels</bdi></h1><p class="cb-show-meta"><span>1996</span><span>1 season</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/peter-o-toole/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fElkV2pyiPfmvyhLUllKpyhG7L3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Peter O&#39;Toole</bdi></p><p class="cb-cast-role"><bdi>King of Lilliput</bdi></p></a><a class="cb-cast-figure" href="/person/ted-danson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2QUEYVhrKbOkRKeFEUnc5sJby6a.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ted Danson</bdi></p><p class="cb-cast-role"><bdi>Lemuel Gulliver</bdi></p></a><a class="cb-cast-figure" href="/person/james-fox/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fO11c8zUNNgNhYu4aLxgYiBoo6R.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>James Fox</bdi></p><p class="cb-cast-role"><bdi>Dr. Bates</bdi></p></a><a class="cb-cast-figure" href="/person/john-gielgud/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rSyG2ypOnMVOuGtDJMYt5VV1bMr.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Gielgud</bdi></p><p class="cb-cast-role"><bdi>Professor of Light</bdi></p></a><a class="cb-cast-figure" href="/person/omar-sharif/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pnDxqehpEwmJhXdS3SMxKCfDuHD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Omar Sharif</bdi></p><p class="cb-cast-role"><bdi>Sorcerer</bdi></p></a><a class="cb-cast-figure" href="/person/kristin-scott-thomas/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/axksw0vAjBPSW02ZqpcC0V8rPD7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kristin Scott Thomas</bdi></p><p class="cb-cast-role"><bdi>Immortal Gatekeeper</bdi></p></a><a class="cb-cast-figure" href="/person/alfre-woodard/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/erXesg092Pi7SHKEK2UHeimPPKf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alfre Woodard</bdi></p><p class="cb-cast-role"><bdi>Queen of Brobdingnag</bdi></p></a><a class="cb-cast-figure" href="/person/robert-hardy/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5FK7rDWRsbNwAMsHHpkpeGafFtu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Robert Hardy</bdi></p><p class="cb-cast-role"><bdi>Dr. Parnell</bdi></p></a><a class="cb-cast-figure" href="/person/geraldine-chaplin/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/teiPgoY0Fgyw4Xs07IGDsJmcsjL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Geraldine Chaplin</bdi></p><p class="cb-cast-role"><bdi>Empress Munodi</bdi></p></a><a class="cb-cast-figure" href="/person/edward-fox/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pEDs4mSeYRaZ1ky57I06Ek4b3k6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Edward Fox</bdi></p><p class="cb-cast-role"><bdi>General Limtoc</bdi></p></a><a class="cb-cast-figure" href="/person/ned-beatty/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rUNNq9CYLkyOwnyGd8QA0LzhmJf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ned Beatty</bdi></p><p class="cb-cast-role"><bdi>Farmer Grultrad</bdi></p></a><a class="cb-cast-figure" href="/person/edward-woodward/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rCaRJ1iQeKlxW316Cq3u50u0njf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Edward Woodward</bdi></p><p class="cb-cast-role"><bdi>Drunlo</bdi></p></a><a class="cb-cast-figure" href="/person/mary-steenburgen/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yJhfuqS3yXW7kLSyvRU6n3b35mq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mary Steenburgen</bdi></p><p class="cb-cast-role"><bdi>Mary Gulliver</bdi></p></a><a class="cb-cast-figure" href="/person/jonny-coyne/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6PSW0qaoY3KSnWUUv6f54NOuPC0.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jonny Coyne</bdi></p><p class="cb-cast-role"><bdi>Yahoo</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/kA2NAZ4bW6vESaIjCiWJxPsKEdM.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Gulliver&#39;s Travels</bdi></h1><p>1996</p><p>1 season</p><p dir="auto">Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Gulliver&#39;s Travels</bdi></h1><p>1996</p><p>1 season</p><p dir="auto">Dr. Gulliver has returned from his journey to his family after a long absence - and tells them the story of his travels.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

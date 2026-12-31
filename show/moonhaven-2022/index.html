@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Moonhaven (2022) | Out of Time Cinema</title>
-<meta name="description" content="Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Moonhaven (2022) | Out of Time Cinema">
-<meta property="og:description" content="Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth.">
-<meta name="twitter:title" content="Moonhaven (2022) | Out of Time Cinema">
-<meta name="twitter:description" content="Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/moonhaven-2022/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/moonhaven-2022/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/nvEkr0zhe4DKdgf2ylcwFxyEFok.jpg">
-<meta property="og:image:alt" content="Moonhaven (2022) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/nvEkr0zhe4DKdgf2ylcwFxyEFok.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Moonhaven (2022) | Out of Time Cinema</title><meta name="description" content="Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Moonhaven (2022) | Out of Time Cinema"><meta property="og:description" content="Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth."><meta name="twitter:title" content="Moonhaven (2022) | Out of Time Cinema"><meta name="twitter:description" content="Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth."><link rel="canonical" href="https://outoftimecinema.github.io/show/moonhaven-2022/"><meta property="og:url" content="https://outoftimecinema.github.io/show/moonhaven-2022/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/nvEkr0zhe4DKdgf2ylcwFxyEFok.jpg"><meta property="og:image:alt" content="Moonhaven (2022) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/nvEkr0zhe4DKdgf2ylcwFxyEFok.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Moonhaven","startDate":"2022","image":"https://image.tmdb.org/t/p/w500/nvEkr0zhe4DKdgf2ylcwFxyEFok.jpg","description":"Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/nvEkr0zhe4DKdgf2ylcwFxyEFok.jpg" alt="Poster for Moonhaven" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Moonhaven</bdi></h1><p class="cb-show-meta"><span>2022</span><span>1 season</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span></p></div></header><p class="cb-show-overview" dir="auto">Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6GsMtVU9m6RzTmN2hPlUZU4xWkj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Emma McDonald</bdi></p><p class="cb-cast-role"><bdi>Bella Sway</bdi></p></span><a class="cb-cast-figure" href="/person/dominic-monaghan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/h3VEhi6cMaEdmmvoH3keWTv4vEb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dominic Monaghan</bdi></p><p class="cb-cast-role"><bdi>Paul Sarno</bdi></p></a><a class="cb-cast-figure" href="/person/joe-manganiello/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mTdACmitdrwor0Nrv5sr0u123vZ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joe Manganiello</bdi></p><p class="cb-cast-role"><bdi>Tomm Schultz</bdi></p></a><a class="cb-cast-figure" href="/person/ayelet-zurer/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wSDtipN1Ew19x7duWaNEP8kPMCx.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ayelet Zurer</bdi></p><p class="cb-cast-role"><bdi>Maite Voss</bdi></p></a><a class="cb-cast-figure" href="/person/kadeem-hardison/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/swexf3AEacs9Ep2oDcaUyE5XBdj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kadeem Hardison</bdi></p><p class="cb-cast-role"><bdi>Arlo Noon</bdi></p></a><a class="cb-cast-figure" href="/person/amara-karan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7TmZdx6Z9C8E0gAWwfnXrYZQtgP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amara Karan</bdi></p><p class="cb-cast-role"><bdi>Indira Mare</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gEDJFFXpJi9YFRYvQkD4D8bpoVY.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yazzmin Newell</bdi></p><p class="cb-cast-role"><bdi>Sonda Crux</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ejnHDJjLgFzDmlrKakokd0I103x.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Josh Tedeku</bdi></p><p class="cb-cast-role"><bdi>Wish</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9e54utcfFGmH35bTaIA9zIoNOzM.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Martha Malone</bdi></p><p class="cb-cast-role"><bdi>Elna</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cV2Hvb2niCfruaIPcnqsL3RkJFS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Adam Isla O&#39;Brien</bdi></p><p class="cb-cast-role"><bdi>Strego Nall</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mWDexYedTtNGs597TsydIcJ9ybo.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bamshad Abedi-Amin</bdi></p><p class="cb-cast-role"><bdi>Fritz</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dc51XxUU34pnJfeY2Eeh8RU9xNV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amy Ledwidge</bdi></p><p class="cb-cast-role"><bdi>Wild Child</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jCI51ktCpWANi1WywmvdPRyjL61.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Elaine Tan</bdi></p><p class="cb-cast-role"><bdi>Lone</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">G</span><p class="cb-cast-name"><bdi>George Nhat Hoang Pham</bdi></p><p class="cb-cast-role"><bdi>Roy</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/2IrxVkEzsW7axjiRLLYY3fKsDqM.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/i24GkQCesg1gS5uDyY4gGAXbOTM.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/jPo0080PheOHHHmWa2mJYfTp91i.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/iPmo0UIBhkrU94Ty7KZqOMihnJC.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/nvEkr0zhe4DKdgf2ylcwFxyEFok.jpg" alt="Poster for Moonhaven" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Moonhaven</bdi></h1><p class="cb-show-meta"><span>2022</span><span>1 season</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span></p></div></header><p class="cb-show-overview" dir="auto">Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6GsMtVU9m6RzTmN2hPlUZU4xWkj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Emma McDonald</bdi></p><p class="cb-cast-role"><bdi>Bella Sway</bdi></p></span><a class="cb-cast-figure" href="/person/dominic-monaghan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/h3VEhi6cMaEdmmvoH3keWTv4vEb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dominic Monaghan</bdi></p><p class="cb-cast-role"><bdi>Paul Sarno</bdi></p></a><a class="cb-cast-figure" href="/person/joe-manganiello/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mTdACmitdrwor0Nrv5sr0u123vZ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joe Manganiello</bdi></p><p class="cb-cast-role"><bdi>Tomm Schultz</bdi></p></a><a class="cb-cast-figure" href="/person/ayelet-zurer/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wSDtipN1Ew19x7duWaNEP8kPMCx.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ayelet Zurer</bdi></p><p class="cb-cast-role"><bdi>Maite Voss</bdi></p></a><a class="cb-cast-figure" href="/person/kadeem-hardison/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/swexf3AEacs9Ep2oDcaUyE5XBdj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kadeem Hardison</bdi></p><p class="cb-cast-role"><bdi>Arlo Noon</bdi></p></a><a class="cb-cast-figure" href="/person/amara-karan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7TmZdx6Z9C8E0gAWwfnXrYZQtgP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amara Karan</bdi></p><p class="cb-cast-role"><bdi>Indira Mare</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gEDJFFXpJi9YFRYvQkD4D8bpoVY.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yazzmin Newell</bdi></p><p class="cb-cast-role"><bdi>Sonda Crux</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ejnHDJjLgFzDmlrKakokd0I103x.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Josh Tedeku</bdi></p><p class="cb-cast-role"><bdi>Wish</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9e54utcfFGmH35bTaIA9zIoNOzM.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Martha Malone</bdi></p><p class="cb-cast-role"><bdi>Elna</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cV2Hvb2niCfruaIPcnqsL3RkJFS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Adam Isla O&#39;Brien</bdi></p><p class="cb-cast-role"><bdi>Strego Nall</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mWDexYedTtNGs597TsydIcJ9ybo.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bamshad Abedi-Amin</bdi></p><p class="cb-cast-role"><bdi>Fritz</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dc51XxUU34pnJfeY2Eeh8RU9xNV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amy Ledwidge</bdi></p><p class="cb-cast-role"><bdi>Wild Child</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jCI51ktCpWANi1WywmvdPRyjL61.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Elaine Tan</bdi></p><p class="cb-cast-role"><bdi>Lone</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">G</span><p class="cb-cast-name"><bdi>George Nhat Hoang Pham</bdi></p><p class="cb-cast-role"><bdi>Roy</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/2IrxVkEzsW7axjiRLLYY3fKsDqM.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/i24GkQCesg1gS5uDyY4gGAXbOTM.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/jPo0080PheOHHHmWa2mJYfTp91i.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/iPmo0UIBhkrU94Ty7KZqOMihnJC.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Moonhaven</bdi></h1><p>2022</p><p>1 season</p><p dir="auto">Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Moonhaven</bdi></h1><p>2022</p><p>1 season</p><p dir="auto">Bella Sway, a lunar cargo pilot and smuggler 100 years in the future, finds herself accused of a crime and marooned on Moonhaven, a utopian community set on a 500 square mile Garden of Eden built on the Moon to find solutions to the problems that will soon end civilization on Mother Earth.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>DuckTales (2017) | Out of Time Cinema</title>
-<meta name="description" content="The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="DuckTales (2017) | Out of Time Cinema">
-<meta property="og:description" content="The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world.">
-<meta name="twitter:title" content="DuckTales (2017) | Out of Time Cinema">
-<meta name="twitter:description" content="The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/ducktales-2017/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/ducktales-2017/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/3klapeIKLp9IBy4uHo7szTeMTdQ.jpg">
-<meta property="og:image:alt" content="DuckTales (2017) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/3klapeIKLp9IBy4uHo7szTeMTdQ.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>DuckTales (2017) | Out of Time Cinema</title><meta name="description" content="The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="DuckTales (2017) | Out of Time Cinema"><meta property="og:description" content="The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world."><meta name="twitter:title" content="DuckTales (2017) | Out of Time Cinema"><meta name="twitter:description" content="The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world."><link rel="canonical" href="https://outoftimecinema.github.io/show/ducktales-2017/"><meta property="og:url" content="https://outoftimecinema.github.io/show/ducktales-2017/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/3klapeIKLp9IBy4uHo7szTeMTdQ.jpg"><meta property="og:image:alt" content="DuckTales (2017) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/3klapeIKLp9IBy4uHo7szTeMTdQ.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"DuckTales","startDate":"2017","image":"https://image.tmdb.org/t/p/w500/3klapeIKLp9IBy4uHo7szTeMTdQ.jpg","description":"The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/3klapeIKLp9IBy4uHo7szTeMTdQ.jpg" alt="Poster for DuckTales" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>DuckTales</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>قصص بطوطية الجديدة</bdi></p><p class="cb-show-meta"><span>2017</span><span>3 seasons</span><span class="cb-show-tag">Family</span><span class="cb-show-tag">Comedy</span><span class="cb-show-tag">Animation</span></p></div></header><p class="cb-show-overview" dir="auto">The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/david-tennant/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/syFdcmvI86Pn5YYfZLZlbkvCsj3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Tennant</bdi></p><p class="cb-cast-role"><bdi>Scrooge McDuck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/danny-pudi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/w0zT8Y2dQHU8FgV03NJoHJE6tmD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Danny Pudi</bdi></p><p class="cb-cast-role"><bdi>Huey Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/ben-schwartz/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hWEQe66jXUAGVhbU5dy8s0IrrAQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ben Schwartz</bdi></p><p class="cb-cast-role"><bdi>Dewey Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/bobby-moynihan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gOvwNz5joi5yWJ7dAhuF8WA2aas.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bobby Moynihan</bdi></p><p class="cb-cast-role"><bdi>Louie Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/kate-micucci/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lgmIxZ59bnYflbkWyAfmWi0bUsT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kate Micucci</bdi></p><p class="cb-cast-role"><bdi>Webby Vanderquack (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/beck-bennett/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xbcVvJ1a7qUIdyYb4PJewFlNFu4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Beck Bennett</bdi></p><p class="cb-cast-role"><bdi>Launchpad McQuack (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2tKnfTA0gh6QnTcHb18hj8o70uG.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Toks Olagundoye</bdi></p><p class="cb-cast-role"><bdi>Mrs. Beakley (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/tony-anselmo/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8ocCq9OxVg7A0g7hf7EqeT0QenX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tony Anselmo</bdi></p><p class="cb-cast-role"><bdi>Donald Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/keith-ferguson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8EvTlmOhP34EZFEGsznqjbr4o4q.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Keith Ferguson</bdi></p><p class="cb-cast-role"><bdi>Flintheart Glomgold (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/paget-brewster/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nq9ZuGPvzyfS8dOuPWTQUw7Igxg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paget Brewster</bdi></p><p class="cb-cast-role"><bdi>Della Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/kari-wahlgren/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kc0BOnSdzCfq8w9qoNVEm5K12x1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kari Wahlgren</bdi></p><p class="cb-cast-role"><bdi>Roxanne Featherly (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/eric-bauza/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lQl3CAkX5mY49bJUCGozO3wE6u1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Eric Bauza</bdi></p><p class="cb-cast-role"><bdi>Big Time Beagle / Bouncer Beagle / Burger Beagle (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/april-winchell/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/twx3xkmvRAuHHJp3xUd1sbxTZRS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>April Winchell</bdi></p><p class="cb-cast-role"><bdi>Black Heron (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/jim-rash/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cXat9HZ5ajQZsrAZ8xE4zIEVEcb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jim Rash</bdi></p><p class="cb-cast-role"><bdi>Gyro Gearloose (voice)</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/tco0lyOHy3bjy2hyishbuCk0Yvg.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/yxMxky9d4TFutcwF9tadm8Jcqnd.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/dY41cmcYWl78PDiH5iAyCKLj2ah.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/vQi8foJKdvefFdW2GuxuqKxUEt5.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/3klapeIKLp9IBy4uHo7szTeMTdQ.jpg" alt="Poster for DuckTales" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>DuckTales</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>قصص بطوطية الجديدة</bdi></p><p class="cb-show-meta"><span>2017</span><span>3 seasons</span><span class="cb-show-tag">Family</span><span class="cb-show-tag">Comedy</span><span class="cb-show-tag">Animation</span></p></div></header><p class="cb-show-overview" dir="auto">The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/david-tennant/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/syFdcmvI86Pn5YYfZLZlbkvCsj3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Tennant</bdi></p><p class="cb-cast-role"><bdi>Scrooge McDuck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/danny-pudi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/w0zT8Y2dQHU8FgV03NJoHJE6tmD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Danny Pudi</bdi></p><p class="cb-cast-role"><bdi>Huey Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/ben-schwartz/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hWEQe66jXUAGVhbU5dy8s0IrrAQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ben Schwartz</bdi></p><p class="cb-cast-role"><bdi>Dewey Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/bobby-moynihan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gOvwNz5joi5yWJ7dAhuF8WA2aas.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bobby Moynihan</bdi></p><p class="cb-cast-role"><bdi>Louie Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/kate-micucci/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lgmIxZ59bnYflbkWyAfmWi0bUsT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kate Micucci</bdi></p><p class="cb-cast-role"><bdi>Webby Vanderquack (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/beck-bennett/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xbcVvJ1a7qUIdyYb4PJewFlNFu4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Beck Bennett</bdi></p><p class="cb-cast-role"><bdi>Launchpad McQuack (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2tKnfTA0gh6QnTcHb18hj8o70uG.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Toks Olagundoye</bdi></p><p class="cb-cast-role"><bdi>Mrs. Beakley (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/tony-anselmo/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8ocCq9OxVg7A0g7hf7EqeT0QenX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tony Anselmo</bdi></p><p class="cb-cast-role"><bdi>Donald Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/keith-ferguson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8EvTlmOhP34EZFEGsznqjbr4o4q.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Keith Ferguson</bdi></p><p class="cb-cast-role"><bdi>Flintheart Glomgold (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/paget-brewster/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nq9ZuGPvzyfS8dOuPWTQUw7Igxg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paget Brewster</bdi></p><p class="cb-cast-role"><bdi>Della Duck (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/kari-wahlgren/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kc0BOnSdzCfq8w9qoNVEm5K12x1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kari Wahlgren</bdi></p><p class="cb-cast-role"><bdi>Roxanne Featherly (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/eric-bauza/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lQl3CAkX5mY49bJUCGozO3wE6u1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Eric Bauza</bdi></p><p class="cb-cast-role"><bdi>Big Time Beagle / Bouncer Beagle / Burger Beagle (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/april-winchell/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/twx3xkmvRAuHHJp3xUd1sbxTZRS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>April Winchell</bdi></p><p class="cb-cast-role"><bdi>Black Heron (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/jim-rash/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cXat9HZ5ajQZsrAZ8xE4zIEVEcb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jim Rash</bdi></p><p class="cb-cast-role"><bdi>Gyro Gearloose (voice)</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/tco0lyOHy3bjy2hyishbuCk0Yvg.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/yxMxky9d4TFutcwF9tadm8Jcqnd.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/dY41cmcYWl78PDiH5iAyCKLj2ah.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/vQi8foJKdvefFdW2GuxuqKxUEt5.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>DuckTales</bdi></h1><p><bdi>قصص بطوطية الجديدة</bdi></p><p>2017</p><p>3 seasons</p><p dir="auto">The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>DuckTales</bdi></h1><p><bdi>قصص بطوطية الجديدة</bdi></p><p>2017</p><p>3 seasons</p><p dir="auto">The adventures of billionaire Scrooge McDuck and his nephews Huey, Dewey and Louie, their famous uncle Donald Duck, pilot extraordinaire Launchpad, Mrs. Beakly, Webby and Roboduck. Adventures and hidden treasures are everywhere, in their hometown Duckburg and all around the world.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

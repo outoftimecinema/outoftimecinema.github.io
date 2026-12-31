@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Navillera (2021) | Out of Time Cinema</title>
-<meta name="description" content="A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Navillera (2021) | Out of Time Cinema">
-<meta property="og:description" content="A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos.">
-<meta name="twitter:title" content="Navillera (2021) | Out of Time Cinema">
-<meta name="twitter:description" content="A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/navillera-2021/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/navillera-2021/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/pBd6pEhszsWk95TrUqo4bdXhH8T.jpg">
-<meta property="og:image:alt" content="Navillera (2021) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/pBd6pEhszsWk95TrUqo4bdXhH8T.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Navillera (2021) | Out of Time Cinema</title><meta name="description" content="A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Navillera (2021) | Out of Time Cinema"><meta property="og:description" content="A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos."><meta name="twitter:title" content="Navillera (2021) | Out of Time Cinema"><meta name="twitter:description" content="A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos."><link rel="canonical" href="https://outoftimecinema.github.io/show/navillera-2021/"><meta property="og:url" content="https://outoftimecinema.github.io/show/navillera-2021/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/pBd6pEhszsWk95TrUqo4bdXhH8T.jpg"><meta property="og:image:alt" content="Navillera (2021) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/pBd6pEhszsWk95TrUqo4bdXhH8T.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Navillera","startDate":"2021","image":"https://image.tmdb.org/t/p/w500/pBd6pEhszsWk95TrUqo4bdXhH8T.jpg","description":"A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/pBd6pEhszsWk95TrUqo4bdXhH8T.jpg" alt="Poster for Navillera" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Navillera</bdi></h1><p class="cb-show-meta"><span>2021</span><span>1 season</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/park-in-hwan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nQ9gZB2u5SXNnwTU8FLlIVYZBOS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Park In-hwan</bdi></p><p class="cb-cast-role"><bdi>Sim Deok-chul</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/83fLAMMb1LGT8YZ4dgRI0fti3az.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Song Kang</bdi></p><p class="cb-cast-role"><bdi>Lee Chae-rok</bdi></p></span><a class="cb-cast-figure" href="/person/na-moon-hee/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ly5hCJSjgCM0i2JQ0xeWqJZSliR.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Na Moon-hee</bdi></p><p class="cb-cast-role"><bdi>Choi Hae-nam</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pgbRiu3BXigH5nZyN5JBcmrVZKW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hong Seung-hee</bdi></p><p class="cb-cast-role"><bdi>Sim Eun-ho</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8mTd6HpLDFK2cwiWhoyZO78A5n1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Tae-hun</bdi></p><p class="cb-cast-role"><bdi>Ki Seung-joo</bdi></p></span><a class="cb-cast-figure" href="/person/kim-soo-jin/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/72tFyGXH1ta8oV0ojOBKi61FIGW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Soo-jin</bdi></p><p class="cb-cast-role"><bdi>Sim Seong-suk</bdi></p></a><a class="cb-cast-figure" href="/person/yoon-ji-hye/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7zePMNGe149OzzsyVCdL0Mx1dT2.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yoon Ji-hye</bdi></p><p class="cb-cast-role"><bdi>Eun So-ri</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/v8fV4J25t4RqljGus8mmQqW4lSH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lee So-yeong</bdi></p><p class="cb-cast-role"><bdi>Yoo An-na</bdi></p></span><a class="cb-cast-figure" href="/person/jung-hae-kyun/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7aQvZovyPuVGVrvc694ThJVYeMK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jung Hae-kyun</bdi></p><p class="cb-cast-role"><bdi>Sim Seong-san</bdi></p></a><a class="cb-cast-figure" href="/person/jo-bok-rae/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/y8JQtClMu7rOp7ZFFWOmcD2TMcJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jo Bok-rae</bdi></p><p class="cb-cast-role"><bdi>Sim Seong-gwan</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kMljH91HGp7HugKi7hRc7xMKl9M.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shin Eun-jung</bdi></p><p class="cb-cast-role"><bdi>Kim Ae-ran</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sBw6b7u9f8rE0J7UeByF60YP6YI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jung Hee-tae</bdi></p><p class="cb-cast-role"><bdi>Young-il</bdi></p></span><a class="cb-cast-figure" href="/person/cho-seong-ha/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rVJRXGHjDSWkC58SgBYfMbeAm1t.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Cho Seong-ha</bdi></p><p class="cb-cast-role"><bdi>Lee Moo-young</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jyB7cCJoVMPSU6hGxaMq7I0NBg2.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Hyun-mok</bdi></p><p class="cb-cast-role"><bdi>Kim Se-jong</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/ylS5KdDgb8s4Y7P3sDifrizvmA4.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/iSAH9nH10hke3IW9woUSnTmSHm4.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/oiM1fNM6ZFYo2g231RdvmnvWkp3.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/td2DHI3Yk1HX8PkLQdUDjIayiU8.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/pBd6pEhszsWk95TrUqo4bdXhH8T.jpg" alt="Poster for Navillera" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Navillera</bdi></h1><p class="cb-show-meta"><span>2021</span><span>1 season</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/park-in-hwan/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nQ9gZB2u5SXNnwTU8FLlIVYZBOS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Park In-hwan</bdi></p><p class="cb-cast-role"><bdi>Sim Deok-chul</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/83fLAMMb1LGT8YZ4dgRI0fti3az.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Song Kang</bdi></p><p class="cb-cast-role"><bdi>Lee Chae-rok</bdi></p></span><a class="cb-cast-figure" href="/person/na-moon-hee/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ly5hCJSjgCM0i2JQ0xeWqJZSliR.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Na Moon-hee</bdi></p><p class="cb-cast-role"><bdi>Choi Hae-nam</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pgbRiu3BXigH5nZyN5JBcmrVZKW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hong Seung-hee</bdi></p><p class="cb-cast-role"><bdi>Sim Eun-ho</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8mTd6HpLDFK2cwiWhoyZO78A5n1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Tae-hun</bdi></p><p class="cb-cast-role"><bdi>Ki Seung-joo</bdi></p></span><a class="cb-cast-figure" href="/person/kim-soo-jin/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/72tFyGXH1ta8oV0ojOBKi61FIGW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Soo-jin</bdi></p><p class="cb-cast-role"><bdi>Sim Seong-suk</bdi></p></a><a class="cb-cast-figure" href="/person/yoon-ji-hye/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7zePMNGe149OzzsyVCdL0Mx1dT2.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yoon Ji-hye</bdi></p><p class="cb-cast-role"><bdi>Eun So-ri</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/v8fV4J25t4RqljGus8mmQqW4lSH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lee So-yeong</bdi></p><p class="cb-cast-role"><bdi>Yoo An-na</bdi></p></span><a class="cb-cast-figure" href="/person/jung-hae-kyun/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7aQvZovyPuVGVrvc694ThJVYeMK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jung Hae-kyun</bdi></p><p class="cb-cast-role"><bdi>Sim Seong-san</bdi></p></a><a class="cb-cast-figure" href="/person/jo-bok-rae/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/y8JQtClMu7rOp7ZFFWOmcD2TMcJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jo Bok-rae</bdi></p><p class="cb-cast-role"><bdi>Sim Seong-gwan</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kMljH91HGp7HugKi7hRc7xMKl9M.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shin Eun-jung</bdi></p><p class="cb-cast-role"><bdi>Kim Ae-ran</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sBw6b7u9f8rE0J7UeByF60YP6YI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jung Hee-tae</bdi></p><p class="cb-cast-role"><bdi>Young-il</bdi></p></span><a class="cb-cast-figure" href="/person/cho-seong-ha/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rVJRXGHjDSWkC58SgBYfMbeAm1t.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Cho Seong-ha</bdi></p><p class="cb-cast-role"><bdi>Lee Moo-young</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jyB7cCJoVMPSU6hGxaMq7I0NBg2.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Hyun-mok</bdi></p><p class="cb-cast-role"><bdi>Kim Se-jong</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/ylS5KdDgb8s4Y7P3sDifrizvmA4.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/iSAH9nH10hke3IW9woUSnTmSHm4.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/oiM1fNM6ZFYo2g231RdvmnvWkp3.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/td2DHI3Yk1HX8PkLQdUDjIayiU8.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Navillera</bdi></h1><p>2021</p><p>1 season</p><p dir="auto">A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Navillera</bdi></h1><p>2021</p><p>1 season</p><p dir="auto">A 70-year-old with a dream and a 23-year-old with a gift lift each other out of harsh realities and rise to the challenge of becoming ballerinos.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

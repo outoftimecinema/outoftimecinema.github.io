@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Alice (2020) | Out of Time Cinema</title>
-<meta name="description" content="It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prop">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Alice (2020) | Out of Time Cinema">
-<meta property="og:description" content="It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prop">
-<meta name="twitter:title" content="Alice (2020) | Out of Time Cinema">
-<meta name="twitter:description" content="It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prop">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/alice-2020/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/alice-2020/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/o9RCm67BVGmqYyr1S3vfR2z22Yk.jpg">
-<meta property="og:image:alt" content="Alice (2020) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/o9RCm67BVGmqYyr1S3vfR2z22Yk.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Alice (2020) | Out of Time Cinema</title><meta name="description" content="It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prop"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Alice (2020) | Out of Time Cinema"><meta property="og:description" content="It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prop"><meta name="twitter:title" content="Alice (2020) | Out of Time Cinema"><meta name="twitter:description" content="It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prop"><link rel="canonical" href="https://outoftimecinema.github.io/show/alice-2020/"><meta property="og:url" content="https://outoftimecinema.github.io/show/alice-2020/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/o9RCm67BVGmqYyr1S3vfR2z22Yk.jpg"><meta property="og:image:alt" content="Alice (2020) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/o9RCm67BVGmqYyr1S3vfR2z22Yk.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Alice","startDate":"2020","image":"https://image.tmdb.org/t/p/w500/o9RCm67BVGmqYyr1S3vfR2z22Yk.jpg","description":"It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prop"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/o9RCm67BVGmqYyr1S3vfR2z22Yk.jpg" alt="Poster for Alice" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Alice</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>أليس</bdi></p><p class="cb-show-meta"><span>2020</span><span>1 season</span><span class="cb-show-tag">Science fiction</span></p></div></header><p class="cb-show-overview" dir="auto">It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prophecy, Tae Yi realizes she’s pregnant and decides to stay in the past by herself. She changes her name to Park Sun Young and eventually gives birth to a beautiful son named Park Jin Gyeom, whose mental health suffers due to radiation exposure. Fast forward to the year 2010, and Sun Young is murdered by someone. 10 years after her death, her son Jin Gyeom is on a mission to find who is responsible for his mother’s death. But while searching, he runs into Yoon Tae Yi, a physics professor who looks exactly like this mother. What will become of these individuals caught tragically between time and space?</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7ruHMfaI5YeJKfQBpUrri31SpL4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Hee-seon</bdi></p><p class="cb-cast-role"><bdi>Yoon Tae-yi</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wENUuZX03IgMNjONdpSRRVF5nKn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joo Won</bdi></p><p class="cb-cast-role"><bdi>Park Jin-gyeom</bdi></p></span><a class="cb-cast-figure" href="/person/kwak-si-yang/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8fHGivHyjPxWjLFNlFratxey0To.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kwak Si-yang</bdi></p><p class="cb-cast-role"><bdi>Yoo Min-hyuk</bdi></p></a><a class="cb-cast-figure" href="/person/choi-won-young/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fd6mthn1EonRrsk2WTtfQhzHCgn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Choi Won-young</bdi></p><p class="cb-cast-role"><bdi>Seok Oh-won</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ySuDqGLyHntJ7mkKKdqJMOCvAs4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lee Da-in</bdi></p><p class="cb-cast-role"><bdi>Kim Do-yeon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tn2g5D33zqea9eKTpwVFFneyr2s.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yeon Woo</bdi></p><p class="cb-cast-role"><bdi>Yoon Tae Yeon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hqR7waJDYkOspnosemMkD2Wm4rO.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bae Hae-sun</bdi></p><p class="cb-cast-role"><bdi>Kim In-sook</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bMYeWZ9PvomlMR2ET6sVVihGyGa.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lim Jae-hyeok</bdi></p><p class="cb-cast-role"><bdi>Lee Dae-jin</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6kNExjbsWv5OUoLI5DkT73C9WYB.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Song Ji-hyuk</bdi></p><p class="cb-cast-role"><bdi>Hong Jung-wook</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vNHwACYlkCGs75KbfQBnjfOjoSt.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Ji-yoo</bdi></p><p class="cb-cast-role"><bdi>Yoon Tae-Yi [Young]</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dvPYQdQ8r05pGk088pXGAxDmKe.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Carson Allen</bdi></p><p class="cb-cast-role"><bdi>English teacher</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/39LS8R75xQplgbR3CxzbXYFEE4P.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lee Kwang-se</bdi></p><p class="cb-cast-role"><bdi>Antique Dealer</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/o8JpebVQkkSeF4qvKEhdvndQntP.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/v01S6x490PLKVat95l3xL7Y8UqD.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/oPl63mJBoJJTGwERHTYhWjhA3jY.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/1TdKAuNZkinm1oZJKdczkzaNdi8.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/o9RCm67BVGmqYyr1S3vfR2z22Yk.jpg" alt="Poster for Alice" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Alice</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>أليس</bdi></p><p class="cb-show-meta"><span>2020</span><span>1 season</span><span class="cb-show-tag">Science fiction</span></p></div></header><p class="cb-show-overview" dir="auto">It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prophecy, Tae Yi realizes she’s pregnant and decides to stay in the past by herself. She changes her name to Park Sun Young and eventually gives birth to a beautiful son named Park Jin Gyeom, whose mental health suffers due to radiation exposure. Fast forward to the year 2010, and Sun Young is murdered by someone. 10 years after her death, her son Jin Gyeom is on a mission to find who is responsible for his mother’s death. But while searching, he runs into Yoon Tae Yi, a physics professor who looks exactly like this mother. What will become of these individuals caught tragically between time and space?</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7ruHMfaI5YeJKfQBpUrri31SpL4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Hee-seon</bdi></p><p class="cb-cast-role"><bdi>Yoon Tae-yi</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wENUuZX03IgMNjONdpSRRVF5nKn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joo Won</bdi></p><p class="cb-cast-role"><bdi>Park Jin-gyeom</bdi></p></span><a class="cb-cast-figure" href="/person/kwak-si-yang/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8fHGivHyjPxWjLFNlFratxey0To.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kwak Si-yang</bdi></p><p class="cb-cast-role"><bdi>Yoo Min-hyuk</bdi></p></a><a class="cb-cast-figure" href="/person/choi-won-young/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fd6mthn1EonRrsk2WTtfQhzHCgn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Choi Won-young</bdi></p><p class="cb-cast-role"><bdi>Seok Oh-won</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ySuDqGLyHntJ7mkKKdqJMOCvAs4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lee Da-in</bdi></p><p class="cb-cast-role"><bdi>Kim Do-yeon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tn2g5D33zqea9eKTpwVFFneyr2s.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yeon Woo</bdi></p><p class="cb-cast-role"><bdi>Yoon Tae Yeon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hqR7waJDYkOspnosemMkD2Wm4rO.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bae Hae-sun</bdi></p><p class="cb-cast-role"><bdi>Kim In-sook</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bMYeWZ9PvomlMR2ET6sVVihGyGa.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lim Jae-hyeok</bdi></p><p class="cb-cast-role"><bdi>Lee Dae-jin</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6kNExjbsWv5OUoLI5DkT73C9WYB.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Song Ji-hyuk</bdi></p><p class="cb-cast-role"><bdi>Hong Jung-wook</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vNHwACYlkCGs75KbfQBnjfOjoSt.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kim Ji-yoo</bdi></p><p class="cb-cast-role"><bdi>Yoon Tae-Yi [Young]</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dvPYQdQ8r05pGk088pXGAxDmKe.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Carson Allen</bdi></p><p class="cb-cast-role"><bdi>English teacher</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/39LS8R75xQplgbR3CxzbXYFEE4P.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lee Kwang-se</bdi></p><p class="cb-cast-role"><bdi>Antique Dealer</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/o8JpebVQkkSeF4qvKEhdvndQntP.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/v01S6x490PLKVat95l3xL7Y8UqD.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/oPl63mJBoJJTGwERHTYhWjhA3jY.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/1TdKAuNZkinm1oZJKdczkzaNdi8.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Alice</bdi></h1><p><bdi>أليس</bdi></p><p>2020</p><p>1 season</p><p dir="auto">It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prophecy, Tae Yi realizes she’s pregnant and decides to stay in the past by herself. She changes her name to Park Sun Young and eventually gives birth to a beautiful son named Park Jin Gyeom, whose mental health suffers due to radiation exposure. Fast forward to the year 2010, and Sun Young is murdered by someone. 10 years after her death, her son Jin Gyeom is on a mission to find who is responsible for his mother’s death. But while searching, he runs into Yoon Tae Yi, a physics professor who looks exactly like this mother. What will become of these individuals caught tragically between time and space?</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Alice</bdi></h1><p><bdi>أليس</bdi></p><p>2020</p><p>1 season</p><p dir="auto">It’s the year 2050 and time travel exists thanks to Alice, the mechanism through which the intriguing practice is made possible. But a rumor based on a prophecy beings to spread about time travel coming to an end. When You Min Hyuk and Yoon Tae Yi are sent to the year 1992 to find out about the prophecy, Tae Yi realizes she’s pregnant and decides to stay in the past by herself. She changes her name to Park Sun Young and eventually gives birth to a beautiful son named Park Jin Gyeom, whose mental health suffers due to radiation exposure. Fast forward to the year 2010, and Sun Young is murdered by someone. 10 years after her death, her son Jin Gyeom is on a mission to find who is responsible for his mother’s death. But while searching, he runs into Yoon Tae Yi, a physics professor who looks exactly like this mother. What will become of these individuals caught tragically between time and space?</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

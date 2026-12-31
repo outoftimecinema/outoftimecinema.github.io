@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Baccano! (2007) | Out of Time Cinema</title>
-<meta name="description" content="Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Baccano! (2007) | Out of Time Cinema">
-<meta property="og:description" content="Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country.">
-<meta name="twitter:title" content="Baccano! (2007) | Out of Time Cinema">
-<meta name="twitter:description" content="Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/baccano-2007/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/baccano-2007/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/jC4xEYiaGbgZkQSy1hOHbXhKh5D.jpg">
-<meta property="og:image:alt" content="Baccano! (2007) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/jC4xEYiaGbgZkQSy1hOHbXhKh5D.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Baccano! (2007) | Out of Time Cinema</title><meta name="description" content="Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Baccano! (2007) | Out of Time Cinema"><meta property="og:description" content="Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country."><meta name="twitter:title" content="Baccano! (2007) | Out of Time Cinema"><meta name="twitter:description" content="Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country."><link rel="canonical" href="https://outoftimecinema.github.io/show/baccano-2007/"><meta property="og:url" content="https://outoftimecinema.github.io/show/baccano-2007/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/jC4xEYiaGbgZkQSy1hOHbXhKh5D.jpg"><meta property="og:image:alt" content="Baccano! (2007) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/jC4xEYiaGbgZkQSy1hOHbXhKh5D.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Baccano!","startDate":"2007","image":"https://image.tmdb.org/t/p/w500/jC4xEYiaGbgZkQSy1hOHbXhKh5D.jpg","description":"Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/jC4xEYiaGbgZkQSy1hOHbXhKh5D.jpg" alt="Poster for Baccano!" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Baccano!</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>باكانو!</bdi></p><p class="cb-show-meta"><span>2007</span><span>1 season</span><span class="cb-show-tag">Comedy</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Animation</span><span class="cb-show-tag">Crime</span><span class="cb-show-tag">Mystery</span></p></div></header><p class="cb-show-overview" dir="auto">Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/masaya-onosaka/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zaqlNEMaVBdwXHfdI4VSUgc3h0K.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Masaya Onosaka</bdi></p><p class="cb-cast-role"><bdi>Isaac Dian (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4hXn9Jl4UDyhpco4nwcigNwKSdu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sayaka Aoki</bdi></p><p class="cb-cast-role"><bdi>Miria Harvent (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/daisuke-sakaguchi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cP9lnoYSCyIpSlUkZN4k6RoD7fF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Daisuke Sakaguchi</bdi></p><p class="cb-cast-role"><bdi>Jacuzzi Splot (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/hiroyuki-yoshino/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nZQbjjvAjPpjGYenY7kLDtW9e7N.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiroyuki Yoshino</bdi></p><p class="cb-cast-role"><bdi>Firo Prochainezo (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/kinryu-arimoto/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5hwTs6JJp6BEyyd26YBsrDX7pj9.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kinryu Arimoto</bdi></p><p class="cb-cast-role"><bdi>Szilard Quates (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zcgbjwPHY9YV4UMpm6bvFXorWCJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mitsuru Miyamoto</bdi></p><p class="cb-cast-role"><bdi>Maiza Avaro (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6CIsUKnB9DLjjMdbcPch3kmuf85.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryo Hirohashi</bdi></p><p class="cb-cast-role"><bdi>Chane Laforet (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/yu-kobayashi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/p3OKrnliz2C8ub14Pn5pN3T8Q9B.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yu Kobayashi</bdi></p><p class="cb-cast-role"><bdi>Nice Holystone (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/sanae-kobayashi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yMNnNg1ouQtSaieUYk9KNizuLSV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sanae Kobayashi</bdi></p><p class="cb-cast-role"><bdi>Ennis (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/plEZZj1gMzFXKeq6jtljSygs7wi.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Akemi Kanda</bdi></p><p class="cb-cast-role"><bdi>Czeslaw Meyer (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/keiji-fujiwara/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hbfBiFiEvD8u3vikl6hUNLKF7Lv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Keiji Fujiwara</bdi></p><p class="cb-cast-role"><bdi>Ladd Russo (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/takehito-koyasu/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8uBkNDKPNmp9JWgMUI02NVyfhi1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Takehito Koyasu</bdi></p><p class="cb-cast-role"><bdi>Luck Gandor (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wh1k6kZlFCwFG00993HWMmDYJVK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Atsushi Imaruoka</bdi></p><p class="cb-cast-role"><bdi>Dallas Genoard (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/marina-inoue/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/f7PuEx1h2g4FLgMzk9wCrWuS9Eu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Marina Inoue</bdi></p><p class="cb-cast-role"><bdi>Eve Genoard (voice)</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/1KQYzDvPhe6XDycqmL4jb7QO51d.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/1szKwueitaHGfnDR26cYc1ES60B.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/33EKAsW4ASkZgVvUovT5lMBUdVF.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/sxT65VXVB0E4l3SHohJ9jnBPTjC.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/jC4xEYiaGbgZkQSy1hOHbXhKh5D.jpg" alt="Poster for Baccano!" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Baccano!</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>باكانو!</bdi></p><p class="cb-show-meta"><span>2007</span><span>1 season</span><span class="cb-show-tag">Comedy</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Animation</span><span class="cb-show-tag">Crime</span><span class="cb-show-tag">Mystery</span></p></div></header><p class="cb-show-overview" dir="auto">Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/masaya-onosaka/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zaqlNEMaVBdwXHfdI4VSUgc3h0K.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Masaya Onosaka</bdi></p><p class="cb-cast-role"><bdi>Isaac Dian (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4hXn9Jl4UDyhpco4nwcigNwKSdu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sayaka Aoki</bdi></p><p class="cb-cast-role"><bdi>Miria Harvent (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/daisuke-sakaguchi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cP9lnoYSCyIpSlUkZN4k6RoD7fF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Daisuke Sakaguchi</bdi></p><p class="cb-cast-role"><bdi>Jacuzzi Splot (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/hiroyuki-yoshino/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nZQbjjvAjPpjGYenY7kLDtW9e7N.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiroyuki Yoshino</bdi></p><p class="cb-cast-role"><bdi>Firo Prochainezo (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/kinryu-arimoto/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5hwTs6JJp6BEyyd26YBsrDX7pj9.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kinryu Arimoto</bdi></p><p class="cb-cast-role"><bdi>Szilard Quates (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zcgbjwPHY9YV4UMpm6bvFXorWCJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mitsuru Miyamoto</bdi></p><p class="cb-cast-role"><bdi>Maiza Avaro (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6CIsUKnB9DLjjMdbcPch3kmuf85.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryo Hirohashi</bdi></p><p class="cb-cast-role"><bdi>Chane Laforet (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/yu-kobayashi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/p3OKrnliz2C8ub14Pn5pN3T8Q9B.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yu Kobayashi</bdi></p><p class="cb-cast-role"><bdi>Nice Holystone (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/sanae-kobayashi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yMNnNg1ouQtSaieUYk9KNizuLSV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sanae Kobayashi</bdi></p><p class="cb-cast-role"><bdi>Ennis (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/plEZZj1gMzFXKeq6jtljSygs7wi.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Akemi Kanda</bdi></p><p class="cb-cast-role"><bdi>Czeslaw Meyer (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/keiji-fujiwara/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hbfBiFiEvD8u3vikl6hUNLKF7Lv.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Keiji Fujiwara</bdi></p><p class="cb-cast-role"><bdi>Ladd Russo (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/takehito-koyasu/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8uBkNDKPNmp9JWgMUI02NVyfhi1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Takehito Koyasu</bdi></p><p class="cb-cast-role"><bdi>Luck Gandor (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wh1k6kZlFCwFG00993HWMmDYJVK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Atsushi Imaruoka</bdi></p><p class="cb-cast-role"><bdi>Dallas Genoard (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/marina-inoue/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/f7PuEx1h2g4FLgMzk9wCrWuS9Eu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Marina Inoue</bdi></p><p class="cb-cast-role"><bdi>Eve Genoard (voice)</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/1KQYzDvPhe6XDycqmL4jb7QO51d.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/1szKwueitaHGfnDR26cYc1ES60B.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/33EKAsW4ASkZgVvUovT5lMBUdVF.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/sxT65VXVB0E4l3SHohJ9jnBPTjC.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Baccano!</bdi></h1><p><bdi>باكانو!</bdi></p><p>2007</p><p>1 season</p><p dir="auto">Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Baccano!</bdi></h1><p><bdi>باكانو!</bdi></p><p>2007</p><p>1 season</p><p dir="auto">Alchemists, swindlers, thieves, and gangsters cross paths on The Flying Pussyfoot, a 1930s American transcontinental train, as it embarks on a legendary voyage that leaves a trail of blood all over the country.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Newhart (1982) | Out of Time Cinema</title>
-<meta name="description" content="Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of ">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Newhart (1982) | Out of Time Cinema">
-<meta property="og:description" content="Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of ">
-<meta name="twitter:title" content="Newhart (1982) | Out of Time Cinema">
-<meta name="twitter:description" content="Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of ">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/newhart-1982/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/newhart-1982/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/zBI5YcdsftGE9F6zY6UwYVybsdY.jpg">
-<meta property="og:image:alt" content="Newhart (1982) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/zBI5YcdsftGE9F6zY6UwYVybsdY.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Newhart (1982) | Out of Time Cinema</title><meta name="description" content="Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of "><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Newhart (1982) | Out of Time Cinema"><meta property="og:description" content="Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of "><meta name="twitter:title" content="Newhart (1982) | Out of Time Cinema"><meta name="twitter:description" content="Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of "><link rel="canonical" href="https://outoftimecinema.github.io/show/newhart-1982/"><meta property="og:url" content="https://outoftimecinema.github.io/show/newhart-1982/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/zBI5YcdsftGE9F6zY6UwYVybsdY.jpg"><meta property="og:image:alt" content="Newhart (1982) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/zBI5YcdsftGE9F6zY6UwYVybsdY.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Newhart","startDate":"1982","image":"https://image.tmdb.org/t/p/w500/zBI5YcdsftGE9F6zY6UwYVybsdY.jpg","description":"Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of \"Vermont Today.\" George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of "}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/zBI5YcdsftGE9F6zY6UwYVybsdY.jpg" alt="Poster for Newhart" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Newhart</bdi></h1><p class="cb-show-meta"><span>1982</span><span>8 seasons</span><span class="cb-show-tag">Comedy</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of being an Olympic Ski champion; she is later replaced by her cousin Stephanie, an heiress who hates her job. Her boyfriend is Dick&#39;s yuppie TV producer, Michael Harris. There are many other quirky characters in this fictional little town, including Dick&#39;s neighbors Larry, Darryl, and Darryl...three brothers who buy the Minuteman Cafe from Kirk Devane. Besides sharing a name, Darryl and Darryl never speak.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/bob-newhart/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tJUSKC5991cOgk6K7OTLJCzxHni.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bob Newhart</bdi></p><p class="cb-cast-role"><bdi>Dick Loudon</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hYq4QusArDaG089yEcKQy1fKZn4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mary Frann</bdi></p><p class="cb-cast-role"><bdi>Joanna Loudon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xNvufT5ITryTaJIerpxmgMAwEMH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tom Poston</bdi></p><p class="cb-cast-role"><bdi>George Utley</bdi></p></span><a class="cb-cast-figure" href="/person/julia-duffy/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/oyHm2KIci8LyP6QSljjldmg0JbK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Julia Duffy</bdi></p><p class="cb-cast-role"><bdi>Stephanie Vanderkellen</bdi></p></a><a class="cb-cast-figure" href="/person/peter-scolari/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/r9sBCkb6hSinCpgWC7lu5XTJEfc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Peter Scolari</bdi></p><p class="cb-cast-role"><bdi>Michael Harris</bdi></p></a><a class="cb-cast-figure" href="/person/william-sanderson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/i3JfaavAFq9ayeJ4doUaOGjHMMW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>William Sanderson</bdi></p><p class="cb-cast-role"><bdi>Larry</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/DVHDjPyxsN6fcxBdJaAoxC26QW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tony Papenfuss</bdi></p><p class="cb-cast-role"><bdi>First Darryl</bdi></p></span><a class="cb-cast-figure" href="/person/john-voldstad/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/35w34difjEgy3ZBdzUD1lDYUEuj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Voldstad</bdi></p><p class="cb-cast-role"><bdi>Second Darryl</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lZrOn5q11e9mSe7QpLdGX7PwC4a.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Steven Kampmann</bdi></p><p class="cb-cast-role"><bdi>Kirk Devane</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iHAfRRcvBG5qxhbHxAuZEsvbbzy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>William Lanteau</bdi></p><p class="cb-cast-role"><bdi>Chester Wanamaker</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gL39g8CRdIcxjH8nFBpIxYEsOIF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Thomas Hill</bdi></p><p class="cb-cast-role"><bdi>Jim Dixon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sdYNtXT4xywczFAfkV8htEL8yUM.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jennifer Holmes</bdi></p><p class="cb-cast-role"><bdi>Leslie Vanderkellen</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">T</span><p class="cb-cast-name"><bdi>Todd Susman</bdi></p><p class="cb-cast-role"><bdi>Officer Shifflett</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mn5UvAeVV6iRplzYYzgsDb1dNNi.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ralph Manza</bdi></p><p class="cb-cast-role"><bdi>Bud</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/pCUfyiLZ1bT7JkffXZdDT0PgbGz.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/I5dPtkK6SStWCr7z2Cgdv4Z6sy.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/xgj3aJByfRAOb30bnQBPQ3ua4Rq.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/vlKoCBBZXkpWFggHp1BJDvmQKxq.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/zBI5YcdsftGE9F6zY6UwYVybsdY.jpg" alt="Poster for Newhart" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Newhart</bdi></h1><p class="cb-show-meta"><span>1982</span><span>8 seasons</span><span class="cb-show-tag">Comedy</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of being an Olympic Ski champion; she is later replaced by her cousin Stephanie, an heiress who hates her job. Her boyfriend is Dick&#39;s yuppie TV producer, Michael Harris. There are many other quirky characters in this fictional little town, including Dick&#39;s neighbors Larry, Darryl, and Darryl...three brothers who buy the Minuteman Cafe from Kirk Devane. Besides sharing a name, Darryl and Darryl never speak.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/bob-newhart/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tJUSKC5991cOgk6K7OTLJCzxHni.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bob Newhart</bdi></p><p class="cb-cast-role"><bdi>Dick Loudon</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hYq4QusArDaG089yEcKQy1fKZn4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mary Frann</bdi></p><p class="cb-cast-role"><bdi>Joanna Loudon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xNvufT5ITryTaJIerpxmgMAwEMH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tom Poston</bdi></p><p class="cb-cast-role"><bdi>George Utley</bdi></p></span><a class="cb-cast-figure" href="/person/julia-duffy/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/oyHm2KIci8LyP6QSljjldmg0JbK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Julia Duffy</bdi></p><p class="cb-cast-role"><bdi>Stephanie Vanderkellen</bdi></p></a><a class="cb-cast-figure" href="/person/peter-scolari/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/r9sBCkb6hSinCpgWC7lu5XTJEfc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Peter Scolari</bdi></p><p class="cb-cast-role"><bdi>Michael Harris</bdi></p></a><a class="cb-cast-figure" href="/person/william-sanderson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/i3JfaavAFq9ayeJ4doUaOGjHMMW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>William Sanderson</bdi></p><p class="cb-cast-role"><bdi>Larry</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/DVHDjPyxsN6fcxBdJaAoxC26QW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tony Papenfuss</bdi></p><p class="cb-cast-role"><bdi>First Darryl</bdi></p></span><a class="cb-cast-figure" href="/person/john-voldstad/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/35w34difjEgy3ZBdzUD1lDYUEuj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Voldstad</bdi></p><p class="cb-cast-role"><bdi>Second Darryl</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lZrOn5q11e9mSe7QpLdGX7PwC4a.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Steven Kampmann</bdi></p><p class="cb-cast-role"><bdi>Kirk Devane</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iHAfRRcvBG5qxhbHxAuZEsvbbzy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>William Lanteau</bdi></p><p class="cb-cast-role"><bdi>Chester Wanamaker</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gL39g8CRdIcxjH8nFBpIxYEsOIF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Thomas Hill</bdi></p><p class="cb-cast-role"><bdi>Jim Dixon</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sdYNtXT4xywczFAfkV8htEL8yUM.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jennifer Holmes</bdi></p><p class="cb-cast-role"><bdi>Leslie Vanderkellen</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">T</span><p class="cb-cast-name"><bdi>Todd Susman</bdi></p><p class="cb-cast-role"><bdi>Officer Shifflett</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mn5UvAeVV6iRplzYYzgsDb1dNNi.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ralph Manza</bdi></p><p class="cb-cast-role"><bdi>Bud</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/pCUfyiLZ1bT7JkffXZdDT0PgbGz.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/I5dPtkK6SStWCr7z2Cgdv4Z6sy.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/xgj3aJByfRAOb30bnQBPQ3ua4Rq.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/vlKoCBBZXkpWFggHp1BJDvmQKxq.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Newhart</bdi></h1><p>1982</p><p>8 seasons</p><p dir="auto">Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of being an Olympic Ski champion; she is later replaced by her cousin Stephanie, an heiress who hates her job. Her boyfriend is Dick&#39;s yuppie TV producer, Michael Harris. There are many other quirky characters in this fictional little town, including Dick&#39;s neighbors Larry, Darryl, and Darryl...three brothers who buy the Minuteman Cafe from Kirk Devane. Besides sharing a name, Darryl and Darryl never speak.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Newhart</bdi></h1><p>1982</p><p>8 seasons</p><p dir="auto">Dick Loudon and his wife Joanna decide to leave life in New York City and buy a little inn in Vermont. Dick is a how-to book writer, who eventually becomes a local TV celebrity as host of &quot;Vermont Today.&quot; George Utley is the handyman at the inn and Leslie Vanderkellen is the maid, with ambitions of being an Olympic Ski champion; she is later replaced by her cousin Stephanie, an heiress who hates her job. Her boyfriend is Dick&#39;s yuppie TV producer, Michael Harris. There are many other quirky characters in this fictional little town, including Dick&#39;s neighbors Larry, Darryl, and Darryl...three brothers who buy the Minuteman Cafe from Kirk Devane. Besides sharing a name, Darryl and Darryl never speak.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

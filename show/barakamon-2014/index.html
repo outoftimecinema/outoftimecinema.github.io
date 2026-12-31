@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Barakamon (2014) | Out of Time Cinema</title>
-<meta name="description" content="After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assort">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Barakamon (2014) | Out of Time Cinema">
-<meta property="og:description" content="After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assort">
-<meta name="twitter:title" content="Barakamon (2014) | Out of Time Cinema">
-<meta name="twitter:description" content="After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assort">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/barakamon-2014/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/barakamon-2014/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/5biiZSKFkIFRxv6Ny6H6XwzyuKE.jpg">
-<meta property="og:image:alt" content="Barakamon (2014) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/5biiZSKFkIFRxv6Ny6H6XwzyuKE.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Barakamon (2014) | Out of Time Cinema</title><meta name="description" content="After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assort"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Barakamon (2014) | Out of Time Cinema"><meta property="og:description" content="After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assort"><meta name="twitter:title" content="Barakamon (2014) | Out of Time Cinema"><meta name="twitter:description" content="After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assort"><link rel="canonical" href="https://outoftimecinema.github.io/show/barakamon-2014/"><meta property="og:url" content="https://outoftimecinema.github.io/show/barakamon-2014/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/5biiZSKFkIFRxv6Ny6H6XwzyuKE.jpg"><meta property="og:image:alt" content="Barakamon (2014) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/5biiZSKFkIFRxv6Ny6H6XwzyuKE.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Barakamon","startDate":"2014","image":"https://image.tmdb.org/t/p/w500/5biiZSKFkIFRxv6Ny6H6XwzyuKE.jpg","description":"After punching a famous curator in the face for criticizing his work as \"textbook and lifeless,\" Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assort"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/5biiZSKFkIFRxv6Ny6H6XwzyuKE.jpg" alt="Poster for Barakamon" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Barakamon</bdi></h1><p class="cb-show-meta"><span>2014</span><span>1 season</span><span class="cb-show-tag">Animation</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assortment of quirky people during his tenure.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/daisuke-ono/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5rjl28lx84JjRS0hzq3Ajvx2dhp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Daisuke Ono</bdi></p><p class="cb-cast-role"><bdi>Sei &#39;Seishu&#39; Handa (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yP5CquJ8BMEHw5LLC87mE6duW6B.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Suzuko Hara</bdi></p><p class="cb-cast-role"><bdi>Naru Kotoishi (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qG9Tezqk9gBsnHll8NK1zOknQhT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nozomi Furuki</bdi></p><p class="cb-cast-role"><bdi>Miwa Yamamura (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9oGq5B9lboNCanUakyZP2LRnO7G.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rina Endou</bdi></p><p class="cb-cast-role"><bdi>Hina Kubota (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cf4cnFMllu1yO3X0gCGGDdl8GXW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rumi Okubo</bdi></p><p class="cb-cast-role"><bdi>Tamako &#39;Tama&#39; Arai (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/koki-uchiyama/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sllSm3iZZWVLTBrDZQRtWrZUfEj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Koki Uchiyama</bdi></p><p class="cb-cast-role"><bdi>Hiroshi Kido (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/g9Ec8ymkSwpqCyd8gF0adXXSZrp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Seiya Kimura</bdi></p><p class="cb-cast-role"><bdi>Kentaro &#39;Kenta&#39; Ohama (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/junichi-suwabe/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4S7c3n3r07A83HvkLrnWZGVhiHg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Junichi Suwabe</bdi></p><p class="cb-cast-role"><bdi>Takao Kawafuji (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/megumi-han/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cwnwrPg1YvB19TbfouC4ShGPmbQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Megumi Han</bdi></p><p class="cb-cast-role"><bdi>Akihiko &#39;Akki&#39; Arai (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4YPg9epkqyihm7VV2RVCJYnkxY1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tanuki Sugino</bdi></p><p class="cb-cast-role"><bdi>Yuujiro Kido (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/fumihiko-tachiki/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9nHFGrvdT5c4klZOiFQElybNy7h.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Fumihiko Tachiki</bdi></p><p class="cb-cast-role"><bdi>Ikko Sakamoto (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/11FOutkvFXiUpklxJgGvEDJYEHl.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tatsuki Ishikawa</bdi></p><p class="cb-cast-role"><bdi>Daisuke (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/n64DbeZmw0gU21TqH11GkQ7Q7fG.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Satoru Koga</bdi></p><p class="cb-cast-role"><bdi>Yutaka (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xTncAfUvCrdwh5A7PUlZI18sNhi.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Toshihiko Miki</bdi></p><p class="cb-cast-role"><bdi>Director (voice)</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/rbGznVEwZPo9I97mLkGyvwNbRJh.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/8rijZmmFgcQc0JIhvc5t0WTIPZ6.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/pUHPXImIRYhK30F9yQ859OGPFNn.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/9ljPG1d13854m63TeTgCXEpon0H.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/5biiZSKFkIFRxv6Ny6H6XwzyuKE.jpg" alt="Poster for Barakamon" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Barakamon</bdi></h1><p class="cb-show-meta"><span>2014</span><span>1 season</span><span class="cb-show-tag">Animation</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assortment of quirky people during his tenure.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/daisuke-ono/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5rjl28lx84JjRS0hzq3Ajvx2dhp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Daisuke Ono</bdi></p><p class="cb-cast-role"><bdi>Sei &#39;Seishu&#39; Handa (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yP5CquJ8BMEHw5LLC87mE6duW6B.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Suzuko Hara</bdi></p><p class="cb-cast-role"><bdi>Naru Kotoishi (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qG9Tezqk9gBsnHll8NK1zOknQhT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nozomi Furuki</bdi></p><p class="cb-cast-role"><bdi>Miwa Yamamura (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9oGq5B9lboNCanUakyZP2LRnO7G.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rina Endou</bdi></p><p class="cb-cast-role"><bdi>Hina Kubota (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cf4cnFMllu1yO3X0gCGGDdl8GXW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rumi Okubo</bdi></p><p class="cb-cast-role"><bdi>Tamako &#39;Tama&#39; Arai (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/koki-uchiyama/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sllSm3iZZWVLTBrDZQRtWrZUfEj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Koki Uchiyama</bdi></p><p class="cb-cast-role"><bdi>Hiroshi Kido (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/g9Ec8ymkSwpqCyd8gF0adXXSZrp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Seiya Kimura</bdi></p><p class="cb-cast-role"><bdi>Kentaro &#39;Kenta&#39; Ohama (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/junichi-suwabe/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4S7c3n3r07A83HvkLrnWZGVhiHg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Junichi Suwabe</bdi></p><p class="cb-cast-role"><bdi>Takao Kawafuji (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/megumi-han/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cwnwrPg1YvB19TbfouC4ShGPmbQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Megumi Han</bdi></p><p class="cb-cast-role"><bdi>Akihiko &#39;Akki&#39; Arai (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/4YPg9epkqyihm7VV2RVCJYnkxY1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tanuki Sugino</bdi></p><p class="cb-cast-role"><bdi>Yuujiro Kido (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/fumihiko-tachiki/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9nHFGrvdT5c4klZOiFQElybNy7h.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Fumihiko Tachiki</bdi></p><p class="cb-cast-role"><bdi>Ikko Sakamoto (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/11FOutkvFXiUpklxJgGvEDJYEHl.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tatsuki Ishikawa</bdi></p><p class="cb-cast-role"><bdi>Daisuke (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/n64DbeZmw0gU21TqH11GkQ7Q7fG.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Satoru Koga</bdi></p><p class="cb-cast-role"><bdi>Yutaka (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xTncAfUvCrdwh5A7PUlZI18sNhi.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Toshihiko Miki</bdi></p><p class="cb-cast-role"><bdi>Director (voice)</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/rbGznVEwZPo9I97mLkGyvwNbRJh.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/8rijZmmFgcQc0JIhvc5t0WTIPZ6.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/pUHPXImIRYhK30F9yQ859OGPFNn.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/9ljPG1d13854m63TeTgCXEpon0H.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Barakamon</bdi></h1><p>2014</p><p>1 season</p><p dir="auto">After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assortment of quirky people during his tenure.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Barakamon</bdi></h1><p>2014</p><p>1 season</p><p dir="auto">After punching a famous curator in the face for criticizing his work as &quot;textbook and lifeless,&quot; Handa Seishuu is sent to Gotō Island to calm his nerves and find new inspiration for his calligraphy. Growing up in the city all his life, though, Handa must adapt to country life while meeting an assortment of quirky people during his tenure.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

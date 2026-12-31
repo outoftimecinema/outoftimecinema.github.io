@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>The Forsyte Saga (2002) | Out of Time Cinema</title>
-<meta name="description" content="A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="The Forsyte Saga (2002) | Out of Time Cinema">
-<meta property="og:description" content="A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s.">
-<meta name="twitter:title" content="The Forsyte Saga (2002) | Out of Time Cinema">
-<meta name="twitter:description" content="A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/the-forsyte-saga-2002/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/the-forsyte-saga-2002/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/rvcdVpJjUMb086r6y9eR9YxTQVJ.jpg">
-<meta property="og:image:alt" content="The Forsyte Saga (2002) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/rvcdVpJjUMb086r6y9eR9YxTQVJ.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>The Forsyte Saga (2002) | Out of Time Cinema</title><meta name="description" content="A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="The Forsyte Saga (2002) | Out of Time Cinema"><meta property="og:description" content="A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s."><meta name="twitter:title" content="The Forsyte Saga (2002) | Out of Time Cinema"><meta name="twitter:description" content="A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s."><link rel="canonical" href="https://outoftimecinema.github.io/show/the-forsyte-saga-2002/"><meta property="og:url" content="https://outoftimecinema.github.io/show/the-forsyte-saga-2002/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/rvcdVpJjUMb086r6y9eR9YxTQVJ.jpg"><meta property="og:image:alt" content="The Forsyte Saga (2002) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/rvcdVpJjUMb086r6y9eR9YxTQVJ.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"The Forsyte Saga","startDate":"2002","image":"https://image.tmdb.org/t/p/w500/rvcdVpJjUMb086r6y9eR9YxTQVJ.jpg","description":"A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/rvcdVpJjUMb086r6y9eR9YxTQVJ.jpg" alt="Poster for The Forsyte Saga" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>The Forsyte Saga</bdi></h1><p class="cb-show-meta"><span>2002</span><span>2 seasons</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/damian-lewis/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/puOXtVatFnAxoOmsFO8z7KTfyJW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Damian Lewis</bdi></p><p class="cb-cast-role"><bdi>Soames Forsyte</bdi></p></a><a class="cb-cast-figure" href="/person/rupert-graves/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6tS8XMuTS04xXTfeWFjJED6SFBF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rupert Graves</bdi></p><p class="cb-cast-role"><bdi>Young Jolyon Forsyte</bdi></p></a><a class="cb-cast-figure" href="/person/gina-mckee/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rHL7GGeFZ2x9PbFL2P3hVkLfvAS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gina McKee</bdi></p><p class="cb-cast-role"><bdi>Irene Forsyte</bdi></p></a><a class="cb-cast-figure" href="/person/alistair-petrie/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/b6KUFhtWtmmTIcs7gL9kZktzJzl.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alistair Petrie</bdi></p><p class="cb-cast-role"><bdi>George Forsyte</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xNHxhjPmN1SBelePMvjd2rGG1bN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gillian Kearney</bdi></p><p class="cb-cast-role"><bdi>June Forsyte</bdi></p></span><a class="cb-cast-figure" href="/person/amanda-root/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tOiRDlvdVFgCp4tkbNQOmmZ7GSL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amanda Root</bdi></p><p class="cb-cast-role"><bdi>Winifred Dartie</bdi></p></a><a class="cb-cast-figure" href="/person/ben-miles/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mT3BqoFUkyktXLvefQA6VxaGHJz.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ben Miles</bdi></p><p class="cb-cast-role"><bdi>Montague Dartie</bdi></p></a><a class="cb-cast-figure" href="/person/ann-bell/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9yqXg1ZvA3tXs74hiCPkDFgxoGf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ann Bell</bdi></p><p class="cb-cast-role"><bdi>Aunt Hester Forsyte</bdi></p></a><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">M</span><p class="cb-cast-name"><bdi>Malcolm Raeburn</bdi></p><p class="cb-cast-role"><bdi>Parfitt</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7ngG8lUX7G4bRH1fVw62yZVZ2X3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Julian Ovenden</bdi></p><p class="cb-cast-role"><bdi>Val Dartie</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yIJH20UUl3x2JulTGXMRrPlTO7j.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amanda Ryan</bdi></p><p class="cb-cast-role"><bdi>Holly Dartie (née Forsyte)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rJkGpnajqUlt4rTDFznh5ie9tEf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Carlisle</bdi></p><p class="cb-cast-role"><bdi>James Forsyte</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/55Y6mkAYwYUQY0imraEwJg2gtn5.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Barbara Flynn</bdi></p><p class="cb-cast-role"><bdi>Emily</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3dk7RYP4IHSMjSKQzFtiHLOACV9.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Wendy Craig</bdi></p><p class="cb-cast-role"><bdi>Aunt Juley Forsyte</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/46VFgdIox062IgbqjnudS4GiboK.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/V2cSAek72TBMhY1rCP1fL41l8Y.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ywocGhAoK0oO3vDSUPOtr36yfWw.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/tv8luS5PkoaLZ13izlnUb4GkDBS.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/rvcdVpJjUMb086r6y9eR9YxTQVJ.jpg" alt="Poster for The Forsyte Saga" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>The Forsyte Saga</bdi></h1><p class="cb-show-meta"><span>2002</span><span>2 seasons</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/damian-lewis/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/puOXtVatFnAxoOmsFO8z7KTfyJW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Damian Lewis</bdi></p><p class="cb-cast-role"><bdi>Soames Forsyte</bdi></p></a><a class="cb-cast-figure" href="/person/rupert-graves/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6tS8XMuTS04xXTfeWFjJED6SFBF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rupert Graves</bdi></p><p class="cb-cast-role"><bdi>Young Jolyon Forsyte</bdi></p></a><a class="cb-cast-figure" href="/person/gina-mckee/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rHL7GGeFZ2x9PbFL2P3hVkLfvAS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gina McKee</bdi></p><p class="cb-cast-role"><bdi>Irene Forsyte</bdi></p></a><a class="cb-cast-figure" href="/person/alistair-petrie/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/b6KUFhtWtmmTIcs7gL9kZktzJzl.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Alistair Petrie</bdi></p><p class="cb-cast-role"><bdi>George Forsyte</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xNHxhjPmN1SBelePMvjd2rGG1bN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gillian Kearney</bdi></p><p class="cb-cast-role"><bdi>June Forsyte</bdi></p></span><a class="cb-cast-figure" href="/person/amanda-root/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tOiRDlvdVFgCp4tkbNQOmmZ7GSL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amanda Root</bdi></p><p class="cb-cast-role"><bdi>Winifred Dartie</bdi></p></a><a class="cb-cast-figure" href="/person/ben-miles/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mT3BqoFUkyktXLvefQA6VxaGHJz.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ben Miles</bdi></p><p class="cb-cast-role"><bdi>Montague Dartie</bdi></p></a><a class="cb-cast-figure" href="/person/ann-bell/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9yqXg1ZvA3tXs74hiCPkDFgxoGf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ann Bell</bdi></p><p class="cb-cast-role"><bdi>Aunt Hester Forsyte</bdi></p></a><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">M</span><p class="cb-cast-name"><bdi>Malcolm Raeburn</bdi></p><p class="cb-cast-role"><bdi>Parfitt</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7ngG8lUX7G4bRH1fVw62yZVZ2X3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Julian Ovenden</bdi></p><p class="cb-cast-role"><bdi>Val Dartie</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yIJH20UUl3x2JulTGXMRrPlTO7j.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amanda Ryan</bdi></p><p class="cb-cast-role"><bdi>Holly Dartie (née Forsyte)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rJkGpnajqUlt4rTDFznh5ie9tEf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Carlisle</bdi></p><p class="cb-cast-role"><bdi>James Forsyte</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/55Y6mkAYwYUQY0imraEwJg2gtn5.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Barbara Flynn</bdi></p><p class="cb-cast-role"><bdi>Emily</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3dk7RYP4IHSMjSKQzFtiHLOACV9.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Wendy Craig</bdi></p><p class="cb-cast-role"><bdi>Aunt Juley Forsyte</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/46VFgdIox062IgbqjnudS4GiboK.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/V2cSAek72TBMhY1rCP1fL41l8Y.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ywocGhAoK0oO3vDSUPOtr36yfWw.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/tv8luS5PkoaLZ13izlnUb4GkDBS.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>The Forsyte Saga</bdi></h1><p>2002</p><p>2 seasons</p><p dir="auto">A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>The Forsyte Saga</bdi></h1><p>2002</p><p>2 seasons</p><p dir="auto">A expansive exploration of the fortunes, property obsessions, and scandalous romantic entanglements of an upper-middle-class London family from the Victorian era through the 1920s.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

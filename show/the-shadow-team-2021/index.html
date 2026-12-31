@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>The Shadow Team (2021) | Out of Time Cinema</title>
-<meta name="description" content="A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist net">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="The Shadow Team (2021) | Out of Time Cinema">
-<meta property="og:description" content="A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist net">
-<meta name="twitter:title" content="The Shadow Team (2021) | Out of Time Cinema">
-<meta name="twitter:description" content="A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist net">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/the-shadow-team-2021/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/the-shadow-team-2021/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/d9deRu03wbPIokp4qveLzrlUTLW.jpg">
-<meta property="og:image:alt" content="The Shadow Team (2021) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/d9deRu03wbPIokp4qveLzrlUTLW.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>The Shadow Team (2021) | Out of Time Cinema</title><meta name="description" content="A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist net"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="The Shadow Team (2021) | Out of Time Cinema"><meta property="og:description" content="A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist net"><meta name="twitter:title" content="The Shadow Team (2021) | Out of Time Cinema"><meta name="twitter:description" content="A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist net"><link rel="canonical" href="https://outoftimecinema.github.io/show/the-shadow-team-2021/"><meta property="og:url" content="https://outoftimecinema.github.io/show/the-shadow-team-2021/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/d9deRu03wbPIokp4qveLzrlUTLW.jpg"><meta property="og:image:alt" content="The Shadow Team (2021) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/d9deRu03wbPIokp4qveLzrlUTLW.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"The Shadow Team","startDate":"2021","image":"https://image.tmdb.org/t/p/w500/d9deRu03wbPIokp4qveLzrlUTLW.jpg","description":"A team of elite agents within Turkey's National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist net"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/d9deRu03wbPIokp4qveLzrlUTLW.jpg" alt="Poster for The Shadow Team" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>The Shadow Team</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>المنظمة</bdi></p><p class="cb-show-meta"><span>2021</span><span>7 seasons</span><span class="cb-show-tag">War</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Action</span></p></div></header><p class="cb-show-overview" dir="auto">A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist networks and foreign threats to national security. Drawn from real events, it&#39;s Turkey&#39;s answer to the spy thriller genre — patriotic, action-packed and relentlessly tense.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/oXjCnyUnZIibeL42XPvHRphu27.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Serdar Yeğin</bdi></p><p class="cb-cast-role"><bdi>Uzay Çelenkli</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8bgBi6uG6sbDPHuC0VCZKUGB4c6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yunus Emre Yıldırımer</bdi></p><p class="cb-cast-role"><bdi>Korkut Sönmezay</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/aeGGpqODAVxFA7mJFseA8jpNeWm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tolga Sarıtaş</bdi></p><p class="cb-cast-role"><bdi>Altay Yalçındağ</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7jlwTivBHtYV02GkXG6cSQzWj0w.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Melisa Akman</bdi></p><p class="cb-cast-role"><bdi>Nazlı Hisarca</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/aJNuyuNr7EkVPf3tmAI7GDGqGgV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Deniz Baysal</bdi></p><p class="cb-cast-role"><bdi>Zehra Balaban</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5pofyUkM2x17oOoxgEs1Rh48Tvq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ahmet Uğur Say</bdi></p><p class="cb-cast-role"><bdi>Gürcan Yücesoy</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/est9YRkIasBBI4j3XxlxB11RUP9.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Murat Han</bdi></p><p class="cb-cast-role"><bdi>Hamdi Karaçay</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3NLxN0Y2MW7RVfWfyifKCYCjjLD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Aybüke Pusat</bdi></p><p class="cb-cast-role"><bdi>Neslihan Erdemsoy</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hVrRrjVWGXTVNdQqkbnYxS3m6GA.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Turgut Tunçalp</bdi></p><p class="cb-cast-role"><bdi>Halit Gür</bdi></p></span><a class="cb-cast-figure" href="/person/gurkan-uygun/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8FCX0ANplCW9N8ytnqWmZzFyLZj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gürkan Uygun</bdi></p><p class="cb-cast-role"><bdi>S2: Yıldırım Koral /S3: Efkar Baba</bdi></p></a><a class="cb-cast-figure" href="/person/murat-yildirim/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qQmVCeZs4Hji41loNk6KHRNNJZJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Murat Yildirim</bdi></p><p class="cb-cast-role"><bdi>Ömer Atmaca</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uRoCgp6qAyp1F5CK5NO8hGM8DzP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ebru Nil Aydın</bdi></p><p class="cb-cast-role"><bdi>Sacide</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hSXhmslCL6KRfGCj1T0W7LH0DHS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Buçe Buse Kahraman</bdi></p><p class="cb-cast-role"><bdi>Bahar Yanıkdağ</bdi></p></span><a class="cb-cast-figure" href="/person/caglar-ertugrul/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/k02StxKGD1C8ZyLgD3F2cnUUKnp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Çağlar Ertuğrul</bdi></p><p class="cb-cast-role"><bdi>Serdar Kılıçarslan</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/bYStE0GAmw5rRaDiRaPMVpsdWJ6.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/7wdsSCLs2NsfI1p7eDqwzdN8nFX.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/4fDrpGAITRmI0A9iiTJcr3Rdmkz.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/1N6zrupdbPatZUwmKolsH9rE9k8.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/d9deRu03wbPIokp4qveLzrlUTLW.jpg" alt="Poster for The Shadow Team" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>The Shadow Team</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>المنظمة</bdi></p><p class="cb-show-meta"><span>2021</span><span>7 seasons</span><span class="cb-show-tag">War</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Action</span></p></div></header><p class="cb-show-overview" dir="auto">A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist networks and foreign threats to national security. Drawn from real events, it&#39;s Turkey&#39;s answer to the spy thriller genre — patriotic, action-packed and relentlessly tense.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/oXjCnyUnZIibeL42XPvHRphu27.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Serdar Yeğin</bdi></p><p class="cb-cast-role"><bdi>Uzay Çelenkli</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8bgBi6uG6sbDPHuC0VCZKUGB4c6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yunus Emre Yıldırımer</bdi></p><p class="cb-cast-role"><bdi>Korkut Sönmezay</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/aeGGpqODAVxFA7mJFseA8jpNeWm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tolga Sarıtaş</bdi></p><p class="cb-cast-role"><bdi>Altay Yalçındağ</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7jlwTivBHtYV02GkXG6cSQzWj0w.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Melisa Akman</bdi></p><p class="cb-cast-role"><bdi>Nazlı Hisarca</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/aJNuyuNr7EkVPf3tmAI7GDGqGgV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Deniz Baysal</bdi></p><p class="cb-cast-role"><bdi>Zehra Balaban</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5pofyUkM2x17oOoxgEs1Rh48Tvq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ahmet Uğur Say</bdi></p><p class="cb-cast-role"><bdi>Gürcan Yücesoy</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/est9YRkIasBBI4j3XxlxB11RUP9.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Murat Han</bdi></p><p class="cb-cast-role"><bdi>Hamdi Karaçay</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3NLxN0Y2MW7RVfWfyifKCYCjjLD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Aybüke Pusat</bdi></p><p class="cb-cast-role"><bdi>Neslihan Erdemsoy</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hVrRrjVWGXTVNdQqkbnYxS3m6GA.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Turgut Tunçalp</bdi></p><p class="cb-cast-role"><bdi>Halit Gür</bdi></p></span><a class="cb-cast-figure" href="/person/gurkan-uygun/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8FCX0ANplCW9N8ytnqWmZzFyLZj.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gürkan Uygun</bdi></p><p class="cb-cast-role"><bdi>S2: Yıldırım Koral /S3: Efkar Baba</bdi></p></a><a class="cb-cast-figure" href="/person/murat-yildirim/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qQmVCeZs4Hji41loNk6KHRNNJZJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Murat Yildirim</bdi></p><p class="cb-cast-role"><bdi>Ömer Atmaca</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uRoCgp6qAyp1F5CK5NO8hGM8DzP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ebru Nil Aydın</bdi></p><p class="cb-cast-role"><bdi>Sacide</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hSXhmslCL6KRfGCj1T0W7LH0DHS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Buçe Buse Kahraman</bdi></p><p class="cb-cast-role"><bdi>Bahar Yanıkdağ</bdi></p></span><a class="cb-cast-figure" href="/person/caglar-ertugrul/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/k02StxKGD1C8ZyLgD3F2cnUUKnp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Çağlar Ertuğrul</bdi></p><p class="cb-cast-role"><bdi>Serdar Kılıçarslan</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/bYStE0GAmw5rRaDiRaPMVpsdWJ6.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/7wdsSCLs2NsfI1p7eDqwzdN8nFX.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/4fDrpGAITRmI0A9iiTJcr3Rdmkz.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/1N6zrupdbPatZUwmKolsH9rE9k8.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>The Shadow Team</bdi></h1><p><bdi>المنظمة</bdi></p><p>2021</p><p>7 seasons</p><p dir="auto">A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist networks and foreign threats to national security. Drawn from real events, it&#39;s Turkey&#39;s answer to the spy thriller genre — patriotic, action-packed and relentlessly tense.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>The Shadow Team</bdi></h1><p><bdi>المنظمة</bdi></p><p>2021</p><p>7 seasons</p><p dir="auto">A team of elite agents within Turkey&#39;s National Intelligence Organisation are recruited for covert operations — on the condition that the outside world believes they are dead. Led by veteran officer Mete Bey, the shadow team carries out high-stakes missions at home and abroad, battling terrorist networks and foreign threats to national security. Drawn from real events, it&#39;s Turkey&#39;s answer to the spy thriller genre — patriotic, action-packed and relentlessly tense.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

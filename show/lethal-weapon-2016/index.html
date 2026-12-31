@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Lethal Weapon (2016) | Out of Time Cinema</title>
-<meta name="description" content="A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Lethal Weapon (2016) | Out of Time Cinema">
-<meta property="og:description" content="A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life.">
-<meta name="twitter:title" content="Lethal Weapon (2016) | Out of Time Cinema">
-<meta name="twitter:description" content="A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/lethal-weapon-2016/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/lethal-weapon-2016/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/grGOtTZ0OfNQoWnNtdJOiY1LB8e.jpg">
-<meta property="og:image:alt" content="Lethal Weapon (2016) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/grGOtTZ0OfNQoWnNtdJOiY1LB8e.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Lethal Weapon (2016) | Out of Time Cinema</title><meta name="description" content="A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Lethal Weapon (2016) | Out of Time Cinema"><meta property="og:description" content="A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life."><meta name="twitter:title" content="Lethal Weapon (2016) | Out of Time Cinema"><meta name="twitter:description" content="A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life."><link rel="canonical" href="https://outoftimecinema.github.io/show/lethal-weapon-2016/"><meta property="og:url" content="https://outoftimecinema.github.io/show/lethal-weapon-2016/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/grGOtTZ0OfNQoWnNtdJOiY1LB8e.jpg"><meta property="og:image:alt" content="Lethal Weapon (2016) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/grGOtTZ0OfNQoWnNtdJOiY1LB8e.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Lethal Weapon","startDate":"2016","image":"https://image.tmdb.org/t/p/w500/grGOtTZ0OfNQoWnNtdJOiY1LB8e.jpg","description":"A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he's partnered with a veteran detective trying to keep maintain a low stress level in his life."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/grGOtTZ0OfNQoWnNtdJOiY1LB8e.jpg" alt="Poster for Lethal Weapon" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Lethal Weapon</bdi></h1><p class="cb-show-meta"><span>2016</span><span>3 seasons</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Crime</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/damon-wayans/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pdSOalf1r7GKlcUhpKeBntAqgA6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Damon Wayans</bdi></p><p class="cb-cast-role"><bdi>Roger Murtaugh</bdi></p></a><a class="cb-cast-figure" href="/person/keesha-sharp/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wpfOp6Z3kRuQZqVGYzPTohhqoMP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Keesha Sharp</bdi></p><p class="cb-cast-role"><bdi>Trish Murtaugh</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/oTqPhpva2ozz5gJxs1OALB5cebM.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kevin Rahm</bdi></p><p class="cb-cast-role"><bdi>Brooks Avery</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/69CpyqR7vqakux4azIostENSTjf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Johnathan Fernandez</bdi></p><p class="cb-cast-role"><bdi>Scorsese</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">M</span><p class="cb-cast-name"><bdi>Michelle Mitchenor</bdi></p><p class="cb-cast-role"><bdi>Sonya Bailey</bdi></p></span><a class="cb-cast-figure" href="/person/jordana-brewster/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ceL0zxeVbWfCfhoIDZIE1NYqBWb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jordana Brewster</bdi></p><p class="cb-cast-role"><bdi>Maureen Cahill</bdi></p></a><a class="cb-cast-figure" href="/person/clayne-crawford/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/r2ducg3w25bwuo0ywadIqLFmrRX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Clayne Crawford</bdi></p><p class="cb-cast-role"><bdi>Martin Riggs</bdi></p></a><a class="cb-cast-figure" href="/person/chandler-kinney/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zzY7bwXcfQpan4ZKhCuKPnHKeV2.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Chandler Kinney</bdi></p><p class="cb-cast-role"><bdi>Riana Murtaugh</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/i7Xa7COVbfldsL0nyTgDVXT1ak6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dante Brown</bdi></p><p class="cb-cast-role"><bdi>Roger Murtaugh, Jr.</bdi></p></span><a class="cb-cast-figure" href="/person/seann-william-scott/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/AftiUFP4rYcl3SG3xllxyiLiuXS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Seann William Scott</bdi></p><p class="cb-cast-role"><bdi>Wesley Cole</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/h7rvcQkG75pAVPOJSK7veMhAzHQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Andrew Creer</bdi></p><p class="cb-cast-role"><bdi>Zach Bowman</bdi></p></span><a class="cb-cast-figure" href="/person/rex-linn/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dY8x6OrmS0dBdogxeF2QALrCvpI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rex Linn</bdi></p><p class="cb-cast-role"><bdi>Nathan Riggs</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5th6QoSqsyxANx634tclKqKge4L.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kristen Lee Gutoskie</bdi></p><p class="cb-cast-role"><bdi>Molly Hendricks</bdi></p></span><a class="cb-cast-figure" href="/person/maggie-lawson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9AZEDpnDrOMkCf9hqWhY4szrv3X.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Maggie Lawson</bdi></p><p class="cb-cast-role"><bdi>Natalie Flynn</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/yqZ5ACKeNJ30mylUEzvtWZu4pGU.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/9yLGfwnd0Mox6QVcS23kU0xYveQ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/4mwCGK8ppHNU34fNkr80Hs7w3HU.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/5Ww3hZzlYUDWyzaJMOfrz6xzrRA.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/grGOtTZ0OfNQoWnNtdJOiY1LB8e.jpg" alt="Poster for Lethal Weapon" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Lethal Weapon</bdi></h1><p class="cb-show-meta"><span>2016</span><span>3 seasons</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Crime</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/damon-wayans/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pdSOalf1r7GKlcUhpKeBntAqgA6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Damon Wayans</bdi></p><p class="cb-cast-role"><bdi>Roger Murtaugh</bdi></p></a><a class="cb-cast-figure" href="/person/keesha-sharp/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wpfOp6Z3kRuQZqVGYzPTohhqoMP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Keesha Sharp</bdi></p><p class="cb-cast-role"><bdi>Trish Murtaugh</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/oTqPhpva2ozz5gJxs1OALB5cebM.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kevin Rahm</bdi></p><p class="cb-cast-role"><bdi>Brooks Avery</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/69CpyqR7vqakux4azIostENSTjf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Johnathan Fernandez</bdi></p><p class="cb-cast-role"><bdi>Scorsese</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">M</span><p class="cb-cast-name"><bdi>Michelle Mitchenor</bdi></p><p class="cb-cast-role"><bdi>Sonya Bailey</bdi></p></span><a class="cb-cast-figure" href="/person/jordana-brewster/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ceL0zxeVbWfCfhoIDZIE1NYqBWb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jordana Brewster</bdi></p><p class="cb-cast-role"><bdi>Maureen Cahill</bdi></p></a><a class="cb-cast-figure" href="/person/clayne-crawford/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/r2ducg3w25bwuo0ywadIqLFmrRX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Clayne Crawford</bdi></p><p class="cb-cast-role"><bdi>Martin Riggs</bdi></p></a><a class="cb-cast-figure" href="/person/chandler-kinney/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zzY7bwXcfQpan4ZKhCuKPnHKeV2.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Chandler Kinney</bdi></p><p class="cb-cast-role"><bdi>Riana Murtaugh</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/i7Xa7COVbfldsL0nyTgDVXT1ak6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Dante Brown</bdi></p><p class="cb-cast-role"><bdi>Roger Murtaugh, Jr.</bdi></p></span><a class="cb-cast-figure" href="/person/seann-william-scott/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/AftiUFP4rYcl3SG3xllxyiLiuXS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Seann William Scott</bdi></p><p class="cb-cast-role"><bdi>Wesley Cole</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/h7rvcQkG75pAVPOJSK7veMhAzHQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Andrew Creer</bdi></p><p class="cb-cast-role"><bdi>Zach Bowman</bdi></p></span><a class="cb-cast-figure" href="/person/rex-linn/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dY8x6OrmS0dBdogxeF2QALrCvpI.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rex Linn</bdi></p><p class="cb-cast-role"><bdi>Nathan Riggs</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5th6QoSqsyxANx634tclKqKge4L.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kristen Lee Gutoskie</bdi></p><p class="cb-cast-role"><bdi>Molly Hendricks</bdi></p></span><a class="cb-cast-figure" href="/person/maggie-lawson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9AZEDpnDrOMkCf9hqWhY4szrv3X.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Maggie Lawson</bdi></p><p class="cb-cast-role"><bdi>Natalie Flynn</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/yqZ5ACKeNJ30mylUEzvtWZu4pGU.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/9yLGfwnd0Mox6QVcS23kU0xYveQ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/4mwCGK8ppHNU34fNkr80Hs7w3HU.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/5Ww3hZzlYUDWyzaJMOfrz6xzrRA.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Lethal Weapon</bdi></h1><p>2016</p><p>3 seasons</p><p dir="auto">A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Lethal Weapon</bdi></h1><p>2016</p><p>3 seasons</p><p dir="auto">A slightly unhinged former Navy SEAL lands a job as a police officer in Los Angeles where he&#39;s partnered with a veteran detective trying to keep maintain a low stress level in his life.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

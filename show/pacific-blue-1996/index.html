@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Pacific Blue (1996) | Out of Time Cinema</title>
-<meta name="description" content="Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD.">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Pacific Blue (1996) | Out of Time Cinema">
-<meta property="og:description" content="Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD.">
-<meta name="twitter:title" content="Pacific Blue (1996) | Out of Time Cinema">
-<meta name="twitter:description" content="Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD.">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/pacific-blue-1996/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/pacific-blue-1996/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/lVyEixUIkSWSuUQ1RO4fQMXcXgB.jpg">
-<meta property="og:image:alt" content="Pacific Blue (1996) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/lVyEixUIkSWSuUQ1RO4fQMXcXgB.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Pacific Blue (1996) | Out of Time Cinema</title><meta name="description" content="Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD."><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Pacific Blue (1996) | Out of Time Cinema"><meta property="og:description" content="Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD."><meta name="twitter:title" content="Pacific Blue (1996) | Out of Time Cinema"><meta name="twitter:description" content="Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD."><link rel="canonical" href="https://outoftimecinema.github.io/show/pacific-blue-1996/"><meta property="og:url" content="https://outoftimecinema.github.io/show/pacific-blue-1996/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/lVyEixUIkSWSuUQ1RO4fQMXcXgB.jpg"><meta property="og:image:alt" content="Pacific Blue (1996) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/lVyEixUIkSWSuUQ1RO4fQMXcXgB.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Pacific Blue","startDate":"1996","image":"https://image.tmdb.org/t/p/w500/lVyEixUIkSWSuUQ1RO4fQMXcXgB.jpg","description":"Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD."}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/lVyEixUIkSWSuUQ1RO4fQMXcXgB.jpg" alt="Poster for Pacific Blue" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Pacific Blue</bdi></h1><p class="cb-show-meta"><span>1996</span><span>5 seasons</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/Aqs5paMbL3FUoOFQXI03iBvwOv6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jim Davidson</bdi></p><p class="cb-cast-role"><bdi>T.C. Callaway</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xkn4cKGSPPLOf3tNaeY2rGr5wIQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paula Trickey</bdi></p><p class="cb-cast-role"><bdi>Cory McNamara</bdi></p></span><a class="cb-cast-figure" href="/person/darlene-vogel/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/efc3GpGELVhaDE1os6MSy0R3EfH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Darlene Vogel</bdi></p><p class="cb-cast-role"><bdi>Chris Kelly</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6q894lLElsE0vXJPryTLRxvtT4m.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Marcos A. Ferraez</bdi></p><p class="cb-cast-role"><bdi>Victor Del Toro</bdi></p></span><a class="cb-cast-figure" href="/person/rick-rossovich/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uShNdPWbDHMejpMxuoNsqaaDbuc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rick Rossovich</bdi></p><p class="cb-cast-role"><bdi>Anthony Palermo</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8duTFE9uXvJseHTg168XEwzAcEq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shanna Moakler</bdi></p><p class="cb-cast-role"><bdi>Monica Harper</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zFM1J55yVhXDx3N0QiXxVWQZfvO.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jeff Stearns</bdi></p><p class="cb-cast-role"><bdi>Russ Granger</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/m3bUmIUlQJQQUoRQ93c0af0NMDL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amy Hunter</bdi></p><p class="cb-cast-role"><bdi>Jamie Strickland</bdi></p></span><a class="cb-cast-figure" href="/person/mario-lopez/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/b9bGymfTx7Zgv26fp44mHnlPnZT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mario López</bdi></p><p class="cb-cast-role"><bdi>Bobby Cruz</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2cacF83gTLlFYcWaOWLA6emOInN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David L. Lander</bdi></p><p class="cb-cast-role"><bdi>Elvis Kryzcewski</bdi></p></span><a class="cb-cast-figure" href="/person/david-starzyk/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2XaahGfUSds3j4WqeVpvsyTOBRW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Starzyk</bdi></p><p class="cb-cast-role"><bdi>William Blake</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sGh4wJZi11x5o3T2dg2s3BMXGmJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Johna Stewart-Bowden</bdi></p><p class="cb-cast-role"><bdi>Jessie Palermo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/1pp2QeecfreEMpI9XVBexGDFbjf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Vaitiare Hirshon</bdi></p><p class="cb-cast-role"><bdi>Linda Dominguez</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">S</span><p class="cb-cast-name"><bdi>Susan Enriquez</bdi></p><p class="cb-cast-role"><bdi>Teresa Cruz</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/jbls6n5KeclLlyZ4nIpv9y9nuZE.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/94VA7AoSsZhoeBNiylGoEUSSXbw.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/wCZnWyqcnl3M5YLmTr4vXXsrj69.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/6rhSLEiDRWvw9MpK94KawXDz8sg.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/lVyEixUIkSWSuUQ1RO4fQMXcXgB.jpg" alt="Poster for Pacific Blue" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Pacific Blue</bdi></h1><p class="cb-show-meta"><span>1996</span><span>5 seasons</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/Aqs5paMbL3FUoOFQXI03iBvwOv6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jim Davidson</bdi></p><p class="cb-cast-role"><bdi>T.C. Callaway</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xkn4cKGSPPLOf3tNaeY2rGr5wIQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paula Trickey</bdi></p><p class="cb-cast-role"><bdi>Cory McNamara</bdi></p></span><a class="cb-cast-figure" href="/person/darlene-vogel/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/efc3GpGELVhaDE1os6MSy0R3EfH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Darlene Vogel</bdi></p><p class="cb-cast-role"><bdi>Chris Kelly</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6q894lLElsE0vXJPryTLRxvtT4m.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Marcos A. Ferraez</bdi></p><p class="cb-cast-role"><bdi>Victor Del Toro</bdi></p></span><a class="cb-cast-figure" href="/person/rick-rossovich/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uShNdPWbDHMejpMxuoNsqaaDbuc.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rick Rossovich</bdi></p><p class="cb-cast-role"><bdi>Anthony Palermo</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8duTFE9uXvJseHTg168XEwzAcEq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Shanna Moakler</bdi></p><p class="cb-cast-role"><bdi>Monica Harper</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/zFM1J55yVhXDx3N0QiXxVWQZfvO.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jeff Stearns</bdi></p><p class="cb-cast-role"><bdi>Russ Granger</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/m3bUmIUlQJQQUoRQ93c0af0NMDL.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Amy Hunter</bdi></p><p class="cb-cast-role"><bdi>Jamie Strickland</bdi></p></span><a class="cb-cast-figure" href="/person/mario-lopez/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/b9bGymfTx7Zgv26fp44mHnlPnZT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mario López</bdi></p><p class="cb-cast-role"><bdi>Bobby Cruz</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2cacF83gTLlFYcWaOWLA6emOInN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David L. Lander</bdi></p><p class="cb-cast-role"><bdi>Elvis Kryzcewski</bdi></p></span><a class="cb-cast-figure" href="/person/david-starzyk/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/2XaahGfUSds3j4WqeVpvsyTOBRW.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Starzyk</bdi></p><p class="cb-cast-role"><bdi>William Blake</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/sGh4wJZi11x5o3T2dg2s3BMXGmJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Johna Stewart-Bowden</bdi></p><p class="cb-cast-role"><bdi>Jessie Palermo</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/1pp2QeecfreEMpI9XVBexGDFbjf.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Vaitiare Hirshon</bdi></p><p class="cb-cast-role"><bdi>Linda Dominguez</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">S</span><p class="cb-cast-name"><bdi>Susan Enriquez</bdi></p><p class="cb-cast-role"><bdi>Teresa Cruz</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/jbls6n5KeclLlyZ4nIpv9y9nuZE.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/94VA7AoSsZhoeBNiylGoEUSSXbw.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/wCZnWyqcnl3M5YLmTr4vXXsrj69.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/6rhSLEiDRWvw9MpK94KawXDz8sg.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Pacific Blue</bdi></h1><p>1996</p><p>5 seasons</p><p dir="auto">Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Pacific Blue</bdi></h1><p>1996</p><p>5 seasons</p><p dir="auto">Filmed on location at Santa Monica and Venice Beach, this series focuses on an elite bike cop unit of the LAPD.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

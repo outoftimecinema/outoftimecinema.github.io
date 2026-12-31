@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Mr. Sunshine (2011) | Out of Time Cinema</title>
-<meta name="description" content="Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend ">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Mr. Sunshine (2011) | Out of Time Cinema">
-<meta property="og:description" content="Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend ">
-<meta name="twitter:title" content="Mr. Sunshine (2011) | Out of Time Cinema">
-<meta name="twitter:description" content="Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend ">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/mr-sunshine-2011/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/mr-sunshine-2011/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/bGhKW250g40wsHp60GQJxa65Mg1.jpg">
-<meta property="og:image:alt" content="Mr. Sunshine (2011) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/bGhKW250g40wsHp60GQJxa65Mg1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Mr. Sunshine (2011) | Out of Time Cinema</title><meta name="description" content="Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend "><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Mr. Sunshine (2011) | Out of Time Cinema"><meta property="og:description" content="Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend "><meta name="twitter:title" content="Mr. Sunshine (2011) | Out of Time Cinema"><meta name="twitter:description" content="Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend "><link rel="canonical" href="https://outoftimecinema.github.io/show/mr-sunshine-2011/"><meta property="og:url" content="https://outoftimecinema.github.io/show/mr-sunshine-2011/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/bGhKW250g40wsHp60GQJxa65Mg1.jpg"><meta property="og:image:alt" content="Mr. Sunshine (2011) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/bGhKW250g40wsHp60GQJxa65Mg1.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Mr. Sunshine","startDate":"2011","image":"https://image.tmdb.org/t/p/w500/bGhKW250g40wsHp60GQJxa65Mg1.jpg","description":"Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben's friend "}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/bGhKW250g40wsHp60GQJxa65Mg1.jpg" alt="Poster for Mr. Sunshine" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Mr. Sunshine</bdi></h1><p class="cb-show-meta"><span>2011</span><span>1 season</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend with benefits; Alonzo--a former basketball player, handsome and unbelievably happy; Ben&#39;s assistant, Heather--pretty, sweet, but terrifying because she once lit a boyfriend on fire; Crystal&#39;s son, Roman--sweet-faced, clueless and Ben&#39;s newest employee; and a hapless operations crew whom Ben refers to collectively as the &quot;Steves.&quot;</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/matthew-perry/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ecDzkLWPV1z0x31I1GTjNmLxAHk.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Matthew Perry</bdi></p><p class="cb-cast-role"><bdi>Ben Donovan</bdi></p></a><a class="cb-cast-figure" href="/person/andrea-anders/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qFIuWcEunEnFsS82wkEP2aVrj9B.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Andrea Anders</bdi></p><p class="cb-cast-role"><bdi>Alice</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lJTRqM4iGE7pfOMgBmQtlJrfOh4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>James Lesure</bdi></p><p class="cb-cast-role"><bdi>Alonzo</bdi></p></span><a class="cb-cast-figure" href="/person/nate-torrence/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yT9o149xPygdY0NsF9sNgiQwuru.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nate Torrence</bdi></p><p class="cb-cast-role"><bdi>Roman Cohen</bdi></p></a><a class="cb-cast-figure" href="/person/allison-janney/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/AnpevvFjyFPRL3vDGo7o1Woina1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Allison Janney</bdi></p><p class="cb-cast-role"><bdi>Crystal Cohen</bdi></p></a><a class="cb-cast-figure" href="/person/portia-doubleday/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6lPDPTlxnFcTJF5dzmmPHVmH8ey.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Portia Doubleday</bdi></p><p class="cb-cast-role"><bdi>Heather</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5Kg2W0naNisPsEG5y37QaUMlWFq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Pressman</bdi></p><p class="cb-cast-role"><bdi>Dave</bdi></p></span><a class="cb-cast-figure" href="/person/jorge-garcia/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hIt31bI76cvwijImRZke3WCoEI4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jorge Garcia</bdi></p><p class="cb-cast-role"><bdi>Bobert</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tqlNtLMiIwFp59EpCnGeTCV4xiS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Matt Levin</bdi></p><p class="cb-cast-role"><bdi>Bullpen Worker #1</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">R</span><p class="cb-cast-name"><bdi>Roger Castillo</bdi></p><p class="cb-cast-role"><bdi>Roger</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yzSzRLKozW5g2G1gFXdlM8npqTU.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Aaron Takahashi</bdi></p><p class="cb-cast-role"><bdi>Jerry</bdi></p></span><a class="cb-cast-figure" href="/person/christopher-shea/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8aWy0tqECP0LJHBfncv07OcbSCg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Christopher Shea</bdi></p><p class="cb-cast-role"><bdi>Dan</bdi></p></a><a class="cb-cast-figure" href="/person/nick-jonas/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/y79k7wrDeyRbrGFs2Z3XHU5mq0o.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nick Jonas</bdi></p><p class="cb-cast-role"><bdi>Eli Cutler</bdi></p></a><a class="cb-cast-figure" href="/person/kathy-najimy/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nqbZF7Igr0SC8Xq8y0jwmx0mLDN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kathy Najimy</bdi></p><p class="cb-cast-role"><bdi>Myrna</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/n5qj6tOhfErxMxb15Vdtnc8Ucz8.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/q5opZ4SjJzxlRCUOkTZeSfwJdjI.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ltsZPKH1KfdckjL6q8Dt1unjPCJ.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/bGhKW250g40wsHp60GQJxa65Mg1.jpg" alt="Poster for Mr. Sunshine" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Mr. Sunshine</bdi></h1><p class="cb-show-meta"><span>2011</span><span>1 season</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend with benefits; Alonzo--a former basketball player, handsome and unbelievably happy; Ben&#39;s assistant, Heather--pretty, sweet, but terrifying because she once lit a boyfriend on fire; Crystal&#39;s son, Roman--sweet-faced, clueless and Ben&#39;s newest employee; and a hapless operations crew whom Ben refers to collectively as the &quot;Steves.&quot;</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/matthew-perry/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ecDzkLWPV1z0x31I1GTjNmLxAHk.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Matthew Perry</bdi></p><p class="cb-cast-role"><bdi>Ben Donovan</bdi></p></a><a class="cb-cast-figure" href="/person/andrea-anders/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qFIuWcEunEnFsS82wkEP2aVrj9B.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Andrea Anders</bdi></p><p class="cb-cast-role"><bdi>Alice</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lJTRqM4iGE7pfOMgBmQtlJrfOh4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>James Lesure</bdi></p><p class="cb-cast-role"><bdi>Alonzo</bdi></p></span><a class="cb-cast-figure" href="/person/nate-torrence/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yT9o149xPygdY0NsF9sNgiQwuru.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nate Torrence</bdi></p><p class="cb-cast-role"><bdi>Roman Cohen</bdi></p></a><a class="cb-cast-figure" href="/person/allison-janney/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/AnpevvFjyFPRL3vDGo7o1Woina1.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Allison Janney</bdi></p><p class="cb-cast-role"><bdi>Crystal Cohen</bdi></p></a><a class="cb-cast-figure" href="/person/portia-doubleday/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6lPDPTlxnFcTJF5dzmmPHVmH8ey.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Portia Doubleday</bdi></p><p class="cb-cast-role"><bdi>Heather</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5Kg2W0naNisPsEG5y37QaUMlWFq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Pressman</bdi></p><p class="cb-cast-role"><bdi>Dave</bdi></p></span><a class="cb-cast-figure" href="/person/jorge-garcia/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hIt31bI76cvwijImRZke3WCoEI4.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jorge Garcia</bdi></p><p class="cb-cast-role"><bdi>Bobert</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tqlNtLMiIwFp59EpCnGeTCV4xiS.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Matt Levin</bdi></p><p class="cb-cast-role"><bdi>Bullpen Worker #1</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">R</span><p class="cb-cast-name"><bdi>Roger Castillo</bdi></p><p class="cb-cast-role"><bdi>Roger</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yzSzRLKozW5g2G1gFXdlM8npqTU.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Aaron Takahashi</bdi></p><p class="cb-cast-role"><bdi>Jerry</bdi></p></span><a class="cb-cast-figure" href="/person/christopher-shea/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8aWy0tqECP0LJHBfncv07OcbSCg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Christopher Shea</bdi></p><p class="cb-cast-role"><bdi>Dan</bdi></p></a><a class="cb-cast-figure" href="/person/nick-jonas/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/y79k7wrDeyRbrGFs2Z3XHU5mq0o.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Nick Jonas</bdi></p><p class="cb-cast-role"><bdi>Eli Cutler</bdi></p></a><a class="cb-cast-figure" href="/person/kathy-najimy/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nqbZF7Igr0SC8Xq8y0jwmx0mLDN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kathy Najimy</bdi></p><p class="cb-cast-role"><bdi>Myrna</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/n5qj6tOhfErxMxb15Vdtnc8Ucz8.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/q5opZ4SjJzxlRCUOkTZeSfwJdjI.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ltsZPKH1KfdckjL6q8Dt1unjPCJ.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Mr. Sunshine</bdi></h1><p>2011</p><p>1 season</p><p dir="auto">Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend with benefits; Alonzo--a former basketball player, handsome and unbelievably happy; Ben&#39;s assistant, Heather--pretty, sweet, but terrifying because she once lit a boyfriend on fire; Crystal&#39;s son, Roman--sweet-faced, clueless and Ben&#39;s newest employee; and a hapless operations crew whom Ben refers to collectively as the &quot;Steves.&quot;</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Mr. Sunshine</bdi></h1><p>2011</p><p>1 season</p><p dir="auto">Ben Donovan is a self-involved manager of a second-rate San Diego sports arena who begins to re-evaluate his life on his 40th birthday. Working alongside him is his boss and arena owner, Crystal--attractive, powerful and highly erratic; Alice--the cute, tomboyish marketing director and Ben&#39;s friend with benefits; Alonzo--a former basketball player, handsome and unbelievably happy; Ben&#39;s assistant, Heather--pretty, sweet, but terrifying because she once lit a boyfriend on fire; Crystal&#39;s son, Roman--sweet-faced, clueless and Ben&#39;s newest employee; and a hapless operations crew whom Ben refers to collectively as the &quot;Steves.&quot;</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

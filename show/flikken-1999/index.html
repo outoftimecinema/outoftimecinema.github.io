@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Flikken (1999) | Out of Time Cinema</title>
-<meta name="description" content="Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing th">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Flikken (1999) | Out of Time Cinema">
-<meta property="og:description" content="Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing th">
-<meta name="twitter:title" content="Flikken (1999) | Out of Time Cinema">
-<meta name="twitter:description" content="Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing th">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/flikken-1999/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/flikken-1999/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/2PX8TBybnWPajHER2qU7zX56ctV.jpg">
-<meta property="og:image:alt" content="Flikken (1999) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/2PX8TBybnWPajHER2qU7zX56ctV.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Flikken (1999) | Out of Time Cinema</title><meta name="description" content="Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing th"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Flikken (1999) | Out of Time Cinema"><meta property="og:description" content="Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing th"><meta name="twitter:title" content="Flikken (1999) | Out of Time Cinema"><meta name="twitter:description" content="Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing th"><link rel="canonical" href="https://outoftimecinema.github.io/show/flikken-1999/"><meta property="og:url" content="https://outoftimecinema.github.io/show/flikken-1999/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/2PX8TBybnWPajHER2qU7zX56ctV.jpg"><meta property="og:image:alt" content="Flikken (1999) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/2PX8TBybnWPajHER2qU7zX56ctV.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Flikken","startDate":"1999","image":"https://image.tmdb.org/t/p/w500/2PX8TBybnWPajHER2qU7zX56ctV.jpg","description":"Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing th"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,13 +61,11 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/2PX8TBybnWPajHER2qU7zX56ctV.jpg" alt="Poster for Flikken" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Flikken</bdi></h1><p class="cb-show-meta"><span>1999</span><span>10 seasons</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Action</span></p></div></header><p class="cb-show-overview" dir="auto">Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing the policework in a realistic way - though a little personal drama was never far off. Of all the actors that came along during the ten seasons, only Mark Tijsmans and Ludo Hellinx appeared throughout the entire series.
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/2PX8TBybnWPajHER2qU7zX56ctV.jpg" alt="Poster for Flikken" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Flikken</bdi></h1><p class="cb-show-meta"><span>1999</span><span>10 seasons</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Action</span></p></div></header><p class="cb-show-overview" dir="auto">Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing the policework in a realistic way - though a little personal drama was never far off. Of all the actors that came along during the ten seasons, only Mark Tijsmans and Ludo Hellinx appeared throughout the entire series.
 
 Flikken was produced by the VRT and broadcast on Belgian public channel Eén and TROS in the Netherlands. Flikken is very popular in Belgium and the Netherlands. The show has had very high ratings of up to 1.8 million viewers during the last season.
 
-Every year the VRT organises the Flikkendag, a family day where the public can meet the actors of the show. There are many games, demonstrations of the real police and other safety organisations and performances of singers. On 18 April 2009, a special farewell party was organised in Ghent, in which the actors and crew said goodbye to their fans - thousands had assembled to watch the show on stage.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/g3VS7F1ZCIlMoTZdAhIfI999wCA.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mark Tijsmans</bdi></p><p class="cb-cast-role"><bdi>Wilfried Pasmans</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eeDjp3Twp2hDDd9bBClbnJxKG6Q.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ludo Hellinx</bdi></p><p class="cb-cast-role"><bdi>Raymond Jacobs</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iwHXx3Paj0r74dMKIc9xjYimYfy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Veerle Malschaert</bdi></p><p class="cb-cast-role"><bdi>Carla Deseyn</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/h33t8XVHypZ63zgcJ1ICWfTdcZO.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Andrea Croonenberghs</bdi></p><p class="cb-cast-role"><bdi>Britt Michiels</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/c2y9XYyPoNQeTflr8OKpHfFIsN8.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rebecca Huys</bdi></p><p class="cb-cast-role"><bdi>Merel Vanneste</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">J</span><p class="cb-cast-name"><bdi>Jo De Meyere</bdi></p><p class="cb-cast-role"><bdi>John Nauwelaerts</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6Dh8aDZKCzEK8e3mXKjhPhnIN37.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Maarten Bosmans</bdi></p><p class="cb-cast-role"><bdi>Bruno Soetaert</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jlgnu8ESSIk0wRnoP8gCeBnEAJb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Werner De Smedt</bdi></p><p class="cb-cast-role"><bdi>Nick Debbaut</bdi></p></span><a class="cb-cast-figure" href="/person/axel-daeseleire/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rGZPuJDaw4IcuRqZe1JULAQuT8F.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Axel Daeseleire</bdi></p><p class="cb-cast-role"><bdi>Ben Vanneste</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mDubm3wsiD6jMS8y66msTsWI19g.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joke Devynck</bdi></p><p class="cb-cast-role"><bdi>Tony Dierickx</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">M</span><p class="cb-cast-name"><bdi>Margot De Ridder</bdi></p><p class="cb-cast-role"><bdi>Dorien De Bondt</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7QyZ1kqBVWOTSmzZmHi1EgxVoJ8.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Cahit Ölmez</bdi></p><p class="cb-cast-role"><bdi>Selattin Ateş</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bxfERE3zSKSZX1zV8pwncfQ0f6O.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ianka Fleerackers</bdi></p><p class="cb-cast-role"><bdi>Emma Boon</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">P</span><p class="cb-cast-name"><bdi>Pascale Michiels</bdi></p><p class="cb-cast-role"><bdi>Cat Reyniers</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/gowSBZhXzfDD8HrWPWe5Es9Wg38.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/5P3NNCcynpUv9LW3b2rNugjssbD.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/qJU8GHQrv3omZjawqkmnbAyeheV.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+Every year the VRT organises the Flikkendag, a family day where the public can meet the actors of the show. There are many games, demonstrations of the real police and other safety organisations and performances of singers. On 18 April 2009, a special farewell party was organised in Ghent, in which the actors and crew said goodbye to their fans - thousands had assembled to watch the show on stage.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/g3VS7F1ZCIlMoTZdAhIfI999wCA.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mark Tijsmans</bdi></p><p class="cb-cast-role"><bdi>Wilfried Pasmans</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/eeDjp3Twp2hDDd9bBClbnJxKG6Q.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ludo Hellinx</bdi></p><p class="cb-cast-role"><bdi>Raymond Jacobs</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iwHXx3Paj0r74dMKIc9xjYimYfy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Veerle Malschaert</bdi></p><p class="cb-cast-role"><bdi>Carla Deseyn</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/h33t8XVHypZ63zgcJ1ICWfTdcZO.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Andrea Croonenberghs</bdi></p><p class="cb-cast-role"><bdi>Britt Michiels</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/c2y9XYyPoNQeTflr8OKpHfFIsN8.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rebecca Huys</bdi></p><p class="cb-cast-role"><bdi>Merel Vanneste</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">J</span><p class="cb-cast-name"><bdi>Jo De Meyere</bdi></p><p class="cb-cast-role"><bdi>John Nauwelaerts</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6Dh8aDZKCzEK8e3mXKjhPhnIN37.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Maarten Bosmans</bdi></p><p class="cb-cast-role"><bdi>Bruno Soetaert</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jlgnu8ESSIk0wRnoP8gCeBnEAJb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Werner De Smedt</bdi></p><p class="cb-cast-role"><bdi>Nick Debbaut</bdi></p></span><a class="cb-cast-figure" href="/person/axel-daeseleire/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rGZPuJDaw4IcuRqZe1JULAQuT8F.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Axel Daeseleire</bdi></p><p class="cb-cast-role"><bdi>Ben Vanneste</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/mDubm3wsiD6jMS8y66msTsWI19g.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joke Devynck</bdi></p><p class="cb-cast-role"><bdi>Tony Dierickx</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">M</span><p class="cb-cast-name"><bdi>Margot De Ridder</bdi></p><p class="cb-cast-role"><bdi>Dorien De Bondt</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7QyZ1kqBVWOTSmzZmHi1EgxVoJ8.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Cahit Ölmez</bdi></p><p class="cb-cast-role"><bdi>Selattin Ateş</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bxfERE3zSKSZX1zV8pwncfQ0f6O.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ianka Fleerackers</bdi></p><p class="cb-cast-role"><bdi>Emma Boon</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">P</span><p class="cb-cast-name"><bdi>Pascale Michiels</bdi></p><p class="cb-cast-role"><bdi>Cat Reyniers</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/gowSBZhXzfDD8HrWPWe5Es9Wg38.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/5P3NNCcynpUv9LW3b2rNugjssbD.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/qJU8GHQrv3omZjawqkmnbAyeheV.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -126,14 +77,8 @@ Every year the VRT organises the Flikkendag, a family day where the public can m
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Flikken</bdi></h1><p>1999</p><p>10 seasons</p><p dir="auto">Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing the policework in a realistic way - though a little personal drama was never far off. Of all the actors that came along during the ten seasons, only Mark Tijsmans and Ludo Hellinx appeared throughout the entire series.
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Flikken</bdi></h1><p>1999</p><p>10 seasons</p><p dir="auto">Flikken was a popular Flemish-Belgian TV series about a police-department located in Ghent. The show started in 1999 and ended recently on 19 April 2009. In the series, a team of six police officers solved various crimes, petty crimes as well as organised crime. The series always aimed at showing the policework in a realistic way - though a little personal drama was never far off. Of all the actors that came along during the ten seasons, only Mark Tijsmans and Ludo Hellinx appeared throughout the entire series.
 
 Flikken was produced by the VRT and broadcast on Belgian public channel Eén and TROS in the Netherlands. Flikken is very popular in Belgium and the Netherlands. The show has had very high ratings of up to 1.8 million viewers during the last season.
 
-Every year the VRT organises the Flikkendag, a family day where the public can meet the actors of the show. There are many games, demonstrations of the real police and other safety organisations and performances of singers. On 18 April 2009, a special farewell party was organised in Ghent, in which the actors and crew said goodbye to their fans - thousands had assembled to watch the show on stage.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+Every year the VRT organises the Flikkendag, a family day where the public can meet the actors of the show. There are many games, demonstrations of the real police and other safety organisations and performances of singers. On 18 April 2009, a special farewell party was organised in Ghent, in which the actors and crew said goodbye to their fans - thousands had assembled to watch the show on stage.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>You Rang, M&#39;Lord? (1990) | Out of Time Cinema</title>
-<meta name="description" content="You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="You Rang, M&#39;Lord? (1990) | Out of Time Cinema">
-<meta property="og:description" content="You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper">
-<meta name="twitter:title" content="You Rang, M&#39;Lord? (1990) | Out of Time Cinema">
-<meta name="twitter:description" content="You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/you-rang-m-lord-1990/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/you-rang-m-lord-1990/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/qjRTXFlicxz6z1MHhMdb340sZ2c.jpg">
-<meta property="og:image:alt" content="You Rang, M&#39;Lord? (1990) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/qjRTXFlicxz6z1MHhMdb340sZ2c.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>You Rang, M&#39;Lord? (1990) | Out of Time Cinema</title><meta name="description" content="You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="You Rang, M&#39;Lord? (1990) | Out of Time Cinema"><meta property="og:description" content="You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper"><meta name="twitter:title" content="You Rang, M&#39;Lord? (1990) | Out of Time Cinema"><meta name="twitter:description" content="You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper"><link rel="canonical" href="https://outoftimecinema.github.io/show/you-rang-m-lord-1990/"><meta property="og:url" content="https://outoftimecinema.github.io/show/you-rang-m-lord-1990/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/qjRTXFlicxz6z1MHhMdb340sZ2c.jpg"><meta property="og:image:alt" content="You Rang, M&#39;Lord? (1990) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/qjRTXFlicxz6z1MHhMdb340sZ2c.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"You Rang, M'Lord?","startDate":"1990","image":"https://image.tmdb.org/t/p/w500/qjRTXFlicxz6z1MHhMdb340sZ2c.jpg","description":"You Rang, M'Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad's Army, It Ain't Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,11 +61,9 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/qjRTXFlicxz6z1MHhMdb340sZ2c.jpg" alt="Poster for You Rang, M&#39;Lord?" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>You Rang, M&#39;Lord?</bdi></h1><p class="cb-show-meta"><span>1990</span><span>4 seasons</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper-class family and their servants in a house in London, along the same lines as the popular drama Upstairs, Downstairs.
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/qjRTXFlicxz6z1MHhMdb340sZ2c.jpg" alt="Poster for You Rang, M&#39;Lord?" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>You Rang, M&#39;Lord?</bdi></h1><p class="cb-show-meta"><span>1990</span><span>4 seasons</span><span class="cb-show-tag">Comedy</span></p></div></header><p class="cb-show-overview" dir="auto">You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper-class family and their servants in a house in London, along the same lines as the popular drama Upstairs, Downstairs.
 
-The series featured many actors who had also appeared in their earlier series, notably Paul Shane, Jeffrey Holland and Su Pollard, all of whom had previously been in Perry and Croft&#39;s holiday camp sitcom, Hi-de-Hi!. Also featured were Donald Hewlett and Michael Knowles from Perry and Croft&#39;s It Ain&#39;t Half Hot Mum, and Bill Pertwee and occasionally Frank Williams from Dad&#39;s Army. The memorable 1920s-style theme tune was sung by Bob Monkhouse.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jbquk1346ifwEYfqDbySxMwuvFl.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paul Shane</bdi></p><p class="cb-cast-role"><bdi>Alf Stokes</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/b3QQVVnc801AhPJSITyzWDjSAGY.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jeffrey Holland</bdi></p><p class="cb-cast-role"><bdi>James Twelvetrees</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kx3atvZNZrsBw146gUj1E2QviSw.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Su Pollard</bdi></p><p class="cb-cast-role"><bdi>Ivy Stokes</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uIMjmJJBCSdUh0RjP3oDmybrTSr.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Donald Hewlett</bdi></p><p class="cb-cast-role"><bdi>George Meldrum</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/luWAh7rjiM5n4OkMGkzAOS6xbiC.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Michael Knowles</bdi></p><p class="cb-cast-role"><bdi>Edward &quot;Teddy&quot; Meldrum</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ym5h7Xln9uCvUllVu2fLdvw3odQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bill Pertwee</bdi></p><p class="cb-cast-role"><bdi>Constable Wilson</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">B</span><p class="cb-cast-name"><bdi>Brenda Cowling</bdi></p><p class="cb-cast-role"><bdi>Blanche Lipton</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">S</span><p class="cb-cast-name"><bdi>Susie Brann</bdi></p><p class="cb-cast-role"><bdi>Poppy Meldrum</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/j5GhSWHrKAwIKk296kWyhAxDcfl.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Catherine Rabett</bdi></p><p class="cb-cast-role"><bdi>Cecily &quot;Cissy&quot; Meldrum</bdi></p></span><a class="cb-cast-figure" href="/person/perry-benson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3tK0sIa0vmMXCBzlBWvMmcjYxro.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Perry Benson</bdi></p><p class="cb-cast-role"><bdi>Henry Livingstone</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7a4GKVmzSCGWZciWzmzeObdN9uZ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Barbara New</bdi></p><p class="cb-cast-role"><bdi>Mabel Wheeler</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cDF43Xv4b3Jzv0LLQH6nG5T4Its.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mavis Pugh</bdi></p><p class="cb-cast-role"><bdi>Lady Lavender</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/l3rXWOCmyNo96rhnXbXvNpp8IiV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Angela Scoular</bdi></p><p class="cb-cast-role"><bdi>Agatha Shawcross</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/1voth6W2hx05T9MMFJUdDUWljHq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Horsley</bdi></p><p class="cb-cast-role"><bdi>Sir Ralph Shawcross</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/jyLwH4VKQnyJt5T0Ky5wahrLcio.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ovRzYZTucAMADqLwziBgEqsT7lw.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/pYoSEnJAQjH4La5moXm16On8KFZ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/bZWnGjj9PjUsmz4hz56AbnvXIaW.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+The series featured many actors who had also appeared in their earlier series, notably Paul Shane, Jeffrey Holland and Su Pollard, all of whom had previously been in Perry and Croft&#39;s holiday camp sitcom, Hi-de-Hi!. Also featured were Donald Hewlett and Michael Knowles from Perry and Croft&#39;s It Ain&#39;t Half Hot Mum, and Bill Pertwee and occasionally Frank Williams from Dad&#39;s Army. The memorable 1920s-style theme tune was sung by Bob Monkhouse.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jbquk1346ifwEYfqDbySxMwuvFl.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Paul Shane</bdi></p><p class="cb-cast-role"><bdi>Alf Stokes</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/b3QQVVnc801AhPJSITyzWDjSAGY.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jeffrey Holland</bdi></p><p class="cb-cast-role"><bdi>James Twelvetrees</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kx3atvZNZrsBw146gUj1E2QviSw.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Su Pollard</bdi></p><p class="cb-cast-role"><bdi>Ivy Stokes</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uIMjmJJBCSdUh0RjP3oDmybrTSr.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Donald Hewlett</bdi></p><p class="cb-cast-role"><bdi>George Meldrum</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/luWAh7rjiM5n4OkMGkzAOS6xbiC.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Michael Knowles</bdi></p><p class="cb-cast-role"><bdi>Edward &quot;Teddy&quot; Meldrum</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ym5h7Xln9uCvUllVu2fLdvw3odQ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Bill Pertwee</bdi></p><p class="cb-cast-role"><bdi>Constable Wilson</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">B</span><p class="cb-cast-name"><bdi>Brenda Cowling</bdi></p><p class="cb-cast-role"><bdi>Blanche Lipton</bdi></p></span><span class="cb-cast-figure"><span class="cb-cast-face cb-cast-initials" aria-hidden="true">S</span><p class="cb-cast-name"><bdi>Susie Brann</bdi></p><p class="cb-cast-role"><bdi>Poppy Meldrum</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/j5GhSWHrKAwIKk296kWyhAxDcfl.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Catherine Rabett</bdi></p><p class="cb-cast-role"><bdi>Cecily &quot;Cissy&quot; Meldrum</bdi></p></span><a class="cb-cast-figure" href="/person/perry-benson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/3tK0sIa0vmMXCBzlBWvMmcjYxro.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Perry Benson</bdi></p><p class="cb-cast-role"><bdi>Henry Livingstone</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7a4GKVmzSCGWZciWzmzeObdN9uZ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Barbara New</bdi></p><p class="cb-cast-role"><bdi>Mabel Wheeler</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cDF43Xv4b3Jzv0LLQH6nG5T4Its.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mavis Pugh</bdi></p><p class="cb-cast-role"><bdi>Lady Lavender</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/l3rXWOCmyNo96rhnXbXvNpp8IiV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Angela Scoular</bdi></p><p class="cb-cast-role"><bdi>Agatha Shawcross</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/1voth6W2hx05T9MMFJUdDUWljHq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Horsley</bdi></p><p class="cb-cast-role"><bdi>Sir Ralph Shawcross</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/jyLwH4VKQnyJt5T0Ky5wahrLcio.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ovRzYZTucAMADqLwziBgEqsT7lw.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/pYoSEnJAQjH4La5moXm16On8KFZ.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/bZWnGjj9PjUsmz4hz56AbnvXIaW.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -124,12 +75,6 @@ The series featured many actors who had also appeared in their earlier series, n
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>You Rang, M&#39;Lord?</bdi></h1><p>1990</p><p>4 seasons</p><p dir="auto">You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper-class family and their servants in a house in London, along the same lines as the popular drama Upstairs, Downstairs.
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>You Rang, M&#39;Lord?</bdi></h1><p>1990</p><p>4 seasons</p><p dir="auto">You Rang, M&#39;Lord? is a British comedy series written by Jimmy Perry and David Croft, the creators of Dad&#39;s Army, It Ain&#39;t Half Hot Mum and Hi-de-Hi! It was broadcast between 1990 and 1993 on the BBC. The show was a comedy set in the house of an aristocratic family in the 1920s, contrasting the upper-class family and their servants in a house in London, along the same lines as the popular drama Upstairs, Downstairs.
 
-The series featured many actors who had also appeared in their earlier series, notably Paul Shane, Jeffrey Holland and Su Pollard, all of whom had previously been in Perry and Croft&#39;s holiday camp sitcom, Hi-de-Hi!. Also featured were Donald Hewlett and Michael Knowles from Perry and Croft&#39;s It Ain&#39;t Half Hot Mum, and Bill Pertwee and occasionally Frank Williams from Dad&#39;s Army. The memorable 1920s-style theme tune was sung by Bob Monkhouse.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+The series featured many actors who had also appeared in their earlier series, notably Paul Shane, Jeffrey Holland and Su Pollard, all of whom had previously been in Perry and Croft&#39;s holiday camp sitcom, Hi-de-Hi!. Also featured were Donald Hewlett and Michael Knowles from Perry and Croft&#39;s It Ain&#39;t Half Hot Mum, and Bill Pertwee and occasionally Frank Williams from Dad&#39;s Army. The memorable 1920s-style theme tune was sung by Bob Monkhouse.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

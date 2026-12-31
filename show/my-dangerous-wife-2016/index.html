@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>My Dangerous Wife (2016) | Out of Time Cinema</title>
-<meta name="description" content="The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband. Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertisi">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="My Dangerous Wife (2016) | Out of Time Cinema">
-<meta property="og:description" content="The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband. Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertisi">
-<meta name="twitter:title" content="My Dangerous Wife (2016) | Out of Time Cinema">
-<meta name="twitter:description" content="The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband. Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertisi">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/my-dangerous-wife-2016/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/my-dangerous-wife-2016/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/y8D4QE18Ye5ySLUygHdhxf7BEfP.jpg">
-<meta property="og:image:alt" content="My Dangerous Wife (2016) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/y8D4QE18Ye5ySLUygHdhxf7BEfP.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>My Dangerous Wife (2016) | Out of Time Cinema</title><meta name="description" content="The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband. Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertisi"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="My Dangerous Wife (2016) | Out of Time Cinema"><meta property="og:description" content="The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband. Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertisi"><meta name="twitter:title" content="My Dangerous Wife (2016) | Out of Time Cinema"><meta name="twitter:description" content="The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband. Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertisi"><link rel="canonical" href="https://outoftimecinema.github.io/show/my-dangerous-wife-2016/"><meta property="og:url" content="https://outoftimecinema.github.io/show/my-dangerous-wife-2016/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/y8D4QE18Ye5ySLUygHdhxf7BEfP.jpg"><meta property="og:image:alt" content="My Dangerous Wife (2016) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/y8D4QE18Ye5ySLUygHdhxf7BEfP.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"My Dangerous Wife","startDate":"2016","image":"https://image.tmdb.org/t/p/w500/y8D4QE18Ye5ySLUygHdhxf7BEfP.jpg","description":"The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband. Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertisi"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,11 +61,9 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/y8D4QE18Ye5ySLUygHdhxf7BEfP.jpg" alt="Poster for My Dangerous Wife" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>My Dangerous Wife</bdi></h1><p class="cb-show-meta"><span>2016</span><span>1 season</span><span class="cb-show-tag">Crime</span><span class="cb-show-tag">Mystery</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband.
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/y8D4QE18Ye5ySLUygHdhxf7BEfP.jpg" alt="Poster for My Dangerous Wife" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>My Dangerous Wife</bdi></h1><p class="cb-show-meta"><span>2016</span><span>1 season</span><span class="cb-show-tag">Crime</span><span class="cb-show-tag">Mystery</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband.
 
-Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertising agency, Mochizuki Kohei seemed to lead a picture-perfect life that anyone would be envious of. However, underneath the surface, Kohei was tired of having to do things to please his overly-controlling, manipulative wife Maria. To put an end to his misery, Kohei decides to kill his wife Maria and plots a murder with his lover. One day, as he comes home and finds what appears to be blood on the floor. Maria, however, is nowhere to be seen. Kohei then becomes the suspect in her possible murder.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/hideaki-ito/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rAUBx8rz1UKy2ZI1oBDXwNuPJZg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hideaki Ito</bdi></p><p class="cb-cast-role"><bdi>Mochizuki Kohei</bdi></p></a><a class="cb-cast-figure" href="/person/yoshino-kimura/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fI0ALURUC3CO96fEb33f4iijlF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yoshino Kimura</bdi></p><p class="cb-cast-role"><bdi>Mochizuki Maria</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/1OQAI3m9GMf3LBje434YY5t97yn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Saki Aibu</bdi></p><p class="cb-cast-role"><bdi>Kitasato Anna</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hYIiTRPhOWjCjEUuqAVFgJSC1cp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kodai Asaka</bdi></p><p class="cb-cast-role"><bdi>Yabuki Yutaka</bdi></p></span><a class="cb-cast-figure" href="/person/hidekazu-mashima/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iH2mBGF5R6eY0IrHeQVjwPiIuNq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hidekazu Mashima</bdi></p><p class="cb-cast-role"><bdi>Ogata Shogo</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iXAapNdiskXGJFuHDPYsAQCknqK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kozono Ryo</bdi></p><p class="cb-cast-role"><bdi>Fujiwara Ryuta</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uH47nNHwSh1LQXJ987hwErMX9Jx.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kiuchi Miyu</bdi></p><p class="cb-cast-role"><bdi>Mochizuki Kaede</bdi></p></span><a class="cb-cast-figure" href="/person/hiroyuki-miyasako/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bAA7oCa3hcTLqfK547Y427ulfBN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiroyuki Miyasako</bdi></p><p class="cb-cast-role"><bdi>Yokomichi Masamichi</bdi></p></a><a class="cb-cast-figure" href="/person/midoriko-kimura/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lG0GMt6J2uiWCEC1hsVlZaUY7yE.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Midoriko Kimura</bdi></p><p class="cb-cast-role"><bdi>Kujirai Yuki</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gzTTZrSRdzY4jvCrEJCbDOjaoO6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryoko Yuui</bdi></p><p class="cb-cast-role"><bdi>Mochizuki Kaori</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/r3jVTFVp9idSGJGufQzqrBMFAO7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kinuyo Kodama</bdi></p><p class="cb-cast-role"><bdi>Matsumoto Honoka</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hSJoCgLBgh2qVHZh5BWihk8Gq89.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryuta Sato</bdi></p><p class="cb-cast-role"><bdi>Soma Seiichiro</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lPDKfLKIKDCBdqig3uhYnPjwY5h.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kuranosuke Sasaki</bdi></p><p class="cb-cast-role"><bdi>Kogure Hisao</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9Qbdesy8HfyNPkYRyWMErGW1NJA.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Anam Sekiguchi</bdi></p><p class="cb-cast-role"><bdi>Kumagai Tsukasa</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/vSCHN6BQBdU3G4Pr80ZLlf8Fmay.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/crvLxBLQvvACj7lR4Fh1TeGYDIo.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/w7tpoeeW4qkdyZ3Wla9D3HBoiYX.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/oNXC0Q1gmySrmmgJA1VuyhgInNa.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertising agency, Mochizuki Kohei seemed to lead a picture-perfect life that anyone would be envious of. However, underneath the surface, Kohei was tired of having to do things to please his overly-controlling, manipulative wife Maria. To put an end to his misery, Kohei decides to kill his wife Maria and plots a murder with his lover. One day, as he comes home and finds what appears to be blood on the floor. Maria, however, is nowhere to be seen. Kohei then becomes the suspect in her possible murder.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/hideaki-ito/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rAUBx8rz1UKy2ZI1oBDXwNuPJZg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hideaki Ito</bdi></p><p class="cb-cast-role"><bdi>Mochizuki Kohei</bdi></p></a><a class="cb-cast-figure" href="/person/yoshino-kimura/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fI0ALURUC3CO96fEb33f4iijlF.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yoshino Kimura</bdi></p><p class="cb-cast-role"><bdi>Mochizuki Maria</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/1OQAI3m9GMf3LBje434YY5t97yn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Saki Aibu</bdi></p><p class="cb-cast-role"><bdi>Kitasato Anna</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hYIiTRPhOWjCjEUuqAVFgJSC1cp.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kodai Asaka</bdi></p><p class="cb-cast-role"><bdi>Yabuki Yutaka</bdi></p></span><a class="cb-cast-figure" href="/person/hidekazu-mashima/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iH2mBGF5R6eY0IrHeQVjwPiIuNq.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hidekazu Mashima</bdi></p><p class="cb-cast-role"><bdi>Ogata Shogo</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/iXAapNdiskXGJFuHDPYsAQCknqK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kozono Ryo</bdi></p><p class="cb-cast-role"><bdi>Fujiwara Ryuta</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uH47nNHwSh1LQXJ987hwErMX9Jx.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kiuchi Miyu</bdi></p><p class="cb-cast-role"><bdi>Mochizuki Kaede</bdi></p></span><a class="cb-cast-figure" href="/person/hiroyuki-miyasako/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bAA7oCa3hcTLqfK547Y427ulfBN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hiroyuki Miyasako</bdi></p><p class="cb-cast-role"><bdi>Yokomichi Masamichi</bdi></p></a><a class="cb-cast-figure" href="/person/midoriko-kimura/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lG0GMt6J2uiWCEC1hsVlZaUY7yE.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Midoriko Kimura</bdi></p><p class="cb-cast-role"><bdi>Kujirai Yuki</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gzTTZrSRdzY4jvCrEJCbDOjaoO6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryoko Yuui</bdi></p><p class="cb-cast-role"><bdi>Mochizuki Kaori</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/r3jVTFVp9idSGJGufQzqrBMFAO7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kinuyo Kodama</bdi></p><p class="cb-cast-role"><bdi>Matsumoto Honoka</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hSJoCgLBgh2qVHZh5BWihk8Gq89.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryuta Sato</bdi></p><p class="cb-cast-role"><bdi>Soma Seiichiro</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/lPDKfLKIKDCBdqig3uhYnPjwY5h.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kuranosuke Sasaki</bdi></p><p class="cb-cast-role"><bdi>Kogure Hisao</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/9Qbdesy8HfyNPkYRyWMErGW1NJA.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Anam Sekiguchi</bdi></p><p class="cb-cast-role"><bdi>Kumagai Tsukasa</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/vSCHN6BQBdU3G4Pr80ZLlf8Fmay.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/crvLxBLQvvACj7lR4Fh1TeGYDIo.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/w7tpoeeW4qkdyZ3Wla9D3HBoiYX.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/oNXC0Q1gmySrmmgJA1VuyhgInNa.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -124,12 +75,6 @@ Married to a beautiful wife from rich family and running his own café business 
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>My Dangerous Wife</bdi></h1><p>2016</p><p>1 season</p><p dir="auto">The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband.
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>My Dangerous Wife</bdi></h1><p>2016</p><p>1 season</p><p dir="auto">The wife had only wished for one thing, and one thing only... But when she realized that her wish would not come true, she began plotting a dreadful revenge on her husband.
 
-Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertising agency, Mochizuki Kohei seemed to lead a picture-perfect life that anyone would be envious of. However, underneath the surface, Kohei was tired of having to do things to please his overly-controlling, manipulative wife Maria. To put an end to his misery, Kohei decides to kill his wife Maria and plots a murder with his lover. One day, as he comes home and finds what appears to be blood on the floor. Maria, however, is nowhere to be seen. Kohei then becomes the suspect in her possible murder.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+Married to a beautiful wife from rich family and running his own café business which he started after leaving a major advertising agency, Mochizuki Kohei seemed to lead a picture-perfect life that anyone would be envious of. However, underneath the surface, Kohei was tired of having to do things to please his overly-controlling, manipulative wife Maria. To put an end to his misery, Kohei decides to kill his wife Maria and plots a murder with his lover. One day, as he comes home and finds what appears to be blood on the floor. Maria, however, is nowhere to be seen. Kohei then becomes the suspect in her possible murder.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Addicted (2018) | Out of Time Cinema</title>
-<meta name="description" content="Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab,">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Addicted (2018) | Out of Time Cinema">
-<meta property="og:description" content="Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab,">
-<meta name="twitter:title" content="Addicted (2018) | Out of Time Cinema">
-<meta name="twitter:description" content="Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab,">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/addicted-2018/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/addicted-2018/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/7b4PQ6TS7SzPQ1b7Hw3m72EyQf1.jpg">
-<meta property="og:image:alt" content="Addicted (2018) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/7b4PQ6TS7SzPQ1b7Hw3m72EyQf1.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Addicted (2018) | Out of Time Cinema</title><meta name="description" content="Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab,"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Addicted (2018) | Out of Time Cinema"><meta property="og:description" content="Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab,"><meta name="twitter:title" content="Addicted (2018) | Out of Time Cinema"><meta name="twitter:description" content="Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab,"><link rel="canonical" href="https://outoftimecinema.github.io/show/addicted-2018/"><meta property="og:url" content="https://outoftimecinema.github.io/show/addicted-2018/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/7b4PQ6TS7SzPQ1b7Hw3m72EyQf1.jpg"><meta property="og:image:alt" content="Addicted (2018) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/7b4PQ6TS7SzPQ1b7Hw3m72EyQf1.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Addicted","startDate":"2018","image":"https://image.tmdb.org/t/p/w500/7b4PQ6TS7SzPQ1b7Hw3m72EyQf1.jpg","description":"Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab,"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/7b4PQ6TS7SzPQ1b7Hw3m72EyQf1.jpg" alt="Poster for Addicted" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Addicted</bdi></h1><p class="cb-show-meta"><span>2018</span><span>3 seasons</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab, where she meets Ilya, a newbie consultant therapist assigned to her case. Observing other patients helps Yana understand her situation better, re-discover her self-worth, and gradually recover her health and her life. As her treatment progresses, so does their friendship, presenting an ethical and moral dilemma for both.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vdK5lkuqSgKXysEKJAUZ22Gjrhr.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Denis Shvedov</bdi></p><p class="cb-cast-role"><bdi>Илья Русаков</bdi></p></span><a class="cb-cast-figure" href="/person/lyubov-aksyonova/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hK7Ns6NsgjLEuPEqjP66H5xOJKy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lyubov Aksyonova</bdi></p><p class="cb-cast-role"><bdi>Яна Миронова</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/m7ynlSSWILKsozYAdtz8EPPHBnT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Polina Gagarina</bdi></p><p class="cb-cast-role"><bdi>Елена</bdi></p></span><a class="cb-cast-figure" href="/person/vitaly-khaev/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/m1kj3efszVP3KQIj5IQC5XzI3BH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Vitaly Khaev</bdi></p><p class="cb-cast-role"><bdi>Александр Борисович Миронов</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ctS1L1XsS1Hxi8JvoMjQizH8hi8.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Grigory Chaban</bdi></p><p class="cb-cast-role"><bdi>Андрей Русаков</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bDX8pUQLOKCDaN6RTGE6MqcfyOe.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Anatoli Zhuravlyov</bdi></p><p class="cb-cast-role"><bdi>Кирилл</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yeJurGCq0a3eKFGt97jFTrcYV45.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sofia Lebedeva</bdi></p><p class="cb-cast-role"><bdi>Рита Волкова</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yT7DSUAtf6LD9bXZCVLceWtD4iT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Konstantin Adaev</bdi></p><p class="cb-cast-role"><bdi>Валера</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vr9OuI8x3DDomwkZLyF930ue7rn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Natalya Rogozhkina</bdi></p><p class="cb-cast-role"><bdi>Ирина Михайловна Миронова</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bBebZB3TPsp53JHJLORVObmNqLw.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Evgeny Kazantsev</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/39f66fWzVmaNY0VagWKLv6qiDZm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Leonid Gromov</bdi></p><p class="cb-cast-role"><bdi>Константин Евгеньевич Григорович</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/s6FnZ3BpFRHrRLAdbnsEkpl0Tze.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Daniil Vakhrushev</bdi></p><p class="cb-cast-role"><bdi>Егор</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6iwgI7ICz5wfWMuWIVBkrfNmIvm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sergey Lanbamin</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/o6Gf32IHEeqyE8rgMUstOON4qTt.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Era Ziganshina</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/3iBGwFVtoXuh6YPcFJGzrcfIpxh.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/jrjOT0aqClpwziEWsMWU3dxuBb.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/7b4PQ6TS7SzPQ1b7Hw3m72EyQf1.jpg" alt="Poster for Addicted" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Addicted</bdi></h1><p class="cb-show-meta"><span>2018</span><span>3 seasons</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab, where she meets Ilya, a newbie consultant therapist assigned to her case. Observing other patients helps Yana understand her situation better, re-discover her self-worth, and gradually recover her health and her life. As her treatment progresses, so does their friendship, presenting an ethical and moral dilemma for both.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vdK5lkuqSgKXysEKJAUZ22Gjrhr.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Denis Shvedov</bdi></p><p class="cb-cast-role"><bdi>Илья Русаков</bdi></p></span><a class="cb-cast-figure" href="/person/lyubov-aksyonova/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hK7Ns6NsgjLEuPEqjP66H5xOJKy.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Lyubov Aksyonova</bdi></p><p class="cb-cast-role"><bdi>Яна Миронова</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/m7ynlSSWILKsozYAdtz8EPPHBnT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Polina Gagarina</bdi></p><p class="cb-cast-role"><bdi>Елена</bdi></p></span><a class="cb-cast-figure" href="/person/vitaly-khaev/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/m1kj3efszVP3KQIj5IQC5XzI3BH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Vitaly Khaev</bdi></p><p class="cb-cast-role"><bdi>Александр Борисович Миронов</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ctS1L1XsS1Hxi8JvoMjQizH8hi8.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Grigory Chaban</bdi></p><p class="cb-cast-role"><bdi>Андрей Русаков</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bDX8pUQLOKCDaN6RTGE6MqcfyOe.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Anatoli Zhuravlyov</bdi></p><p class="cb-cast-role"><bdi>Кирилл</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yeJurGCq0a3eKFGt97jFTrcYV45.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sofia Lebedeva</bdi></p><p class="cb-cast-role"><bdi>Рита Волкова</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/yT7DSUAtf6LD9bXZCVLceWtD4iT.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Konstantin Adaev</bdi></p><p class="cb-cast-role"><bdi>Валера</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vr9OuI8x3DDomwkZLyF930ue7rn.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Natalya Rogozhkina</bdi></p><p class="cb-cast-role"><bdi>Ирина Михайловна Миронова</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bBebZB3TPsp53JHJLORVObmNqLw.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Evgeny Kazantsev</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/39f66fWzVmaNY0VagWKLv6qiDZm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Leonid Gromov</bdi></p><p class="cb-cast-role"><bdi>Константин Евгеньевич Григорович</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/s6FnZ3BpFRHrRLAdbnsEkpl0Tze.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Daniil Vakhrushev</bdi></p><p class="cb-cast-role"><bdi>Егор</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/6iwgI7ICz5wfWMuWIVBkrfNmIvm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sergey Lanbamin</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/o6Gf32IHEeqyE8rgMUstOON4qTt.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Era Ziganshina</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/3iBGwFVtoXuh6YPcFJGzrcfIpxh.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/jrjOT0aqClpwziEWsMWU3dxuBb.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Addicted</bdi></h1><p>2018</p><p>3 seasons</p><p dir="auto">Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab, where she meets Ilya, a newbie consultant therapist assigned to her case. Observing other patients helps Yana understand her situation better, re-discover her self-worth, and gradually recover her health and her life. As her treatment progresses, so does their friendship, presenting an ethical and moral dilemma for both.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Addicted</bdi></h1><p>2018</p><p>3 seasons</p><p dir="auto">Addicted is an ensemble drama set in New Home, a leading rehab centre run by a brilliant team of experts; psychologists, doctors and counsellors. Lead character Yana is a junkie. After getting herself into serious trouble she’s forced to choose between therapy or jail. Reluctantly she chooses rehab, where she meets Ilya, a newbie consultant therapist assigned to her case. Observing other patients helps Yana understand her situation better, re-discover her self-worth, and gradually recover her health and her life. As her treatment progresses, so does their friendship, presenting an ethical and moral dilemma for both.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

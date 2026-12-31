@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Claymore (2007) | Out of Time Cinema</title>
-<meta name="description" content="When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Claymore (2007) | Out of Time Cinema">
-<meta property="og:description" content="When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these">
-<meta name="twitter:title" content="Claymore (2007) | Out of Time Cinema">
-<meta name="twitter:description" content="When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/claymore-2007/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/claymore-2007/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/rQt8X4kjBxah0laGwUVJISf1086.jpg">
-<meta property="og:image:alt" content="Claymore (2007) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/rQt8X4kjBxah0laGwUVJISf1086.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Claymore (2007) | Out of Time Cinema</title><meta name="description" content="When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Claymore (2007) | Out of Time Cinema"><meta property="og:description" content="When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these"><meta name="twitter:title" content="Claymore (2007) | Out of Time Cinema"><meta name="twitter:description" content="When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these"><link rel="canonical" href="https://outoftimecinema.github.io/show/claymore-2007/"><meta property="og:url" content="https://outoftimecinema.github.io/show/claymore-2007/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/rQt8X4kjBxah0laGwUVJISf1086.jpg"><meta property="og:image:alt" content="Claymore (2007) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/rQt8X4kjBxah0laGwUVJISf1086.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Claymore","startDate":"2007","image":"https://image.tmdb.org/t/p/w500/rQt8X4kjBxah0laGwUVJISf1086.jpg","description":"When a shapeshifting demon with a thirst for human flesh, known as \"youma,\" arrives in Raki's village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a \"Claymore,\" a being manufactured as half-human and half-youma, for the express purpose of exterminating these"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,11 +61,9 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/rQt8X4kjBxah0laGwUVJISf1086.jpg" alt="Poster for Claymore" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Claymore</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>كلايمور</bdi></p><p class="cb-show-meta"><span>2007</span><span>1 season</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Animation</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span></p></div></header><p class="cb-show-overview" dir="auto">When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these monsters. After Raki&#39;s family is killed, the Claymore saves his life, but he is subsequently banished from his home. With nowhere else to go, Raki finds the Claymore, known as Clare, and decides to follow her on her journeys.
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/rQt8X4kjBxah0laGwUVJISf1086.jpg" alt="Poster for Claymore" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Claymore</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>كلايمور</bdi></p><p class="cb-show-meta"><span>2007</span><span>1 season</span><span class="cb-show-tag">Action</span><span class="cb-show-tag">Adventure</span><span class="cb-show-tag">Animation</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Sci-fi</span><span class="cb-show-tag">Fantasy</span></p></div></header><p class="cb-show-overview" dir="auto">When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these monsters. After Raki&#39;s family is killed, the Claymore saves his life, but he is subsequently banished from his home. With nowhere else to go, Raki finds the Claymore, known as Clare, and decides to follow her on her journeys.
 
-As the pair travel from town to town, defeating youma along the way, more about Clare&#39;s organization and her fellow warriors comes to light. With every town cleansed and every demon destroyed, they come closer to the youma on which Clare has sought vengeance ever since she chose to become a Claymore.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/houko-kuwashima/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uZSmoh5jSdLwmkLaCnC3Xju6TTN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Houko Kuwashima</bdi></p><p class="cb-cast-role"><bdi>Clare (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dvg7TIURP7qRTcwu8edt1evaJFX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Motoki Takagi</bdi></p><p class="cb-cast-role"><bdi>Raki (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rrfvhZpmGsgGxmBSo7SJ6rUfuXP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Toru Nara</bdi></p><p class="cb-cast-role"><bdi>Villager C (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8wrI6xZujZI0JqS9tTLLdKO6vuu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Youichi Nishijima</bdi></p><p class="cb-cast-role"><bdi>Townsman A (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/apuBGWMDjneXkArpEQV65G6RufR.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hana Takeda</bdi></p><p class="cb-cast-role"><bdi>Deneve (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/kikuko-inoue/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pPxGWy53FgYSC79zmxblmHe0gI3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kikuko Inoue</bdi></p><p class="cb-cast-role"><bdi>Miria (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/miki-nagasawa/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vawayMgXfIm2in79OQVS5WJeYp2.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Miki Nagasawa</bdi></p><p class="cb-cast-role"><bdi>Helen (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/yuichi-nakamura/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wb8behVKjBHX9XXrEydvNINCYwH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yuichi Nakamura</bdi></p><p class="cb-cast-role"><bdi>Villager B (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/kotono-mitsuishi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dRqbE5D3uqfKnAPsHp9etsvO1Gg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kotono Mitsuishi</bdi></p><p class="cb-cast-role"><bdi>Jean (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/aya-hisakawa/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5asVy8H7VSDQKVdURubT0QHjsld.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Aya Hisakawa</bdi></p><p class="cb-cast-role"><bdi>Priscilla (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/AbmDzbPVfrYRxVlja7UdOglgmM7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Komina Matsushita</bdi></p><p class="cb-cast-role"><bdi>Townswoman A (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vfoQnMOGWyT9POalpP7R80AbHAb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kunihiro Kawamoto</bdi></p><p class="cb-cast-role"><bdi>Villager E (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/koji-yusa/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vBo8dHvZvbG4kax0LcaWvrXUZuX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Koji Yusa</bdi></p><p class="cb-cast-role"><bdi>Easley (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/romi-park/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fl9vyA3HEkOyTiZBJBhAR3OSmrO.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Romi Park</bdi></p><p class="cb-cast-role"><bdi>Teresa (voice)</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/AfZIRbSga10WxdKnlAlRXBCqoZI.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/8XvJQ5v3XWqTBnwCwvKg26ZAl3Z.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/7SuLI2zxU38scCrjVBHNKJNqeqb.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/s1MXZVc9anQQqGdCFa0DP1maeoS.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+As the pair travel from town to town, defeating youma along the way, more about Clare&#39;s organization and her fellow warriors comes to light. With every town cleansed and every demon destroyed, they come closer to the youma on which Clare has sought vengeance ever since she chose to become a Claymore.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/houko-kuwashima/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uZSmoh5jSdLwmkLaCnC3Xju6TTN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Houko Kuwashima</bdi></p><p class="cb-cast-role"><bdi>Clare (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dvg7TIURP7qRTcwu8edt1evaJFX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Motoki Takagi</bdi></p><p class="cb-cast-role"><bdi>Raki (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/rrfvhZpmGsgGxmBSo7SJ6rUfuXP.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Toru Nara</bdi></p><p class="cb-cast-role"><bdi>Villager C (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/8wrI6xZujZI0JqS9tTLLdKO6vuu.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Youichi Nishijima</bdi></p><p class="cb-cast-role"><bdi>Townsman A (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/apuBGWMDjneXkArpEQV65G6RufR.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Hana Takeda</bdi></p><p class="cb-cast-role"><bdi>Deneve (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/kikuko-inoue/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pPxGWy53FgYSC79zmxblmHe0gI3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kikuko Inoue</bdi></p><p class="cb-cast-role"><bdi>Miria (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/miki-nagasawa/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vawayMgXfIm2in79OQVS5WJeYp2.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Miki Nagasawa</bdi></p><p class="cb-cast-role"><bdi>Helen (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/yuichi-nakamura/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wb8behVKjBHX9XXrEydvNINCYwH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Yuichi Nakamura</bdi></p><p class="cb-cast-role"><bdi>Villager B (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/kotono-mitsuishi/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/dRqbE5D3uqfKnAPsHp9etsvO1Gg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kotono Mitsuishi</bdi></p><p class="cb-cast-role"><bdi>Jean (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/aya-hisakawa/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/5asVy8H7VSDQKVdURubT0QHjsld.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Aya Hisakawa</bdi></p><p class="cb-cast-role"><bdi>Priscilla (voice)</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/AbmDzbPVfrYRxVlja7UdOglgmM7.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Komina Matsushita</bdi></p><p class="cb-cast-role"><bdi>Townswoman A (voice)</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vfoQnMOGWyT9POalpP7R80AbHAb.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kunihiro Kawamoto</bdi></p><p class="cb-cast-role"><bdi>Villager E (voice)</bdi></p></span><a class="cb-cast-figure" href="/person/koji-yusa/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/vBo8dHvZvbG4kax0LcaWvrXUZuX.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Koji Yusa</bdi></p><p class="cb-cast-role"><bdi>Easley (voice)</bdi></p></a><a class="cb-cast-figure" href="/person/romi-park/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fl9vyA3HEkOyTiZBJBhAR3OSmrO.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Romi Park</bdi></p><p class="cb-cast-role"><bdi>Teresa (voice)</bdi></p></a></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/AfZIRbSga10WxdKnlAlRXBCqoZI.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/8XvJQ5v3XWqTBnwCwvKg26ZAl3Z.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/7SuLI2zxU38scCrjVBHNKJNqeqb.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/s1MXZVc9anQQqGdCFa0DP1maeoS.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -124,12 +75,6 @@ As the pair travel from town to town, defeating youma along the way, more about 
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Claymore</bdi></h1><p><bdi>كلايمور</bdi></p><p>2007</p><p>1 season</p><p dir="auto">When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these monsters. After Raki&#39;s family is killed, the Claymore saves his life, but he is subsequently banished from his home. With nowhere else to go, Raki finds the Claymore, known as Clare, and decides to follow her on her journeys.
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Claymore</bdi></h1><p><bdi>كلايمور</bdi></p><p>2007</p><p>1 season</p><p dir="auto">When a shapeshifting demon with a thirst for human flesh, known as &quot;youma,&quot; arrives in Raki&#39;s village, a lone woman with silver eyes walks into town with only a sword upon her back. She is a &quot;Claymore,&quot; a being manufactured as half-human and half-youma, for the express purpose of exterminating these monsters. After Raki&#39;s family is killed, the Claymore saves his life, but he is subsequently banished from his home. With nowhere else to go, Raki finds the Claymore, known as Clare, and decides to follow her on her journeys.
 
-As the pair travel from town to town, defeating youma along the way, more about Clare&#39;s organization and her fellow warriors comes to light. With every town cleansed and every demon destroyed, they come closer to the youma on which Clare has sought vengeance ever since she chose to become a Claymore.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+As the pair travel from town to town, defeating youma along the way, more about Clare&#39;s organization and her fellow warriors comes to light. With every town cleansed and every demon destroyed, they come closer to the youma on which Clare has sought vengeance ever since she chose to become a Claymore.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

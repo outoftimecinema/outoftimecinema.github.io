@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>L.A.&#39;s Finest (2019) | Out of Time Cinema</title>
-<meta name="description" content="Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on m">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="L.A.&#39;s Finest (2019) | Out of Time Cinema">
-<meta property="og:description" content="Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on m">
-<meta name="twitter:title" content="L.A.&#39;s Finest (2019) | Out of Time Cinema">
-<meta name="twitter:description" content="Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on m">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/l-a-s-finest-2019/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/l-a-s-finest-2019/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/pecfFki7ADklKNuqMrcBD7U9lWc.jpg">
-<meta property="og:image:alt" content="L.A.&#39;s Finest (2019) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/pecfFki7ADklKNuqMrcBD7U9lWc.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>L.A.&#39;s Finest (2019) | Out of Time Cinema</title><meta name="description" content="Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on m"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="L.A.&#39;s Finest (2019) | Out of Time Cinema"><meta property="og:description" content="Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on m"><meta name="twitter:title" content="L.A.&#39;s Finest (2019) | Out of Time Cinema"><meta name="twitter:description" content="Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on m"><link rel="canonical" href="https://outoftimecinema.github.io/show/l-a-s-finest-2019/"><meta property="og:url" content="https://outoftimecinema.github.io/show/l-a-s-finest-2019/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/pecfFki7ADklKNuqMrcBD7U9lWc.jpg"><meta property="og:image:alt" content="L.A.&#39;s Finest (2019) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/pecfFki7ADklKNuqMrcBD7U9lWc.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"L.A.'s Finest","startDate":"2019","image":"https://image.tmdb.org/t/p/w500/pecfFki7ADklKNuqMrcBD7U9lWc.jpg","description":"Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don't agree on m"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/pecfFki7ADklKNuqMrcBD7U9lWc.jpg" alt="Poster for L.A.&#39;s Finest" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>L.A.&#39;s Finest</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>خيرة ضباط لوس أنجلوس</bdi></p><p class="cb-show-meta"><span>2019</span><span>2 seasons</span><span class="cb-show-tag">Crime</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on much, but they find common ground when it comes to taking on the most dangerous criminals in Los Angeles.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/gabrielle-union/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/toeSCybsYufRKfgz77AKy4C8axD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gabrielle Union</bdi></p><p class="cb-cast-role"><bdi>Syd Burnett</bdi></p></a><a class="cb-cast-figure" href="/person/jessica-alba/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hPoy6FRfiCIxguX3w2CoBbDoaEV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jessica Alba</bdi></p><p class="cb-cast-role"><bdi>Nancy McKenna</bdi></p></a><a class="cb-cast-figure" href="/person/ryan-mcpartlin/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/v0vKYfoSVLBEGBZ2ldjm3cHJwf3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryan McPartlin</bdi></p><p class="cb-cast-role"><bdi>Patrick McKenna</bdi></p></a><a class="cb-cast-figure" href="/person/ernie-hudson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kgAdQA2ItCDVvKXufeDHc6Omiso.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ernie Hudson</bdi></p><p class="cb-cast-role"><bdi>Joseph Vaughn</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ekxetmMR5neEQ1LwfXaQgpS7zfC.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Duane Martin</bdi></p><p class="cb-cast-role"><bdi>Ben Baines</bdi></p></span><a class="cb-cast-figure" href="/person/zach-gilford/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/z7PA2poYtjl9KSy4S0IgW6d5Y9.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Zach Gilford</bdi></p><p class="cb-cast-role"><bdi>Ben Walker</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ssTUuUBXWxVaX84EkgOglm9UZTh.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sophie Reynolds</bdi></p><p class="cb-cast-role"><bdi>Isabel McKenna</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wF8JKkBKw2fAOTfMitizZaxxFQH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Fumero</bdi></p><p class="cb-cast-role"><bdi>Jason Calloway</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xfKUzOVWfMcaWRieqiBrjn2Dbhm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joshua Alba</bdi></p><p class="cb-cast-role"><bdi>Nico Perez</bdi></p></span><a class="cb-cast-figure" href="/person/john-salley/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/efN5d1FEOVsnvxospYfvn9ebwsk.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Salley</bdi></p><p class="cb-cast-role"><bdi>Fletcher</bdi></p></a><a class="cb-cast-figure" href="/person/sabina-gadecki/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bDOxtSQBS0CJE8xwqiXcE6tTh9w.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sabina Gadecki</bdi></p><p class="cb-cast-role"><bdi>Jen Striker</bdi></p></a><a class="cb-cast-figure" href="/person/laz-alonso/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nmgOd3X2Xn3jIp9OLCRJzLExRWN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Laz Alonso</bdi></p><p class="cb-cast-role"><bdi>Warren Hendrix</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nN4Q8rPILLhNyKrsUrCmRlj57a3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ciara Riley Wilson</bdi></p><p class="cb-cast-role"><bdi>Letti Ramirez</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gi7nvg3rxIiATFRZ63H8V2qbBmK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rebecca Budig</bdi></p><p class="cb-cast-role"><bdi>Carlene Hart</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/ojSWom4hbO8RAhMem8jITICrKlD.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/w9aVfmCguKn1KL5zTe2e6Q3bDif.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/dvs07CXr1cN6r4BDJaLp96RfAg7.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/O1ZnihfM6hR8ljpf1pOck8Tl04.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/pecfFki7ADklKNuqMrcBD7U9lWc.jpg" alt="Poster for L.A.&#39;s Finest" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>L.A.&#39;s Finest</bdi></h1><p class="cb-show-arname" dir="rtl" lang="ar"><bdi>خيرة ضباط لوس أنجلوس</bdi></p><p class="cb-show-meta"><span>2019</span><span>2 seasons</span><span class="cb-show-tag">Crime</span><span class="cb-show-tag">Drama</span></p></div></header><p class="cb-show-overview" dir="auto">Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on much, but they find common ground when it comes to taking on the most dangerous criminals in Los Angeles.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/gabrielle-union/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/toeSCybsYufRKfgz77AKy4C8axD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gabrielle Union</bdi></p><p class="cb-cast-role"><bdi>Syd Burnett</bdi></p></a><a class="cb-cast-figure" href="/person/jessica-alba/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hPoy6FRfiCIxguX3w2CoBbDoaEV.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jessica Alba</bdi></p><p class="cb-cast-role"><bdi>Nancy McKenna</bdi></p></a><a class="cb-cast-figure" href="/person/ryan-mcpartlin/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/v0vKYfoSVLBEGBZ2ldjm3cHJwf3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ryan McPartlin</bdi></p><p class="cb-cast-role"><bdi>Patrick McKenna</bdi></p></a><a class="cb-cast-figure" href="/person/ernie-hudson/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/kgAdQA2ItCDVvKXufeDHc6Omiso.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ernie Hudson</bdi></p><p class="cb-cast-role"><bdi>Joseph Vaughn</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ekxetmMR5neEQ1LwfXaQgpS7zfC.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Duane Martin</bdi></p><p class="cb-cast-role"><bdi>Ben Baines</bdi></p></span><a class="cb-cast-figure" href="/person/zach-gilford/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/z7PA2poYtjl9KSy4S0IgW6d5Y9.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Zach Gilford</bdi></p><p class="cb-cast-role"><bdi>Ben Walker</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/ssTUuUBXWxVaX84EkgOglm9UZTh.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sophie Reynolds</bdi></p><p class="cb-cast-role"><bdi>Isabel McKenna</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wF8JKkBKw2fAOTfMitizZaxxFQH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>David Fumero</bdi></p><p class="cb-cast-role"><bdi>Jason Calloway</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/xfKUzOVWfMcaWRieqiBrjn2Dbhm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Joshua Alba</bdi></p><p class="cb-cast-role"><bdi>Nico Perez</bdi></p></span><a class="cb-cast-figure" href="/person/john-salley/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/efN5d1FEOVsnvxospYfvn9ebwsk.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>John Salley</bdi></p><p class="cb-cast-role"><bdi>Fletcher</bdi></p></a><a class="cb-cast-figure" href="/person/sabina-gadecki/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/bDOxtSQBS0CJE8xwqiXcE6tTh9w.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Sabina Gadecki</bdi></p><p class="cb-cast-role"><bdi>Jen Striker</bdi></p></a><a class="cb-cast-figure" href="/person/laz-alonso/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nmgOd3X2Xn3jIp9OLCRJzLExRWN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Laz Alonso</bdi></p><p class="cb-cast-role"><bdi>Warren Hendrix</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/nN4Q8rPILLhNyKrsUrCmRlj57a3.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ciara Riley Wilson</bdi></p><p class="cb-cast-role"><bdi>Letti Ramirez</bdi></p></span><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/gi7nvg3rxIiATFRZ63H8V2qbBmK.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Rebecca Budig</bdi></p><p class="cb-cast-role"><bdi>Carlene Hart</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/ojSWom4hbO8RAhMem8jITICrKlD.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/w9aVfmCguKn1KL5zTe2e6Q3bDif.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/dvs07CXr1cN6r4BDJaLp96RfAg7.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/O1ZnihfM6hR8ljpf1pOck8Tl04.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>L.A.&#39;s Finest</bdi></h1><p><bdi>خيرة ضباط لوس أنجلوس</bdi></p><p>2019</p><p>2 seasons</p><p dir="auto">Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on much, but they find common ground when it comes to taking on the most dangerous criminals in Los Angeles.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>L.A.&#39;s Finest</bdi></h1><p><bdi>خيرة ضباط لوس أنجلوس</bdi></p><p>2019</p><p>2 seasons</p><p dir="auto">Syd Burnett has left her complicated past behind to become an LAPD detective. Paired with a new partner, Nancy McKenna, a working mom with an equally complex past, Syd is pushed to examine whether her unapologetic lifestyle might be masking a greater personal secret. These two women don&#39;t agree on much, but they find common ground when it comes to taking on the most dangerous criminals in Los Angeles.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>

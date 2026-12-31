@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr">
-  <head>
-    <meta charset="utf-8">
-    <script>
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
       // The document's own lang and dir are the default frame. This used to also
       // delete notes.lang.cache to force it, which silently threw away the
       // language a reader had chosen in settings - the key is the reader's, not
@@ -14,39 +10,28 @@
           e.dir = e.dir || 'ltr';
         } catch (_) {}
       })();
-    </script>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#ffffff">
-    <!-- The first account request pays DNS, TLS and the API gateway's cold
-         start. Warming the connection while the page is still parsing takes
-         that off the sign-in path, which is where a cold load was slowest. -->
-    <link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin>
-    <link rel="dns-prefetch" href="https://cywaxpjbdmrjedccaqql.supabase.co">
-    <link rel="manifest" href="/manifest.webmanifest">
-    <link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8">
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8">
-
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="Out of Time Cinema">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>Murdaugh: Death in the Family (2025) | Out of Time Cinema</title>
-<meta name="description" content="Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, t">
-<meta name="robots" content="index,follow">
-<meta property="og:site_name" content="Out of Time Cinema">
-<meta property="og:type" content="video.tv_show">
-<meta property="og:title" content="Murdaugh: Death in the Family (2025) | Out of Time Cinema">
-<meta property="og:description" content="Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, t">
-<meta name="twitter:title" content="Murdaugh: Death in the Family (2025) | Out of Time Cinema">
-<meta name="twitter:description" content="Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, t">
-<link rel="canonical" href="https://outoftimecinema.github.io/show/murdaugh-death-in-the-family-2025/">
-<meta property="og:url" content="https://outoftimecinema.github.io/show/murdaugh-death-in-the-family-2025/">
-<meta property="og:image" content="https://image.tmdb.org/t/p/w500/fqNT4hsPdA0999NEMuLVeja4Cm2.jpg">
-<meta property="og:image:alt" content="Murdaugh: Death in the Family (2025) | Out of Time Cinema">
-<meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/fqNT4hsPdA0999NEMuLVeja4Cm2.jpg">
-<meta name="twitter:card" content="summary_large_image">
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        try {
+          var off = false;
+          for (var i = 0; i < localStorage.length; i += 1) {
+            var k = localStorage.key(i);
+            if (!k || k.indexOf('notes.diary.v1') !== 0) continue;
+            var raw = localStorage.getItem(k);
+            if (!raw) continue;
+            var store = JSON.parse(raw);
+            var prefs = store && store['notes.prefs.v1'];
+            if (prefs && prefs.motion === false) { off = true; break; }
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Murdaugh: Death in the Family (2025) | Out of Time Cinema</title><meta name="description" content="Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, t"><meta name="robots" content="index,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="video.tv_show"><meta property="og:title" content="Murdaugh: Death in the Family (2025) | Out of Time Cinema"><meta property="og:description" content="Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, t"><meta name="twitter:title" content="Murdaugh: Death in the Family (2025) | Out of Time Cinema"><meta name="twitter:description" content="Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, t"><link rel="canonical" href="https://outoftimecinema.github.io/show/murdaugh-death-in-the-family-2025/"><meta property="og:url" content="https://outoftimecinema.github.io/show/murdaugh-death-in-the-family-2025/"><meta property="og:image" content="https://image.tmdb.org/t/p/w500/fqNT4hsPdA0999NEMuLVeja4Cm2.jpg"><meta property="og:image:alt" content="Murdaugh: Death in the Family (2025) | Out of Time Cinema"><meta name="twitter:image" content="https://image.tmdb.org/t/p/w500/fqNT4hsPdA0999NEMuLVeja4Cm2.jpg"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json" id="notes-jsonld">{"@context":"https://schema.org","@type":"TVSeries","name":"Murdaugh: Death in the Family","startDate":"2025","image":"https://image.tmdb.org/t/p/w500/fqNT4hsPdA0999NEMuLVeja4Cm2.jpg","description":"Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina's most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they've ever encountered. As details come to light and new challenges emerge, t"}</script>
 
     <style>html,body{margin:0;min-height:100%;background:#ffffff}
@@ -55,46 +40,14 @@
 #notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
 #notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
-    </style>
-    <link rel="modulepreload" crossorigin href="/assets/app.js">
-    <script type="module" crossorigin src="/assets/app.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/app.css">
-  </head>
-  <body>
-    <!-- Launch screen: the brand mark over the app while the first paint is
-         built, then it fades out. Inline and dependency-free so it appears
-         before the bundle, and the service worker serves this same HTML for a
-         navigation, so an installed app shows it offline too. -->
-    <!-- The header a crawler and a no-JS reader get. It is the same markup and
-         the same classes the app's own public header uses, so it inherits the
-         same look, and it is a sibling of #root so React never touches it. The
-         rule in style.css hides it the instant the app's .cb-app exists, which is
-         the same style recalculation that paints the app's own header - so it
-         never shows twice and never moves. -->
-    <header class="cb-auth-header cb-static-header" style="min-height:68px">
-      <a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a>
-      <nav class="cb-pub-nav" aria-label="Site links">
-        <a class="cb-pub-link" href="/">Home</a>
-        <a class="cb-pub-link" href="/films/">Films</a>
-        <a class="cb-pub-link" href="/shows/">Series</a>
-        <a class="cb-pub-link" href="/search/">Search</a>
-        <a class="cb-pub-link" href="/directors/">Directors</a>
-        <a class="cb-pub-link" href="/about/">About</a>
-      </nav>
-    </header>
-    <div id="cb-splash" aria-hidden="true" hidden>
-      <img src="/splash-mark.png" alt="" width="104" height="104">
-    </div>
-    <style>
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
       #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
       #cb-splash.is-done{opacity:0;pointer-events:none}
       #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
       /* With scripts off nothing ever removes the splash, so a no-JS reader got
          a 104px mark sitting above the page for good. */
       .cb-static-header{position:sticky;top:0;z-index:40}
-    </style>
-    <noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript>
-    <script>
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
       (function () {
         // Shown only if scripts run: with JavaScript off the splash would never
         // be taken away, so it must not be there in the first place.
@@ -108,9 +61,7 @@
         };
         setTimeout(window.__cbSplashDone, 4000);
       })();
-    </script>
-    <div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/fqNT4hsPdA0999NEMuLVeja4Cm2.jpg" alt="Poster for Murdaugh: Death in the Family" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Murdaugh: Death in the Family</bdi></h1><p class="cb-show-meta"><span>2025</span><span>1 season</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, the family&#39;s connections to several mysterious deaths raise questions which threaten everything Maggie and Alex hold dear.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/patricia-arquette/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jeThSouMatiuRiLkjDvSBLHpmq0.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Patricia Arquette</bdi></p><p class="cb-cast-role"><bdi>Maggie Murdaugh</bdi></p></a><a class="cb-cast-figure" href="/person/jason-clarke/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/quH4y2dto3UAgZOfaM0QriyRLPN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jason Clarke</bdi></p><p class="cb-cast-role"><bdi>Alex Murdaugh</bdi></p></a><a class="cb-cast-figure" href="/person/j-smith-cameron/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7MBc2xJA3BpW3SnDQsww87IA0Tr.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>J. Smith-Cameron</bdi></p><p class="cb-cast-role"><bdi>Marian Proctor</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cBVQp3Q0nFl5dmeGVQJQYHImRkw.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Will Harrison</bdi></p><p class="cb-cast-role"><bdi>Buster Murdaugh</bdi></p></span><a class="cb-cast-figure" href="/person/johnny-berchtold/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tGKPmmdo6ASnNx0GoHiGgDvnndJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Johnny Berchtold</bdi></p><p class="cb-cast-role"><bdi>Paul Murdaugh</bdi></p></a><a class="cb-cast-figure" href="/person/brittany-snow/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uSQW2E7caOaXHBbvL2jdzGbwDwH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Brittany Snow</bdi></p><p class="cb-cast-role"><bdi>Mandy Matney</bdi></p></a><a class="cb-cast-figure" href="/person/noah-emmerich/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qwPPHYWJ3a9yRwFXicbbHsf60Nm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Noah Emmerich</bdi></p><p class="cb-cast-role"><bdi>Randy Murdaugh</bdi></p></a><a class="cb-cast-figure" href="/person/kathleen-wilhoite/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hyqJJRBN2YtxxO2OeuFW94OpSN6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kathleen Wilhoite</bdi></p><p class="cb-cast-role"><bdi>Gloria Satterfield</bdi></p></a><a class="cb-cast-figure" href="/person/tommy-dewey/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/piIRDfyUEpgBL651qZmmrGx4Vhg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tommy Dewey</bdi></p><p class="cb-cast-role"><bdi>Mark Tinsle</bdi></p></a><a class="cb-cast-figure" href="/person/gerald-mcraney/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wT7WK9T3ZS3tQTbzPzH9RR1m6NR.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gerald McRaney</bdi></p><p class="cb-cast-role"><bdi>Randolph Murdaugh</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/y0rzxMCMRSCAAaTjghtJ0FxpcD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mina Sundwall</bdi></p><p class="cb-cast-role"><bdi>Brooklynn White</bdi></p></span><a class="cb-cast-figure" href="/person/patch-darragh/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pLYaRnY2l61DphIUYZvLSlZZfGJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Patch Darragh</bdi></p><p class="cb-cast-role"><bdi>John Marvin Murdaugh</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fxktJ22iy9B9RmtmFSpMH4RPj1L.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ricky Bartlett</bdi></p><p class="cb-cast-role"><bdi>Mark Altman</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/pIbemkVivwk1SKVvmKlo53edMZt.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ne3HJj4B992eWw7FPszni20jqbN.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/k6isq3hmOKWNy1DQaicF9MOsjVY.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/f4tP2NS4VM1UA1xM0PK78AzY58R.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div>
-    <script>
+    </script><div id="cb-static-show"><div id="cb-facts" class="cb-container cb-main cb-page cb-show"><header class="cb-show-head"><img class="cb-show-poster" src="https://image.tmdb.org/t/p/w342/fqNT4hsPdA0999NEMuLVeja4Cm2.jpg" alt="Poster for Murdaugh: Death in the Family" width="96" height="144" loading="eager" decoding="async"><div class="cb-show-head-text"><h1 class="cb-show-wordmark"><bdi>Murdaugh: Death in the Family</bdi></h1><p class="cb-show-meta"><span>2025</span><span>1 season</span><span class="cb-show-tag">Drama</span><span class="cb-show-tag">Crime</span></p></div></header><p class="cb-show-overview" dir="auto">Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, the family&#39;s connections to several mysterious deaths raise questions which threaten everything Maggie and Alex hold dear.</p><h2 class="cb-section-title"><span>Cast</span></h2><div class="cb-cast-row"><a class="cb-cast-figure" href="/person/patricia-arquette/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/jeThSouMatiuRiLkjDvSBLHpmq0.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Patricia Arquette</bdi></p><p class="cb-cast-role"><bdi>Maggie Murdaugh</bdi></p></a><a class="cb-cast-figure" href="/person/jason-clarke/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/quH4y2dto3UAgZOfaM0QriyRLPN.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Jason Clarke</bdi></p><p class="cb-cast-role"><bdi>Alex Murdaugh</bdi></p></a><a class="cb-cast-figure" href="/person/j-smith-cameron/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/7MBc2xJA3BpW3SnDQsww87IA0Tr.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>J. Smith-Cameron</bdi></p><p class="cb-cast-role"><bdi>Marian Proctor</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/cBVQp3Q0nFl5dmeGVQJQYHImRkw.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Will Harrison</bdi></p><p class="cb-cast-role"><bdi>Buster Murdaugh</bdi></p></span><a class="cb-cast-figure" href="/person/johnny-berchtold/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/tGKPmmdo6ASnNx0GoHiGgDvnndJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Johnny Berchtold</bdi></p><p class="cb-cast-role"><bdi>Paul Murdaugh</bdi></p></a><a class="cb-cast-figure" href="/person/brittany-snow/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/uSQW2E7caOaXHBbvL2jdzGbwDwH.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Brittany Snow</bdi></p><p class="cb-cast-role"><bdi>Mandy Matney</bdi></p></a><a class="cb-cast-figure" href="/person/noah-emmerich/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/qwPPHYWJ3a9yRwFXicbbHsf60Nm.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Noah Emmerich</bdi></p><p class="cb-cast-role"><bdi>Randy Murdaugh</bdi></p></a><a class="cb-cast-figure" href="/person/kathleen-wilhoite/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/hyqJJRBN2YtxxO2OeuFW94OpSN6.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Kathleen Wilhoite</bdi></p><p class="cb-cast-role"><bdi>Gloria Satterfield</bdi></p></a><a class="cb-cast-figure" href="/person/tommy-dewey/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/piIRDfyUEpgBL651qZmmrGx4Vhg.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Tommy Dewey</bdi></p><p class="cb-cast-role"><bdi>Mark Tinsle</bdi></p></a><a class="cb-cast-figure" href="/person/gerald-mcraney/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/wT7WK9T3ZS3tQTbzPzH9RR1m6NR.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Gerald McRaney</bdi></p><p class="cb-cast-role"><bdi>Randolph Murdaugh</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/y0rzxMCMRSCAAaTjghtJ0FxpcD.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Mina Sundwall</bdi></p><p class="cb-cast-role"><bdi>Brooklynn White</bdi></p></span><a class="cb-cast-figure" href="/person/patch-darragh/"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/pLYaRnY2l61DphIUYZvLSlZZfGJ.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Patch Darragh</bdi></p><p class="cb-cast-role"><bdi>John Marvin Murdaugh</bdi></p></a><span class="cb-cast-figure"><img class="cb-cast-face" src="https://image.tmdb.org/t/p/w185/fxktJ22iy9B9RmtmFSpMH4RPj1L.jpg" alt="" width="84" height="84" loading="lazy" decoding="async"><p class="cb-cast-name"><bdi>Ricky Bartlett</bdi></p><p class="cb-cast-role"><bdi>Mark Altman</bdi></p></span></div><h2 class="cb-section-title"><span>Stills</span></h2><ul class="cb-stills-static"><li><img src="https://image.tmdb.org/t/p/w500/pIbemkVivwk1SKVvmKlo53edMZt.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/ne3HJj4B992eWw7FPszni20jqbN.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/k6isq3hmOKWNy1DQaicF9MOsjVY.jpg" alt="" width="240" height="135" loading="lazy"></li><li><img src="https://image.tmdb.org/t/p/w500/f4tP2NS4VM1UA1xM0PK78AzY58R.jpg" alt="" width="240" height="135" loading="lazy"></li></ul></div></div><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
       // A confirmation link lands on this site with the result in the address
       // hash, and the app's auth client consumes that hash as soon as it loads.
       // Keep a copy first so the site can say what happened - confirmed, or the
@@ -122,10 +73,4 @@
           if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
         } catch (e) { /* private mode */ }
       })();
-    </script>
-    <!-- Boot guard: a classic script, not a module, so it runs even when the
-         bundle never does. See public/boot-guard.js. -->
-    <script src="/boot-guard.js?v=1" defer></script>
-  <noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Murdaugh: Death in the Family</bdi></h1><p>2025</p><p>1 season</p><p dir="auto">Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, the family&#39;s connections to several mysterious deaths raise questions which threaten everything Maggie and Alex hold dear.</p><a href="/sign-in">Sign in to track this show</a></article></noscript>
-</body>
-</html>
+    </script><script src="/boot-guard.js?v=1" defer></script><noscript><style>#notes-boot{display:none}body{color:white;padding:16px;font:16px system-ui}a{color:#ff7281}</style><article><a href="/shows">Series</a><h1><bdi>Murdaugh: Death in the Family</bdi></h1><p>2025</p><p>1 season</p><p dir="auto">Maggie and Alex enjoy a lavish life of privilege as members of one of South Carolina&#39;s most powerful legal dynasties. But when their son Paul is involved in a deadly boat crash, the family is faced with a test unlike any they&#39;ve ever encountered. As details come to light and new challenges emerge, the family&#39;s connections to several mysterious deaths raise questions which threaten everything Maggie and Alex hold dear.</p><a href="/sign-in">Sign in to track this show</a></article></noscript></body></html>
