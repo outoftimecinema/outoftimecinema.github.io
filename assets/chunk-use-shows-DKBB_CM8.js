@@ -1,1 +1,0 @@
-import{r as o,ci as f,$ as i,ac as n,aw as w}from"./app-C7J1Gu1H.js";function S(s){const[r,a]=o.useState(0);return o.useEffect(()=>{let e=!0;const t=()=>{e&&a(u=>u+1)},c=f(t);return i()&&t(),s?n(s):w(),()=>{e=!1,c()}},[s]),r}export{S as u};
