@@ -1,0 +1,1 @@
+import{r as o,c9 as f,ab as n,ao as i,aE as h}from"./app-Cgtrg4kt.js";function S(s){const[a,r]=o.useState(0);return o.useEffect(()=>{let e=!0;const t=()=>{e&&r(c=>c+1)},u=f(t);return n()&&t(),s?i(s):h(),()=>{e=!1,u()}},[s]),a}export{S as u};
