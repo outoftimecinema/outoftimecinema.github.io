@@ -1,0 +1,1 @@
+import{r as o,c6 as f,a8 as n,al as i,aB as h}from"./app-B4RIJUgr.js";function S(s){const[a,r]=o.useState(0);return o.useEffect(()=>{let e=!0;const t=()=>{e&&r(c=>c+1)},u=f(t);return n()&&t(),s?i(s):h(),()=>{e=!1,u()}},[s]),a}export{S as u};
