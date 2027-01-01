@@ -1,0 +1,76 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><script>
+      // The document's own lang and dir are the default frame. This used to also
+      // delete notes.lang.cache to force it, which silently threw away the
+      // language a reader had chosen in settings - the key is the reader's, not
+      // the shell's, so it is only ever read here.
+      (function () {
+        try {
+          var e = document.documentElement;
+          e.lang = e.lang || 'en';
+          e.dir = e.dir || 'ltr';
+        } catch (_) {}
+      })();
+    </script><script>
+      // Reduce motion, before the first paint. The preference lives in the diary
+      // storage the app keeps in localStorage, and the bundle is not running yet,
+      // so it is read here - otherwise a cold load shows a page that moves and
+      // then stops, which is the one thing a reduce-motion setting is for.
+      (function () {
+        // Measured in a signed-in browser, not assumed: the store is the single
+        // key notes.offline.v1, the preference sits at
+        // diary.values["notes.prefs.v1"].motion, and motion === true means
+        // reduce motion is on. The first version of this script guessed the key,
+        // the nesting and the sign, and got all three wrong in a way that
+        // happened to do something.
+        try {
+          var off = false;
+          var raw = localStorage.getItem('notes.offline.v1');
+          if (raw) {
+            var store = JSON.parse(raw);
+            var prefs = store && store.diary && store.diary.values && store.diary.values['notes.prefs.v1'];
+            if (prefs && prefs.motion === true) off = true;
+          }
+          if (!off && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) off = true;
+          if (off) document.documentElement.classList.add('motion-off');
+        } catch (_) {}
+      })();
+    </script><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><link rel="preconnect" href="https://cywaxpjbdmrjedccaqql.supabase.co" crossorigin><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/favicon.ico?v=8" sizes="16x16 32x32 48x48 64x64"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=8"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=8"><link rel="icon" type="image/png" sizes="64x64" href="/favicon-64.png?v=8"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Out of Time Cinema"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><title>Out of Time Cinema | Top 250 British Films</title><meta name="description" content="Top 250 British Films: 2593 films from the Out of Time Cinema catalogue, in order."><meta name="robots" content="noindex,follow"><meta property="og:site_name" content="Out of Time Cinema"><meta property="og:type" content="website"><meta property="og:title" content="Out of Time Cinema | Top 250 British Films"><meta property="og:description" content="Top 250 British Films: 2593 films from the Out of Time Cinema catalogue, in order."><meta name="twitter:title" content="Out of Time Cinema | Top 250 British Films"><meta name="twitter:description" content="Top 250 British Films: 2593 films from the Out of Time Cinema catalogue, in order."><link rel="canonical" href="https://outoftimecinema.github.io/featured-lists/country-united-kingdom/"><meta property="og:url" content="https://outoftimecinema.github.io/featured-lists/country-united-kingdom/"><meta property="og:image" content="https://outoftimecinema.github.io/share-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Out of Time Cinema | Top 250 British Films"><meta name="twitter:image" content="https://outoftimecinema.github.io/share-image.png"><meta name="twitter:card" content="summary_large_image"><style>html,body{margin:0;min-height:100%;background:#ffffff}
+#notes-boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#ffffff;color:#111;font-family:system-ui,sans-serif}
+#notes-boot strong{font-size:34px;line-height:1} #notes-boot strong i{color:#ff3b52;font-style:normal}
+#notes-boot .notes-ring{width:26px;height:26px;border-radius:50%;border:2px solid #2a2a2a;border-top-color:#ff3b52;animation:notes-spin .8s linear infinite}
+#notes-boot small{font-size:14px;color:#a9a9a9} @keyframes notes-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#notes-boot .notes-ring{animation:none}}
+    </style><link rel="modulepreload" crossorigin href="/assets/app.js"><script type="module" crossorigin src="/assets/app.js"></script><link rel="stylesheet" crossorigin href="/assets/app.css"><link rel="preconnect" href="https://image.tmdb.org" crossorigin></head><body><header class="cb-auth-header cb-static-header" style="min-height:68px"><a class="cb-logo" href="/"><img class="cb-mark" src="/splash-mark.png" alt="" width="28" height="28"><bdi>Out of Time Cinema</bdi></a><nav class="cb-pub-nav" aria-label="Site links"><a class="cb-pub-link" href="/">Home</a><a class="cb-pub-link" href="/films/">Films</a><a class="cb-pub-link" href="/shows/">Series</a><a class="cb-pub-link" href="/search/">Search</a><a class="cb-pub-link" href="/directors/">Directors</a><a class="cb-pub-link" href="/about/">About</a></nav></header><div id="cb-splash" aria-hidden="true" hidden><img src="/splash-mark.png" alt="" width="104" height="104"></div><style>
+      #cb-splash{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:#0E1116;opacity:1;transition:opacity .3s ease}
+      #cb-splash.is-done{opacity:0;pointer-events:none}
+      #cb-splash img{width:104px;height:104px;border-radius:22px;display:block}
+      /* With scripts off nothing ever removes the splash, so a no-JS reader got
+         a 104px mark sitting above the page for good. */
+      .cb-static-header{position:sticky;top:0;z-index:40}
+    </style><noscript><style>#cb-splash{display:none}.cb-static-header{display:flex}</style></noscript><script>
+      (function () {
+        // Shown only if scripts run: with JavaScript off the splash would never
+        // be taken away, so it must not be there in the first place.
+        var sp = document.getElementById('cb-splash');
+        if (sp) sp.hidden = false;
+        window.__cbSplashDone = function () {
+          var s = document.getElementById('cb-splash');
+          if (!s || s.className.indexOf('is-done') !== -1) return;
+          s.className += ' is-done';
+          setTimeout(function () { if (s && s.parentNode) s.parentNode.removeChild(s); }, 400);
+        };
+        setTimeout(window.__cbSplashDone, 4000);
+      })();
+    </script><div id="root"><div id="notes-boot" role="status"><strong dir="ltr">Out of Time Cinema<i>.</i></strong><span class="notes-ring" aria-hidden="true"></span><small>Loading…</small></div></div><script>
+      // A confirmation link lands on this site with the result in the address
+      // hash, and the app's auth client consumes that hash as soon as it loads.
+      // Keep a copy first so the site can say what happened - confirmed, or the
+      // link was already used - instead of silently dropping the person into a
+      // page with no explanation.
+      (function () {
+        try {
+          var h = location.hash;
+          if (h && /(access_token|error_code|error=)/.test(h)) sessionStorage.setItem('notes.authlink.v1', h);
+        } catch (e) { /* private mode */ }
+      })();
+    </script><script src="/boot-guard.js?v=1" defer></script></body></html>
